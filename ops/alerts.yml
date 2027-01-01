@@ -1,0 +1,19 @@
+groups:
+  - name: palimpsest-alerts
+    rules:
+      - alert: PalimpsestLossOfRedundancy
+        expr: count(up{job="palimpsest"} == 1) < 2
+        for: 15s
+        labels:
+          severity: warning
+        annotations:
+          summary: "Loss of API redundancy (fewer than 2 replicas up)"
+          description: "Check docker compose ps and replica logs. Restore the stopped instance until up==1 for both east and west."
+      - alert: PalimpsestDegradedLatency
+        expr: histogram_quantile(0.95, sum by (le) (rate(palimpsest_http_seconds_bucket[2m]))) > 0.5
+        for: 30s
+        labels:
+          severity: warning
+        annotations:
+          summary: "p95 HTTP latency above 500ms"
+          description: "Inspect Prometheus request rates, cache hit ratio, and PostgreSQL health. Recovery when p95 drops below 0.5s."

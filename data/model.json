@@ -1,11 +1,42 @@
 {
-  "version": "logit-1",
-  "w": [
-    -2.798341906666752,
-    3.7573145194124864,
-    3.385013192620149,
-    -2.3300857622448325
+  "version": "logit-2",
+  "algorithm": "logit",
+  "featureOrder": [
+    "bias",
+    "ink/100",
+    "fibres/100",
+    "gap/25"
   ],
-  "brier": 0.15953861292887558,
-  "trainingRows": 1620
+  "transforms": [
+    "clamp ink to [0,100], divide by 100",
+    "clamp fibres to [0,100], divide by 100",
+    "clamp gap to [0,25], divide by 25",
+    "clamp logit z to [-35,35], sigmoid p clamped to [1e-9, 1-1e-9]"
+  ],
+  "w": [
+    -2.743872896586004,
+    3.6972003888673326,
+    3.275304803929472,
+    -2.258646510890275
+  ],
+  "trainingBatches": "1-75 (select), 1-90 (refit)",
+  "devBatches": "76-90",
+  "evalBatches": "91-120",
+  "trainingRows": 1620,
+  "seed": null,
+  "command": "npm run train",
+  "devBrier": 0.18461446899041836,
+  "brier": 0.15957418107096083,
+  "comparison": {
+    "dev": {
+      "constant": 0.24509245541838098,
+      "logit": 0.18461446899041836,
+      "logit-interaction": 0.18563251881590465
+    },
+    "test": {
+      "constant": 0.24363854595336043,
+      "logit": 0.15957418107096083,
+      "logit-interaction": 0.16087633343921634
+    }
+  }
 }
