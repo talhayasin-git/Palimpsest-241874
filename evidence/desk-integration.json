@@ -1,0 +1,276 @@
+{
+  "id": "race-1798785259780",
+  "results": [
+    {
+      "label": "unauthenticated",
+      "status": 401,
+      "ms": 4.177000000000021,
+      "node": "east",
+      "cache": null,
+      "request": "f4599b45-e7ac-4ab3-b3e0-894bfa0032b6"
+    },
+    {
+      "label": "forbidden",
+      "status": 403,
+      "ms": 9.567900000000009,
+      "node": "west",
+      "cache": null,
+      "request": "dfe0696d-d688-47e9-b7ce-9c43aeace548"
+    },
+    {
+      "label": "extra field",
+      "status": 400,
+      "ms": 4.6854000000000156,
+      "node": "east",
+      "cache": null,
+      "request": "9778124c-50ff-46bd-9522-7feb64cf20c4"
+    },
+    {
+      "label": "irrelevant answer",
+      "status": 400,
+      "ms": 4.5131000000000085,
+      "node": "west",
+      "cache": null,
+      "request": "fefbddd4-083d-4401-bb2f-20c6111c13ae"
+    },
+    {
+      "label": "invalid version",
+      "status": 400,
+      "ms": 3.2866000000000213,
+      "node": "east",
+      "cache": null,
+      "request": "6b12d9b9-4f05-4059-8c9a-6505b93aedff"
+    },
+    {
+      "label": "future",
+      "status": 400,
+      "ms": 3.6257999999999697,
+      "node": "west",
+      "cache": null,
+      "request": "1a5f2a00-9dd4-47fa-ab29-fe4739ea3958"
+    },
+    {
+      "label": "cold",
+      "status": 200,
+      "ms": 5.301900000000046,
+      "version": 0,
+      "node": "east",
+      "cache": "miss",
+      "request": "cdfee737-8282-4add-9e8c-e03b19807c91"
+    },
+    {
+      "label": "warm",
+      "status": 200,
+      "ms": 5.649000000000001,
+      "version": 0,
+      "node": "west",
+      "cache": "hit",
+      "request": "acafd5a7-be1c-4a50-aa6e-58c00fb64d6d"
+    },
+    {
+      "label": "first write race",
+      "status": 201,
+      "ms": 11.61239999999998,
+      "version": 1,
+      "node": "east",
+      "cache": null,
+      "request": "893ddae9-e980-45b2-8cc3-c716acf6f923"
+    },
+    {
+      "label": "first write race",
+      "status": 409,
+      "ms": 12.794200000000046,
+      "node": "west",
+      "cache": null,
+      "request": "61c0ce01-4f13-4d6f-8783-05eb5d7f940b"
+    },
+    {
+      "label": "after commit",
+      "status": 200,
+      "ms": 5.533500000000004,
+      "version": 1,
+      "node": "east",
+      "cache": "miss",
+      "request": "76aecd62-1cc1-41e9-8a30-49862b8a14b5"
+    },
+    {
+      "label": "authorise",
+      "status": 201,
+      "ms": 9.422000000000025,
+      "version": 2,
+      "node": "west",
+      "cache": null,
+      "request": "608175be-9227-4ce6-a158-103d1ef3266a"
+    },
+    {
+      "label": "lost response retry",
+      "status": 201,
+      "ms": 7.70920000000001,
+      "version": 1,
+      "node": "east",
+      "cache": null,
+      "request": "70063175-f258-4af4-8370-9cdd9eb83876"
+    },
+    {
+      "label": "wrong payload",
+      "status": 409,
+      "ms": 4.863800000000026,
+      "node": "west",
+      "cache": null,
+      "request": "3f49a5d1-d087-406c-99e5-2e2e28539bf2"
+    },
+    {
+      "label": "wrong actor",
+      "status": 403,
+      "ms": 7.3589999999999804,
+      "node": "east",
+      "cache": null,
+      "request": "e192c0fa-b075-47f1-a140-51aa77d23774"
+    },
+    {
+      "label": "record",
+      "status": 201,
+      "ms": 9.467600000000004,
+      "version": 3,
+      "node": "west",
+      "cache": null,
+      "request": "ab882341-ecc5-486f-8db2-58579286f50a"
+    },
+    {
+      "label": "changed evidence",
+      "status": 409,
+      "ms": 5.423099999999977,
+      "node": "east",
+      "cache": null,
+      "request": "7cdb9f42-5d4f-4176-8ecd-74254d9239b8"
+    },
+    {
+      "label": "frozen",
+      "status": 200,
+      "ms": 5.758800000000008,
+      "version": 1,
+      "node": "west",
+      "cache": "miss",
+      "request": "6af522c5-be99-4e78-a5b2-0dbad82f9186"
+    },
+    {
+      "label": "live",
+      "status": 200,
+      "ms": 4.562299999999993,
+      "version": 3,
+      "node": "east",
+      "cache": "miss",
+      "request": "25cc3e67-5876-4017-abe5-a65fe5ab3f5e"
+    },
+    {
+      "label": "portable history",
+      "status": 200,
+      "ms": 6.626100000000008,
+      "node": "west",
+      "cache": null,
+      "request": "1325e143-f73c-4d27-b0a9-4b0f5ee7f228"
+    },
+    {
+      "label": "atomic journal",
+      "status": 200,
+      "ms": 4.088900000000024,
+      "node": "east",
+      "cache": null,
+      "request": "56452f4a-5f4e-4d1a-baf4-d9d47835d3a4"
+    },
+    {
+      "label": "API seam consistency",
+      "status": 201,
+      "ms": 4.841799999999978,
+      "node": "west",
+      "cache": null,
+      "request": "2cf24b26-de54-45e5-a8c5-0b4b006155b2"
+    }
+  ],
+  "events": [
+    {
+      "seq": 260,
+      "folio": "race-1798785259780",
+      "version": 1,
+      "actor": "curator",
+      "key": "open",
+      "command": {
+        "key": "open",
+        "version": 0,
+        "action": "open"
+      },
+      "snapshot": {
+        "phase": "Study",
+        "version": 1,
+        "pending": "",
+        "budget": 4,
+        "readings": []
+      },
+      "at": "2027-01-01T06:34:19.828Z",
+      "requestId": "893ddae9-e980-45b2-8cc3-c716acf6f923",
+      "archive": "catalogue-167600ea3a2f66c4-ec396e507ef43644",
+      "release": "f43a95ca92cae78ed8afeaa62c42caf853c34d06",
+      "collectionRevision": "catalogue-167600ea3a2f66c4",
+      "modelVersion": "logit-2"
+    },
+    {
+      "seq": 261,
+      "folio": "race-1798785259780",
+      "version": 2,
+      "actor": "curator",
+      "key": "a",
+      "command": {
+        "key": "a",
+        "version": 1,
+        "action": "authorise",
+        "test": "T4"
+      },
+      "snapshot": {
+        "phase": "Pending",
+        "version": 2,
+        "pending": "T4",
+        "budget": 3,
+        "readings": []
+      },
+      "at": "2027-01-01T06:34:19.846Z",
+      "requestId": "608175be-9227-4ce6-a158-103d1ef3266a",
+      "archive": "catalogue-167600ea3a2f66c4-ec396e507ef43644",
+      "release": "f43a95ca92cae78ed8afeaa62c42caf853c34d06",
+      "collectionRevision": "catalogue-167600ea3a2f66c4",
+      "modelVersion": "logit-2"
+    },
+    {
+      "seq": 262,
+      "folio": "race-1798785259780",
+      "version": 3,
+      "actor": "examiner",
+      "key": "record",
+      "command": {
+        "key": "record",
+        "version": 2,
+        "action": "record",
+        "test": "T4",
+        "answer": "yes"
+      },
+      "snapshot": {
+        "phase": "Study",
+        "version": 3,
+        "pending": "",
+        "budget": 3,
+        "readings": [
+          {
+            "test": "T4",
+            "answer": "yes",
+            "revision": 1
+          }
+        ]
+      },
+      "at": "2027-01-01T06:34:19.875Z",
+      "requestId": "ab882341-ecc5-486f-8db2-58579286f50a",
+      "archive": "catalogue-167600ea3a2f66c4-ec396e507ef43644",
+      "release": "f43a95ca92cae78ed8afeaa62c42caf853c34d06",
+      "collectionRevision": "catalogue-167600ea3a2f66c4",
+      "modelVersion": "logit-2"
+    }
+  ]
+}

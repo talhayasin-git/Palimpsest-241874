@@ -1,0 +1,6 @@
+
+> palimpsest-archive@1.0.0 check
+> prettier --check src web scripts tests && tsc --noEmit
+
+Checking formatting...
+All matched files use Prettier code style!

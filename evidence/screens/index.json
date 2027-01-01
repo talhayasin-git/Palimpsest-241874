@@ -1,0 +1,239 @@
+[
+  {
+    "name": "fragment",
+    "source": "http://127.0.0.1:18081/#/folio/flood-hearing-241874/v/1",
+    "time": "2027-01-01T06:32:02.143Z",
+    "viewport": {
+      "width": 1366,
+      "height": 950
+    },
+    "clip": {
+      "x": 782,
+      "y": 455,
+      "width": 467,
+      "height": 795
+    }
+  },
+  {
+    "name": "denial",
+    "source": "http://127.0.0.1:18081/#/folio/flood-hearing-241874/v/1",
+    "time": "2027-01-01T06:32:02.507Z",
+    "viewport": {
+      "width": 1366,
+      "height": 950
+    },
+    "clip": {
+      "x": 125,
+      "y": 585,
+      "width": 641,
+      "height": 464
+    }
+  },
+  {
+    "name": "affirmation",
+    "source": "http://127.0.0.1:18081/#/folio/flood-hearing-241874/v/1",
+    "time": "2027-01-01T06:32:02.743Z",
+    "viewport": {
+      "width": 1366,
+      "height": 950
+    },
+    "clip": {
+      "x": 125,
+      "y": 1156,
+      "width": 641,
+      "height": 465
+    }
+  },
+  {
+    "name": "seam",
+    "source": "http://127.0.0.1:18081/#/folio/flood-hearing-241874/v/1",
+    "time": "2027-01-01T06:32:03.069Z",
+    "viewport": {
+      "width": 1366,
+      "height": 950
+    },
+    "clip": {
+      "x": 115,
+      "y": 1626,
+      "width": 661,
+      "height": 370
+    }
+  },
+  {
+    "name": "rejected",
+    "source": "http://127.0.0.1:18081/#/folio/flood-hearing-241874/v/1",
+    "time": "2027-01-01T06:32:03.478Z",
+    "viewport": {
+      "width": 1366,
+      "height": 950
+    },
+    "clip": {
+      "x": 125,
+      "y": 1999,
+      "width": 641,
+      "height": 599
+    }
+  },
+  {
+    "name": "policy",
+    "source": "http://127.0.0.1:18081/#/folio/flood-hearing-241874/v/1/lab",
+    "time": "2027-01-01T06:32:03.860Z",
+    "viewport": {
+      "width": 1366,
+      "height": 950
+    },
+    "clip": {
+      "x": 780,
+      "y": 401,
+      "width": 471,
+      "height": 428
+    }
+  },
+  {
+    "name": "inspections",
+    "source": "http://127.0.0.1:18081/#/folio/flood-hearing-241874/v/1/lab",
+    "time": "2027-01-01T06:32:04.098Z",
+    "viewport": {
+      "width": 1366,
+      "height": 950
+    },
+    "clip": {
+      "x": 115,
+      "y": 401,
+      "width": 661,
+      "height": 452
+    }
+  },
+  {
+    "name": "published",
+    "source": "http://127.0.0.1:18081/#/folio/flood-hearing-241874/ledger",
+    "time": "2027-01-01T06:32:04.913Z",
+    "viewport": {
+      "width": 1060,
+      "height": 950
+    },
+    "clip": {
+      "x": 53,
+      "y": 183,
+      "width": 954,
+      "height": 581
+    }
+  },
+  {
+    "name": "conflict",
+    "source": "http://127.0.0.1:18082/#/folio/ash-appeal-241874/v/7/ledger",
+    "time": "2027-01-01T06:32:05.919Z",
+    "viewport": {
+      "width": 1024,
+      "height": 950
+    },
+    "clip": {
+      "x": 36,
+      "y": 325,
+      "width": 952,
+      "height": 516
+    }
+  },
+  {
+    "name": "correction",
+    "source": "http://127.0.0.1:18082/#/folio/ash-appeal-241874/v/7/ledger",
+    "time": "2027-01-01T06:32:06.167Z",
+    "viewport": {
+      "width": 1024,
+      "height": 950
+    },
+    "clip": {
+      "x": 44,
+      "y": 1360,
+      "width": 456,
+      "height": 311
+    }
+  },
+  {
+    "name": "withdraw",
+    "source": "http://127.0.0.1:18082/#/folio/ash-appeal-241874/v/7/ledger",
+    "time": "2027-01-01T06:32:06.481Z",
+    "viewport": {
+      "width": 1024,
+      "height": 950
+    },
+    "clip": {
+      "x": 516,
+      "y": 850,
+      "width": 472,
+      "height": 464
+    }
+  },
+  {
+    "name": "revised",
+    "source": "http://127.0.0.1:18082/#/folio/ash-appeal-241874/v/8/ledger",
+    "time": "2027-01-01T06:32:06.826Z",
+    "viewport": {
+      "width": 1024,
+      "height": 950
+    },
+    "clip": {
+      "x": 36,
+      "y": 325,
+      "width": 952,
+      "height": 511
+    }
+  },
+  {
+    "name": "reason",
+    "source": "http://127.0.0.1:18082/#/folio/ash-appeal-241874/v/8/ledger",
+    "time": "2027-01-01T06:32:07.065Z",
+    "viewport": {
+      "width": 1024,
+      "height": 950
+    },
+    "clip": {
+      "x": 514,
+      "y": 843,
+      "width": 476,
+      "height": 242
+    }
+  },
+  {
+    "name": "phone",
+    "source": "http://127.0.0.1:18081/#/folio/proof-mycm7yxm/lab",
+    "time": "2027-01-01T06:32:08.638Z",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  {
+    "name": "recorded",
+    "source": "http://127.0.0.1:18081/#/folio/proof-mycm7yxm/lab",
+    "time": "2027-01-01T06:32:08.975Z",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  {
+    "name": "settled",
+    "source": "http://127.0.0.1:18081/#/folio/proof-mycm7yxm/lab",
+    "time": "2027-01-01T06:32:09.568Z",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    }
+  },
+  {
+    "name": "desk",
+    "source": "http://127.0.0.1:18081/#/folio/flood-hearing-241874/v/1",
+    "time": "2027-01-01T06:35:03.443Z",
+    "viewport": {
+      "width": 1366,
+      "height": 950
+    },
+    "clip": {
+      "x": 125,
+      "y": 16,
+      "width": 1116,
+      "height": 1226
+    }
+  }
+]

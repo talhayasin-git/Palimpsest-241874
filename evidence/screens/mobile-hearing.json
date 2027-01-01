@@ -1,0 +1,857 @@
+{
+  "schema": "palimpsest-evidence-v1",
+  "exportedAt": "2027-01-01T06:32:10.432Z",
+  "folio": "proof-mycm7yxm",
+  "collectionRevision": "catalogue-167600ea3a2f66c4",
+  "model": {
+    "version": "logit-2",
+    "algorithm": "logit",
+    "featureOrder": [
+      "bias",
+      "ink/100",
+      "fibres/100",
+      "gap/25"
+    ],
+    "transforms": [
+      "clamp ink to [0,100], divide by 100",
+      "clamp fibres to [0,100], divide by 100",
+      "clamp gap to [0,25], divide by 25",
+      "clamp logit z to [-35,35], sigmoid p clamped to [1e-9, 1-1e-9]"
+    ],
+    "w": [
+      -2.743872896586004,
+      3.6972003888673326,
+      3.275304803929472,
+      -2.258646510890275
+    ],
+    "trainingBatches": "1-75 (select), 1-90 (refit)",
+    "devBatches": "76-90",
+    "evalBatches": "91-120",
+    "trainingRows": 1620,
+    "seed": null,
+    "command": "npm run train",
+    "devBrier": 0.18461446899041836,
+    "brier": 0.15957418107096083,
+    "input": "data/archive.json",
+    "inputSha256": "80c1d5b48cf30e83afeaec6620a3c4dd864160642179dca2b0d4d9fff206bac8",
+    "refits": {
+      "constant": 0.4351851851851852,
+      "logit": [
+        -2.743872896586004,
+        3.6972003888673326,
+        3.275304803929472,
+        -2.258646510890275
+      ],
+      "interaction": [
+        -2.382202624053071,
+        3.0339857719428873,
+        2.6527695264767597,
+        -2.123290899517865,
+        1.0949956778925998,
+        -0.04361827733954507,
+        -0.11962129297258486
+      ]
+    },
+    "optimizer": {
+      "epochs": 220,
+      "learningRate": 0.025,
+      "decay": 0.01,
+      "l2": [
+        0.0002,
+        0.0005
+      ],
+      "order": "file"
+    },
+    "comparison": {
+      "dev": {
+        "constant": 0.24509245541838098,
+        "logit": 0.18461446899041836,
+        "logit-interaction": 0.18563251881590465
+      },
+      "test": {
+        "constant": 0.24363854595336043,
+        "logit": 0.15957418107096083,
+        "logit-interaction": 0.16087633343921634
+      }
+    }
+  },
+  "opening": {
+    "collection": {
+      "name": "The Flood Depositions",
+      "length": 6,
+      "budget": 4,
+      "allowance": 1,
+      "fragments": [
+        {
+          "id": "A",
+          "words": "At dawn,",
+          "slots": [
+            0
+          ],
+          "marks": "^a",
+          "ink": 12,
+          "fibres": 21,
+          "level": 2,
+          "turn": false
+        },
+        {
+          "id": "B",
+          "words": "At dusk,",
+          "slots": [
+            0
+          ],
+          "marks": "^b",
+          "ink": 71,
+          "fibres": 79,
+          "level": 17,
+          "turn": false
+        },
+        {
+          "id": "Q",
+          "words": "the queen",
+          "slots": [
+            1
+          ],
+          "marks": "?x",
+          "ink": 20,
+          "fibres": 28,
+          "level": 3,
+          "turn": false
+        },
+        {
+          "id": "W",
+          "words": "the warden",
+          "slots": [
+            1
+          ],
+          "marks": "?x",
+          "ink": 74,
+          "fibres": 56,
+          "level": 16,
+          "turn": false
+        },
+        {
+          "id": "D",
+          "words": "did",
+          "slots": [
+            2
+          ],
+          "marks": "x?",
+          "ink": 36,
+          "fibres": 18,
+          "level": 9,
+          "turn": true
+        },
+        {
+          "id": "E",
+          "words": "did",
+          "slots": [
+            2
+          ],
+          "marks": "x?",
+          "ink": 57,
+          "fibres": 41,
+          "level": 12,
+          "turn": true
+        },
+        {
+          "id": "N",
+          "words": "not",
+          "slots": [
+            3
+          ],
+          "marks": "?z",
+          "ink": 52,
+          "fibres": 63,
+          "level": 14,
+          "turn": false
+        },
+        {
+          "id": "I",
+          "words": "indeed",
+          "slots": [
+            3
+          ],
+          "marks": "?z",
+          "ink": 31,
+          "fibres": 27,
+          "level": 10,
+          "turn": false
+        },
+        {
+          "id": "O",
+          "words": "order",
+          "slots": [
+            4
+          ],
+          "marks": "z?",
+          "ink": 44,
+          "fibres": 37,
+          "level": 11,
+          "turn": true
+        },
+        {
+          "id": "P",
+          "words": "order",
+          "slots": [
+            4
+          ],
+          "marks": "z?",
+          "ink": 64,
+          "fibres": 71,
+          "level": 20,
+          "turn": true
+        },
+        {
+          "id": "G",
+          "words": "the gates opened.",
+          "slots": [
+            5
+          ],
+          "marks": "r$",
+          "ink": 63,
+          "fibres": 59,
+          "level": 16,
+          "turn": false
+        },
+        {
+          "id": "H",
+          "words": "the gates opened.",
+          "slots": [
+            5
+          ],
+          "marks": "s$",
+          "ink": 17,
+          "fibres": 26,
+          "level": 6,
+          "turn": false
+        }
+      ],
+      "cards": [
+        {
+          "box": "Ochre",
+          "yes": true,
+          "kind": "same",
+          "a": "D",
+          "b": "Q"
+        },
+        {
+          "box": "Ochre",
+          "yes": false,
+          "kind": "turned",
+          "a": "D",
+          "b": ""
+        },
+        {
+          "box": "Slate",
+          "yes": true,
+          "kind": "same",
+          "a": "N",
+          "b": "G"
+        },
+        {
+          "box": "Slate",
+          "yes": true,
+          "kind": "same",
+          "a": "P",
+          "b": "G"
+        },
+        {
+          "box": "Reed",
+          "yes": true,
+          "kind": "upper",
+          "a": "E",
+          "b": ""
+        },
+        {
+          "box": "Reed",
+          "yes": false,
+          "kind": "turned",
+          "a": "O",
+          "b": ""
+        }
+      ],
+      "tests": [
+        {
+          "id": "T1",
+          "cost": 2,
+          "patches": [
+            "Q1",
+            "D1"
+          ],
+          "kind": "same",
+          "a": "Q",
+          "b": "D"
+        },
+        {
+          "id": "T2",
+          "cost": 2,
+          "patches": [
+            "D2",
+            "N1"
+          ],
+          "kind": "same",
+          "a": "D",
+          "b": "N"
+        },
+        {
+          "id": "T3",
+          "cost": 1,
+          "patches": [
+            "D1"
+          ],
+          "kind": "upper",
+          "a": "D",
+          "b": ""
+        },
+        {
+          "id": "T4",
+          "cost": 1,
+          "patches": [
+            "N1",
+            "O1"
+          ],
+          "kind": "same",
+          "a": "N",
+          "b": "O"
+        },
+        {
+          "id": "T5",
+          "cost": 2,
+          "patches": [
+            "Q1",
+            "O2"
+          ],
+          "kind": "same",
+          "a": "Q",
+          "b": "O"
+        },
+        {
+          "id": "T6",
+          "cost": 1,
+          "patches": [
+            "W1"
+          ],
+          "kind": "upper",
+          "a": "W",
+          "b": ""
+        },
+        {
+          "id": "T7",
+          "cost": 1,
+          "patches": [
+            "E1"
+          ],
+          "kind": "turned",
+          "a": "E",
+          "b": ""
+        },
+        {
+          "id": "T8",
+          "cost": 2,
+          "patches": [
+            "G1",
+            "I1"
+          ],
+          "kind": "same",
+          "a": "G",
+          "b": "I"
+        },
+        {
+          "id": "T9",
+          "cost": 1,
+          "patches": [
+            "P1"
+          ],
+          "kind": "upper",
+          "a": "P",
+          "b": ""
+        }
+      ]
+    },
+    "budget": 4,
+    "allowance": 1
+  },
+  "latest": {
+    "phase": "Published",
+    "version": 7,
+    "pending": "",
+    "budget": 1,
+    "readings": [
+      {
+        "test": "T4",
+        "answer": "yes",
+        "revision": 1
+      },
+      {
+        "test": "T5",
+        "answer": "no",
+        "revision": 1
+      }
+    ],
+    "folio": "proof-mycm7yxm",
+    "available": [
+      "T3",
+      "T6",
+      "T7",
+      "T9"
+    ],
+    "consumedPatches": [
+      "N1",
+      "O1",
+      "O2",
+      "Q1"
+    ],
+    "blankUsed": false,
+    "collectionName": "The Flood Depositions",
+    "collectionRevision": "catalogue-167600ea3a2f66c4",
+    "modelVersion": "logit-2",
+    "finding": {
+      "verdict": "Affirmed",
+      "negative": 0,
+      "positive": 4,
+      "pairs": 0,
+      "total": 4,
+      "transcriptions": 1,
+      "confidence": 0,
+      "candidates": [
+        {
+          "key": "A+.W+.E+.N+.O+.H+/B+.Q+.D+.I+.P+.G+",
+          "score": -2.772397320201275,
+          "weight": 0.3448246279910952,
+          "denied": false,
+          "lines": [
+            "At dawn, the warden did not order the gates opened.",
+            "At dusk, the queen did indeed order the gates opened."
+          ],
+          "names": [
+            [
+              "A+",
+              "W+",
+              "E+",
+              "N+",
+              "O+",
+              "H+"
+            ],
+            [
+              "B+",
+              "Q+",
+              "D+",
+              "I+",
+              "P+",
+              "G+"
+            ]
+          ],
+          "rejected": [
+            "Slate"
+          ],
+          "rejectedCards": [
+            {
+              "box": "Slate",
+              "cards": [
+                {
+                  "kind": "same",
+                  "a": "N",
+                  "b": "G",
+                  "yes": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "A+.W+.E-.N+.O+.H+/B+.Q+.D+.I+.P+.G+",
+          "score": -2.772397320201275,
+          "weight": 0.3448246279910952,
+          "denied": false,
+          "lines": [
+            "At dawn, the warden did not order the gates opened.",
+            "At dusk, the queen did indeed order the gates opened."
+          ],
+          "names": [
+            [
+              "A+",
+              "W+",
+              "E-",
+              "N+",
+              "O+",
+              "H+"
+            ],
+            [
+              "B+",
+              "Q+",
+              "D+",
+              "I+",
+              "P+",
+              "G+"
+            ]
+          ],
+          "rejected": [
+            "Slate"
+          ],
+          "rejectedCards": [
+            {
+              "box": "Slate",
+              "cards": [
+                {
+                  "kind": "same",
+                  "a": "N",
+                  "b": "G",
+                  "yes": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "A+.W+.E+.N+.O+.G+/B+.Q+.D+.I+.P+.H+",
+          "score": -3.570877373680755,
+          "weight": 0.15517537200890474,
+          "denied": false,
+          "lines": [
+            "At dawn, the warden did not order the gates opened.",
+            "At dusk, the queen did indeed order the gates opened."
+          ],
+          "names": [
+            [
+              "A+",
+              "W+",
+              "E+",
+              "N+",
+              "O+",
+              "G+"
+            ],
+            [
+              "B+",
+              "Q+",
+              "D+",
+              "I+",
+              "P+",
+              "H+"
+            ]
+          ],
+          "rejected": [
+            "Slate"
+          ],
+          "rejectedCards": [
+            {
+              "box": "Slate",
+              "cards": [
+                {
+                  "kind": "same",
+                  "a": "P",
+                  "b": "G",
+                  "yes": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+",
+          "score": -3.570877373680755,
+          "weight": 0.15517537200890474,
+          "denied": false,
+          "lines": [
+            "At dawn, the warden did not order the gates opened.",
+            "At dusk, the queen did indeed order the gates opened."
+          ],
+          "names": [
+            [
+              "A+",
+              "W+",
+              "E-",
+              "N+",
+              "O+",
+              "G+"
+            ],
+            [
+              "B+",
+              "Q+",
+              "D+",
+              "I+",
+              "P+",
+              "H+"
+            ]
+          ],
+          "rejected": [
+            "Slate"
+          ],
+          "rejectedCards": [
+            {
+              "box": "Slate",
+              "cards": [
+                {
+                  "kind": "same",
+                  "a": "P",
+                  "b": "G",
+                  "yes": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "contrast": null,
+      "strongestDenial": null,
+      "strongestAffirmation": {
+        "key": "A+.W+.E+.N+.O+.H+/B+.Q+.D+.I+.P+.G+",
+        "score": -2.772397320201275,
+        "lines": [
+          "At dawn, the warden did not order the gates opened.",
+          "At dusk, the queen did indeed order the gates opened."
+        ]
+      },
+      "changedPositions": [],
+      "seamDiffs": [],
+      "explanation": {
+        "kind": "decisive",
+        "verdict": "Affirmed",
+        "minProof": [
+          "T4",
+          "T5"
+        ],
+        "minConflictCore": null,
+        "minWithdrawal": null,
+        "openingConsistent": true,
+        "checked": 4,
+        "note": "Smallest subset of nonblank modern readings that forces Affirmed (checked 4 subsets in increasing size, lexicographical order)."
+      },
+      "modelVersion": "logit-2",
+      "collectionName": "The Flood Depositions",
+      "collectionRevision": "catalogue-167600ea3a2f66c4",
+      "allowanceUsed": 1,
+      "folio": "proof-mycm7yxm",
+      "version": 7
+    },
+    "museumLabel": "Folio proof-mycm7yxm (v7) records an Affirmed reading across 4 admissible arrangements based on T4=yes, T5=no. In every surviving arrangement, the word \"not\" belongs to the warden's account rather than the queen's. This reflects only what the surviving depositions state, not a historical verdict on Queen Saira's conduct."
+  },
+  "events": [
+    {
+      "seq": 241,
+      "folio": "proof-mycm7yxm",
+      "version": 1,
+      "actor": "curator",
+      "key": "32f4f4d8-bfeb-489e-9e26-952f016b1d11",
+      "command": {
+        "key": "32f4f4d8-bfeb-489e-9e26-952f016b1d11",
+        "version": 0,
+        "action": "open"
+      },
+      "snapshot": {
+        "phase": "Study",
+        "version": 1,
+        "pending": "",
+        "budget": 4,
+        "readings": []
+      },
+      "at": "2027-01-01T06:32:07.616Z",
+      "requestId": "1bcc8590-9109-4d3e-86c7-2c2a23443904",
+      "archive": "catalogue-167600ea3a2f66c4-ec396e507ef43644",
+      "release": "f43a95ca92cae78ed8afeaa62c42caf853c34d06",
+      "collectionRevision": "catalogue-167600ea3a2f66c4",
+      "modelVersion": "logit-2"
+    },
+    {
+      "seq": 242,
+      "folio": "proof-mycm7yxm",
+      "version": 2,
+      "actor": "curator",
+      "key": "f2b78541-da35-4b87-a082-ad51785ed55d",
+      "command": {
+        "key": "f2b78541-da35-4b87-a082-ad51785ed55d",
+        "version": 1,
+        "action": "authorise",
+        "test": "T4"
+      },
+      "snapshot": {
+        "phase": "Pending",
+        "version": 2,
+        "pending": "T4",
+        "budget": 3,
+        "readings": []
+      },
+      "at": "2027-01-01T06:32:07.819Z",
+      "requestId": "ac883d82-7c61-451f-b359-3486742e8826",
+      "archive": "catalogue-167600ea3a2f66c4-ec396e507ef43644",
+      "release": "f43a95ca92cae78ed8afeaa62c42caf853c34d06",
+      "collectionRevision": "catalogue-167600ea3a2f66c4",
+      "modelVersion": "logit-2"
+    },
+    {
+      "seq": 243,
+      "folio": "proof-mycm7yxm",
+      "version": 3,
+      "actor": "examiner",
+      "key": "04ec8186-c6fc-490b-a93a-b47975ac4849",
+      "command": {
+        "key": "04ec8186-c6fc-490b-a93a-b47975ac4849",
+        "version": 2,
+        "action": "record",
+        "test": "T4",
+        "answer": "yes"
+      },
+      "snapshot": {
+        "phase": "Study",
+        "version": 3,
+        "pending": "",
+        "budget": 3,
+        "readings": [
+          {
+            "test": "T4",
+            "answer": "yes",
+            "revision": 1
+          }
+        ]
+      },
+      "at": "2027-01-01T06:32:08.695Z",
+      "requestId": "e9ce0f64-b5cd-400f-832a-7980ee9723fa",
+      "archive": "catalogue-167600ea3a2f66c4-ec396e507ef43644",
+      "release": "f43a95ca92cae78ed8afeaa62c42caf853c34d06",
+      "collectionRevision": "catalogue-167600ea3a2f66c4",
+      "modelVersion": "logit-2"
+    },
+    {
+      "seq": 244,
+      "folio": "proof-mycm7yxm",
+      "version": 4,
+      "actor": "curator",
+      "key": "a1ca4b0d-39c8-4592-8504-8bcace6a730a",
+      "command": {
+        "key": "a1ca4b0d-39c8-4592-8504-8bcace6a730a",
+        "version": 3,
+        "action": "authorise",
+        "test": "T5"
+      },
+      "snapshot": {
+        "phase": "Pending",
+        "version": 4,
+        "pending": "T5",
+        "budget": 1,
+        "readings": [
+          {
+            "test": "T4",
+            "answer": "yes",
+            "revision": 1
+          }
+        ]
+      },
+      "at": "2027-01-01T06:32:09.132Z",
+      "requestId": "dfe2cc60-c8c5-4703-a745-bfd200a5027b",
+      "archive": "catalogue-167600ea3a2f66c4-ec396e507ef43644",
+      "release": "f43a95ca92cae78ed8afeaa62c42caf853c34d06",
+      "collectionRevision": "catalogue-167600ea3a2f66c4",
+      "modelVersion": "logit-2"
+    },
+    {
+      "seq": 245,
+      "folio": "proof-mycm7yxm",
+      "version": 5,
+      "actor": "examiner",
+      "key": "843481b7-32aa-4678-837f-6315f359f9e1",
+      "command": {
+        "key": "843481b7-32aa-4678-837f-6315f359f9e1",
+        "version": 4,
+        "action": "record",
+        "test": "T5",
+        "answer": "no"
+      },
+      "snapshot": {
+        "phase": "Study",
+        "version": 5,
+        "pending": "",
+        "budget": 1,
+        "readings": [
+          {
+            "test": "T4",
+            "answer": "yes",
+            "revision": 1
+          },
+          {
+            "test": "T5",
+            "answer": "no",
+            "revision": 1
+          }
+        ]
+      },
+      "at": "2027-01-01T06:32:09.288Z",
+      "requestId": "4799ac59-50a0-4382-b191-2aff6882eff3",
+      "archive": "catalogue-167600ea3a2f66c4-ec396e507ef43644",
+      "release": "f43a95ca92cae78ed8afeaa62c42caf853c34d06",
+      "collectionRevision": "catalogue-167600ea3a2f66c4",
+      "modelVersion": "logit-2"
+    },
+    {
+      "seq": 246,
+      "folio": "proof-mycm7yxm",
+      "version": 6,
+      "actor": "curator",
+      "key": "e66f6025-4fb8-4f07-bca2-14617f18cc44",
+      "command": {
+        "key": "e66f6025-4fb8-4f07-bca2-14617f18cc44",
+        "version": 5,
+        "action": "submit"
+      },
+      "snapshot": {
+        "phase": "Review",
+        "version": 6,
+        "pending": "",
+        "budget": 1,
+        "readings": [
+          {
+            "test": "T4",
+            "answer": "yes",
+            "revision": 1
+          },
+          {
+            "test": "T5",
+            "answer": "no",
+            "revision": 1
+          }
+        ]
+      },
+      "at": "2027-01-01T06:32:09.721Z",
+      "requestId": "5aa515f0-f41b-4ef2-9fbd-405e8a0962b7",
+      "archive": "catalogue-167600ea3a2f66c4-ec396e507ef43644",
+      "release": "f43a95ca92cae78ed8afeaa62c42caf853c34d06",
+      "collectionRevision": "catalogue-167600ea3a2f66c4",
+      "modelVersion": "logit-2"
+    },
+    {
+      "seq": 247,
+      "folio": "proof-mycm7yxm",
+      "version": 7,
+      "actor": "historian",
+      "key": "203121d4-6a01-4add-bd81-75d518d7f729",
+      "command": {
+        "key": "203121d4-6a01-4add-bd81-75d518d7f729",
+        "version": 6,
+        "action": "publish"
+      },
+      "snapshot": {
+        "phase": "Published",
+        "version": 7,
+        "pending": "",
+        "budget": 1,
+        "readings": [
+          {
+            "test": "T4",
+            "answer": "yes",
+            "revision": 1
+          },
+          {
+            "test": "T5",
+            "answer": "no",
+            "revision": 1
+          }
+        ]
+      },
+      "at": "2027-01-01T06:32:10.287Z",
+      "requestId": "f53fe077-860f-49c8-93d6-bbbe407d0b79",
+      "archive": "catalogue-167600ea3a2f66c4-ec396e507ef43644",
+      "release": "f43a95ca92cae78ed8afeaa62c42caf853c34d06",
+      "collectionRevision": "catalogue-167600ea3a2f66c4",
+      "modelVersion": "logit-2"
+    }
+  ]
+}

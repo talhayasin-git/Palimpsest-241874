@@ -1,0 +1,76 @@
+{
+  "folio": "proof-mycm7yxm",
+  "cut": 7,
+  "evidence": {
+    "T4": "yes",
+    "T5": "no"
+  },
+  "total": 4,
+  "negative": 0,
+  "positive": 4,
+  "verdict": "Affirmed",
+  "witnesses": [
+    "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+"
+  ],
+  "table": [
+    {
+      "set": [],
+      "total": 32,
+      "negative": 16,
+      "positive": 16,
+      "verdict": "Disputed",
+      "witnesses": [
+        "A+.Q+.D+.N+.P+.G+/B+.W+.E-.I+.O+.H+",
+        "A+.Q+.D+.I+.O+.H+/B+.W+.E-.N+.P+.G+"
+      ],
+      "withdrawalSurvivors": 4
+    },
+    {
+      "set": [
+        "T4"
+      ],
+      "total": 8,
+      "negative": 4,
+      "positive": 4,
+      "verdict": "Disputed",
+      "witnesses": [
+        "A+.W+.E-.I+.P+.G+/B+.Q+.D+.N+.O+.H+",
+        "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+"
+      ],
+      "withdrawalSurvivors": 16
+    },
+    {
+      "set": [
+        "T5"
+      ],
+      "total": 16,
+      "negative": 12,
+      "positive": 4,
+      "verdict": "Disputed",
+      "witnesses": [
+        "A+.Q+.D+.N+.P+.G+/B+.W+.E-.I+.O+.H+",
+        "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+"
+      ],
+      "withdrawalSurvivors": 8
+    },
+    {
+      "set": [
+        "T4",
+        "T5"
+      ],
+      "total": 4,
+      "negative": 0,
+      "positive": 4,
+      "verdict": "Affirmed",
+      "witnesses": [
+        "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+"
+      ],
+      "withdrawalSurvivors": 32
+    }
+  ],
+  "minimum": [
+    "T4",
+    "T5"
+  ],
+  "withdraw": null
+}

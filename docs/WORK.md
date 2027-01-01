@@ -1,6 +1,6 @@
 # Engineering board and work record
 
-Project owner and defence candidate: Talha Yasin, 241874. This is a retrospective local board. The work below was AI-assisted. External approval and an independent human usability session have not been recorded.
+Talha Yasin, 241874, owns this project. This is a retrospective local board. The work below was AI-assisted. External approval and an independent human usability session have not been recorded.
 
 | Story | User outcome and acceptance test | Depends on | Owner | Review state |
 |---|---|---|---|---|
@@ -34,16 +34,21 @@ Definition of done: satisfy the story with validated inputs and accessible role 
 3. Confirm current version in PostgreSQL before Redis. A Redis-only latest pointer risks serving stale evidence after an interrupted invalidation. The cold/warm sequence and no-cache test support the extra query. Reconsider if measured database saturation warrants a different consistent read path.
 4. Preserve immutable physical keys independently of transcription. Identical words can have different patch observations. The opening has 32 arrangements and four transcriptions. Revisit only if the archive stops identifying individual strips.
 
-Codex assisted with requirements mapping, implementation, browser automation, testing, release operations, analysis and this report. The suggested initial greedy comparison was rejected after tracing its optimal children. The corrected result is tested. A browser assertion initially used the wrong punctuation. Comparing the recorded accessibility output to the page identified the mismatch. The repeated four-journey suite passed. The scan identified package-manager dependencies and prompted the runtime change. The candidate must personally explain these choices during defence.
+Codex assisted with requirements mapping, implementation, browser automation, testing, release operations, analysis and this report. The suggested initial greedy comparison was rejected after tracing its optimal children. The corrected result is tested. A browser assertion initially used the wrong punctuation. Comparing the recorded accessibility output to the page identified the mismatch. The repeated four-journey suite passed. The scan identified package-manager dependencies and prompted the runtime change.
 
-## Usability observation and defence
+## Usability checks
 
 An inspection of the earlier UI found that a reader had to scan separate journal lines for the old answer and the correction. The revised version links the old event directly to its superseding version and shows the operator and reason. The automated repeat found the link and preserved the old reading across navigation. This is a browser test. For the open human check, ask an independent reader to find the original L3, who changed it and why without hints. Record elapsed time, errors, feedback, any redesign and repeat observation.
 
-For the viva, load Ash v7, explain why all pairs of observations remain possible, then visit v8 and trace the changed command. In a fresh Flood folio, compare T6 and T4, predict a blank and verify the patches before recording. For a change, edit a copied test price or slot, restart in a separate database, rerun the independent checker and explain differences in admissibility versus the policy.
+To reproduce the correction, load Ash v7, explain why all pairs of observations remain possible, then visit v8 and trace the changed command. In a fresh Flood folio, compare T6 and T4, predict a blank and verify the patches before recording. For a change, edit a copied test price or slot, restart in a separate database, rerun the independent checker and explain differences in admissibility versus the policy.
 
 ## Local release acceptance
 
 The two release tags share identical src, web and data trees. The first scanner run reported 49 high or critical findings including 36 fixable entries in npm tooling. The runtime recheck reported eleven high and one critical finding without fixed versions. A critical finding is still a risk. The lab is isolated and public promotion is not approved. The dependency audit has three moderate entries. Rebuild with a patched base and rescan before wider use.
 
 Both images were pushed only to the private loopback registry. The final digest was used first in the restored environment and then on the two-replica lab. The original publication, including all seven journal entries, matched in both. Each also produced a fresh v7 via authenticated actions. The hosted workflow and its protected approvals are configured in source but not executed here.
+
+
+## Screenshot review
+
+In the first 1366-pixel run the strip labels were pale against the parchment and a sixth tile wrapped to the next line. The desk patch sets dark text and one desktop column per slot. A Chrome assertion now verifies that all six strips fit on the same row and that their text uses the intended colour. The fresh mobile hearing was published at v7 and downloaded through the historian console. The report shows the captured screens from both collections and the recorded incident window.

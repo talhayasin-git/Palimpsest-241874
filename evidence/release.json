@@ -4,7 +4,7 @@
   "board": "docs/WORK.md",
   "branch": "feature/hearing-audit",
   "starter": "68f6088",
-  "submission": "v1.1.0-exam",
+  "submission": "v1.1.1-exam",
   "measured": {
     "tag": "v1.1.0-app",
     "commit": "1aa934798e098725ce5f6b7730cf30a7b2dd213a",
@@ -50,5 +50,21 @@
   },
   "verification": "42 unit, domain, reference and regression cases passed. 22 requests verified. 4 Chromium workflows passed. Staging and two-replica lab both published v7. Prior publication matched.",
   "review": "Local Git request-pull and self-review only. No external PR approval, GitHub Actions run, independent human observation or course submission claimed.",
-  "registry": "Loopback only. Rebuild with Dockerfile on a different host. Never export credentials."
+  "registry": "Loopback only. Rebuild with Dockerfile on a different host. Never export credentials.",
+  "desk": {
+    "tag": "v1.1.1-desk",
+    "commit": "f43a95ca92cae78ed8afeaa62c42caf853c34d06",
+    "image": "127.0.0.1:15555/palimpsest@sha256:0eebd8c0774792ec6b6ccbf89230ffbab2e958766a777ba367ad207e9fe9579b",
+    "scope": "Flood desk layout, contrast, screenshot capture and browser assertions. The historical performance run and Ash deployment retain their original identities.",
+    "checks": [
+      "desk-tests.xml",
+      "desk-integration.json",
+      "desk-restore.json",
+      "desk-browser.json",
+      "desk-scan.json",
+      "desk-check.txt",
+      "screens/mobile-hearing.json"
+    ],
+    "report": "11 pages, 16 actual screenshots. Capture metadata in screens/index.json. Grafana and Playwright screenshots are from the measured run and the repeated Chrome suite respectively."
+  }
 }

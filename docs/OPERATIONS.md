@@ -2,7 +2,7 @@
 
 ## Fresh lab
 
-Use Docker Compose v2, Node 22.12+ or 24, npm, a supported Chromium browser and a private project directory. Start in the extracted source root. In PowerShell use npm.cmd if PowerShell blocks npm.ps1. The following commands use Bash. For the submitted runtime set the release field to the v1.1.0-runtime commit shown below. Generate secrets once. Keep .env outside the submission.
+Use Docker Compose v2, Node 22.12+ or 24, npm, a supported Chromium browser and a private project directory. Start in the extracted source root. In PowerShell use npm.cmd if PowerShell blocks npm.ps1. The following commands use Bash. For the submitted runtime set the release field to the v1.1.1-desk commit shown below. Generate secrets once. Keep .env outside the submission.
 
     npm ci
     npm run check
@@ -16,7 +16,7 @@ Use Docker Compose v2, Node 22.12+ or 24, npm, a supported Chromium browser and 
     export EDGE_PORT=18081 PROM_PORT=19090 GRAFANA_PORT=13100
     export BASE_URL=http://127.0.0.1:18081
     export IMAGE=palimpsest:exam
-    docker build --build-arg RELEASE_ID=4e9c37387bcfa0247b71646e8585251e6aa380ef -t "$IMAGE" .
+    docker build --build-arg RELEASE_ID=f43a95ca92cae78ed8afeaa62c42caf853c34d06 -t "$IMAGE" .
     docker compose up --no-build -d --wait
     curl -fsS "$BASE_URL/health"
     REQUIRE_REDIS=1 node --env-file=.env scripts/integration.cjs
@@ -79,7 +79,7 @@ Restore into a fresh isolated project. Use the same .env and IMAGE. Run from the
     restore_lab up -d rehearsal
     export BASE_URL=http://127.0.0.1:18084
     curl --retry 15 --retry-connrefused -fsS "$BASE_URL/health"
-    EXPECTED_RELEASE=4e9c37387bcfa0247b71646e8585251e6aa380ef node --env-file=.env scripts/restore-check.cjs
+    EXPECTED_RELEASE=f43a95ca92cae78ed8afeaa62c42caf853c34d06 node --env-file=.env scripts/restore-check.cjs
     node scripts/replay.cjs exports/restored.json
 
 The supplied restore check compares the original measured database to the packaged publication, including timestamps and command IDs. For a new run replace its reference export with that run's publication. The catalogue, ordered validated decisions, actors, timestamps, keys, revisions, folio and responses are durable. Derived worlds, weights, policies and cache entries are disposable. The service uses snapshots to answer retries and speed recovery. The journal plus original inputs suffices to recompute state.
@@ -104,3 +104,7 @@ Cache keys use palimpsest:ARCHIVE:folio:ID:live:VERSION (20 seconds) or :vVERSIO
 Use a private GitHub repository with GHCR write access only in the publish job. Require protected main, reviewer approval and the verify job. Set ENABLE_RELEASE=yes only on the intended project. Configure distinct staging and examination environments, isolated Linux runners labelled palimpsest, separate protected RELEASE_DIR values with private .env and unique ports, registry read credentials and required independent examination approvers. The workflow stores machine-readable checks and promotes the same saved, tested image by digest. The release script migrates before application replacement, verifies the exact revision and runs an authenticated publication. The previous digest and revision are stored for rollback. Use compatible migrations and preserve backups. A failed check blocks the workflow.
 
 Local rollback used ops/restore.yaml. The deliberately failing image was built from the tested image with CMD ["node","-e","process.exit(78)"]. Switch IMAGE to the failing tag, run restore_lab up -d rehearsal, verify exit 78, restore the previous digest, repeat launch and run restore-check.cjs. The pre-existing seven events and published view matched. The registry address in release.json belongs to this lab. Source rebuild is the portable path.
+
+## Reproduce the report images
+
+Start both published collections on the lab ports described above, in a disposable working copy. Use the specified hearing names and the same accounts for both. Run scripts/report-screens.cjs with Node and the generated environment file. Set CHROME_CHANNEL to chrome when using the installed browser. This records another hearing and writes the captures under evidence/screens. Keep an original copy of the evidence before repeating. The Chrome summary is a screenshot of the Playwright HTML reporter. The Grafana screenshot shows the original outage interval.

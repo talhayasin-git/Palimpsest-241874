@@ -69,7 +69,7 @@ async function run() {
     await chosen.waitFor();
     await chosen.getByRole("button", { name: /fragment N / }).click();
     await f.getByText(/Fragment N:/).waitFor();
-    await snap(f, "desk", f.locator("header"), chosen);
+    await snap(f, "desk", f.locator("header"), f.locator("aside .paper"));
     await snap(
       f,
       "fragment",
