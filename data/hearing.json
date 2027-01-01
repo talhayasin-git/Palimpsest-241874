@@ -1,0 +1,9 @@
+[
+ {"action":"open"},
+ {"action":"authorise","test":"T4"},
+ {"action":"record","test":"T4","answer":"yes"},
+ {"action":"authorise","test":"T5"},
+ {"action":"record","test":"T5","answer":"no"},
+ {"action":"submit"},
+ {"action":"publish"}
+]

@@ -1,0 +1,6 @@
+global:
+  scrape_interval: 5s
+scrape_configs:
+  - folio_name: palimpsest
+    static_configs:
+      - targets: ['east:3000', 'west:3000']

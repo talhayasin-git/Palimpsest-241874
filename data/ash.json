@@ -1,0 +1,217 @@
+{
+  "name": "The Ash Copy",
+  "length": 6,
+  "budget": 3,
+  "allowance": 0,
+  "fragments": [
+    {
+      "id": "A",
+      "words": "At dawn,",
+      "slots": [
+        0
+      ],
+      "marks": "^a",
+      "ink": 12,
+      "fibres": 21,
+      "level": 2,
+      "turn": false
+    },
+    {
+      "id": "B",
+      "words": "At dusk,",
+      "slots": [
+        0
+      ],
+      "marks": "^b",
+      "ink": 71,
+      "fibres": 79,
+      "level": 17,
+      "turn": false
+    },
+    {
+      "id": "Q",
+      "words": "the queen",
+      "slots": [
+        1
+      ],
+      "marks": "?x",
+      "ink": 20,
+      "fibres": 28,
+      "level": 3,
+      "turn": false
+    },
+    {
+      "id": "W",
+      "words": "the warden",
+      "slots": [
+        1
+      ],
+      "marks": "?x",
+      "ink": 74,
+      "fibres": 56,
+      "level": 16,
+      "turn": false
+    },
+    {
+      "id": "D",
+      "words": "did",
+      "slots": [
+        2
+      ],
+      "marks": "x?",
+      "ink": 36,
+      "fibres": 18,
+      "level": 9,
+      "turn": false
+    },
+    {
+      "id": "E",
+      "words": "did",
+      "slots": [
+        2
+      ],
+      "marks": "x?",
+      "ink": 57,
+      "fibres": 41,
+      "level": 12,
+      "turn": false
+    },
+    {
+      "id": "N",
+      "words": "not",
+      "slots": [
+        3
+      ],
+      "marks": "?z",
+      "ink": 52,
+      "fibres": 63,
+      "level": 14,
+      "turn": false
+    },
+    {
+      "id": "I",
+      "words": "indeed",
+      "slots": [
+        3
+      ],
+      "marks": "?z",
+      "ink": 31,
+      "fibres": 27,
+      "level": 10,
+      "turn": false
+    },
+    {
+      "id": "O",
+      "words": "order",
+      "slots": [
+        4
+      ],
+      "marks": "z?",
+      "ink": 44,
+      "fibres": 37,
+      "level": 11,
+      "turn": false
+    },
+    {
+      "id": "P",
+      "words": "order",
+      "slots": [
+        4
+      ],
+      "marks": "z?",
+      "ink": 64,
+      "fibres": 71,
+      "level": 20,
+      "turn": false
+    },
+    {
+      "id": "G",
+      "words": "the gates opened.",
+      "slots": [
+        5
+      ],
+      "marks": "r$",
+      "ink": 63,
+      "fibres": 59,
+      "level": 16,
+      "turn": false
+    },
+    {
+      "id": "H",
+      "words": "the gates opened.",
+      "slots": [
+        5
+      ],
+      "marks": "s$",
+      "ink": 17,
+      "fibres": 26,
+      "level": 6,
+      "turn": false
+    }
+  ],
+  "cards": [
+    {
+      "box": "Salt",
+      "yes": true,
+      "kind": "upper",
+      "a": "Q",
+      "b": ""
+    },
+    {
+      "box": "Salt",
+      "yes": true,
+      "kind": "same",
+      "a": "G",
+      "b": "P"
+    },
+    {
+      "box": "Salt",
+      "yes": false,
+      "kind": "upper",
+      "a": "D",
+      "b": ""
+    }
+  ],
+  "tests": [
+    {
+      "id": "L1",
+      "cost": 1,
+      "patches": [
+        "N1"
+      ],
+      "kind": "upper",
+      "a": "I",
+      "b": ""
+    },
+    {
+      "id": "L2",
+      "cost": 1,
+      "patches": [
+        "H1"
+      ],
+      "kind": "same",
+      "a": "N",
+      "b": "H"
+    },
+    {
+      "id": "L3",
+      "cost": 1,
+      "patches": [
+        "Q1"
+      ],
+      "kind": "same",
+      "a": "Q",
+      "b": "G"
+    },
+    {
+      "id": "L4",
+      "cost": 1,
+      "patches": [
+        "D2"
+      ],
+      "kind": "turned",
+      "a": "D",
+      "b": ""
+    }
+  ]
+}

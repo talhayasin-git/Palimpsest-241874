@@ -1,0 +1,12 @@
+[
+ {"action":"open"},
+ {"action":"authorise","test":"L1"},
+ {"action":"record","test":"L1","answer":"yes"},
+ {"action":"authorise","test":"L2"},
+ {"action":"record","test":"L2","answer":"yes"},
+ {"action":"authorise","test":"L3"},
+ {"action":"record","test":"L3","answer":"no"},
+ {"action":"revise","test":"L3","answer":"yes","reason":"Second reading of the archived image."},
+ {"action":"submit"},
+ {"action":"publish"}
+]
