@@ -1,0 +1,23 @@
+services:
+  restored:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: evidence
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?}
+      POSTGRES_DB: evidence
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U evidence"]
+      interval: 2s
+      retries: 20
+  rehearsal:
+    image: ${IMAGE:?}
+    environment:
+      DATABASE_URL: postgres://evidence:${DB_PASSWORD:?}@restored:5432/evidence
+      JWT_SECRET: ${JWT_SECRET:?}
+      CURATOR_PASSWORD: ${CURATOR_PASSWORD:?}
+      EXAMINER_PASSWORD: ${EXAMINER_PASSWORD:?}
+      HISTORIAN_PASSWORD: ${HISTORIAN_PASSWORD:?}
+      COLLECTION: ${COLLECTION:-flood}
+    ports: ["127.0.0.1:${RESTORE_PORT:-18084}:3000"]
+    depends_on:
+      restored: {condition: service_healthy}

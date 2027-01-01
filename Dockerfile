@@ -6,6 +6,8 @@ COPY . .
 RUN npm run build && npm test && npm prune --omit=dev
 FROM node:22-bookworm-slim
 WORKDIR /opt/palimpsest
+# This runtime executes node directly. Keep build tooling in the builder.
+RUN rm -rf /usr/local/lib/node_modules/npm && rm -f /usr/local/bin/npm /usr/local/bin/npx
 COPY --from=build /opt/palimpsest/node_modules node_modules
 COPY --from=build /opt/palimpsest/dist dist
 COPY --from=build /opt/palimpsest/public public
