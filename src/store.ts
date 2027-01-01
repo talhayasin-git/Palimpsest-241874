@@ -203,6 +203,7 @@ export class Ledger {
 
   async readWithMeta(id: string, cut?: number) {
     const isHistorical = cut !== undefined;
+    if (!url) await this.tail;
     if (isHistorical && (!Number.isInteger(cut) || cut < 0)) {
       throw new BadRequestException("Unknown version");
     }

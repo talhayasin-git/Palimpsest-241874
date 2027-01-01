@@ -1073,7 +1073,7 @@ function Lab() {
                   {t.branches.map((b) => (
                     <div key={b.answer} className="ms-2 mb-2">
                       <p className="mb-0">
-                        <b>{b.answer}</b> ? {s.budget - t.cost} credits left ?{" "}
+                        <b>{b.answer}</b> · {s.budget - t.cost} credits left ·{" "}
                         {b.answer === "blank"
                           ? "no further blanks"
                           : "blank " +
@@ -1096,7 +1096,7 @@ function Lab() {
                               {nc.branches.map((nb) => (
                                 <div key={nb.answer}>
                                   {nb.answer} ({pct(nb.probability)}, {nb.size}{" "}
-                                  arrangements) ? {nb.nextDecision}, worst{" "}
+                                  arrangements) → {nb.nextDecision}, worst{" "}
                                   {nb.worst}, expected {nb.expected.toFixed(3)},
                                   cost {nb.expectedCost.toFixed(3)}
                                 </div>
@@ -1204,7 +1204,7 @@ function Archive() {
 
       <Finding f={v.finding} />
       <p>
-        {id} ? v{v.version} ? {v.collectionRevision} ? {v.modelVersion}
+        {id} · v{v.version} · {v.collectionRevision} · {v.modelVersion}
       </p>
       {[v.finding.strongestDenial, v.finding.strongestAffirmation]
         .filter(Boolean)
@@ -1347,11 +1347,11 @@ function Archive() {
                       <a href={"#/folio/" + id + "/v/" + r.version + "/ledger"}>
                         Superseded at v{r.version}
                       </a>{" "}
-                      by {r.actor} ? {r.command.reason}
+                      by {r.actor} · {r.command.reason}
                     </div>
                   ))}
               <small className="d-block ms-5">
-                {e.at} ? {e.requestId}{" "}
+                {e.at} · {e.requestId}{" "}
                 {e.version > v.version ? "(later decision)" : ""}
               </small>
             </div>
@@ -1466,9 +1466,9 @@ function Desk({ role, logout }) {
         setNotice(
           "Accepted " +
             cmd.action +
-            " ? v" +
+            " · v" +
             res.data.version +
-            " ? request " +
+            " · request " +
             res.meta.requestId,
         );
         setFolio(res.data);
@@ -1535,7 +1535,7 @@ function Desk({ role, logout }) {
 
       {fixedVersion !== undefined && (
         <p className="paper">
-          Frozen at v{fixedVersion} ? Read only ?{" "}
+          Frozen at v{fixedVersion} · Read only ·{" "}
           <NavLink to={"/folio/" + id}>Return to live reading</NavLink>
         </p>
       )}

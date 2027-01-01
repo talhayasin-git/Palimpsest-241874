@@ -10,7 +10,9 @@ COPY --from=build /opt/palimpsest/node_modules node_modules
 COPY --from=build /opt/palimpsest/dist dist
 COPY --from=build /opt/palimpsest/public public
 COPY data data
-ENV HOST=0.0.0.0
+ARG RELEASE_ID=local
+ENV HOST=0.0.0.0 RELEASE_ID=$RELEASE_ID
+LABEL org.opencontainers.image.revision=$RELEASE_ID
 USER node
 EXPOSE 3000
 CMD ["node","dist/main.js"]

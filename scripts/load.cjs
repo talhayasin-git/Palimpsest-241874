@@ -29,6 +29,7 @@ async function http(path, token, body) {
   return {
     ok: res.ok,
     status: res.status,
+    requestId: res.headers.get("X-Request-Id"),
     elapsed,
     node: res.headers.get("X-Node") || "unknown",
     cache: res.headers.get("X-Cache") || "none",
@@ -60,7 +61,8 @@ async function run() {
 
   // Warmup: 100 reads
   for (let i = 0; i < warmupCount; i++) {
-    await http("api/folio/citadel", historian);
+    if (!(await http("api/folio/citadel", historian)).ok)
+      throw Error("Warmup failed");
   }
 
   // Build deterministic operation queue
@@ -91,6 +93,8 @@ async function run() {
   const nodes = {};
   const cacheStats = {};
   const acceptedKeys = [];
+  const raw = [];
+  const startTime = new Date().toISOString();
   let unexpectedErrors = 0;
   let conflicts = 0;
   let cursor = 0;
@@ -99,7 +103,11 @@ async function run() {
   await Promise.all(
     Array.from({ length: concurrency }, async () => {
       while (cursor < queue.length) {
-        const op = queue[cursor++];
+        const index = cursor++;
+        const op = queue[index];
+        const at = new Date().toISOString();
+        if (index === 200 && process.env.INTERRUPT_MARKER)
+          fs.writeFileSync(process.env.INTERRUPT_MARKER, at);
         try {
           let r;
           if (op.type === "open") {
@@ -122,8 +130,20 @@ async function run() {
             else unexpectedErrors++;
             cacheStats[r.cache] = (cacheStats[r.cache] || 0) + 1;
           }
+          raw.push({
+            ...op,
+            index,
+            at,
+            requestId: r.requestId,
+            status: r.status,
+            elapsed: r.elapsed,
+            node: r.node,
+            cache: r.cache,
+            version: r.data?.version,
+          });
           nodes[r.node] = (nodes[r.node] || 0) + 1;
-        } catch {
+        } catch (err) {
+          raw.push({ ...op, index, at, status: 0, error: err.name });
           unexpectedErrors++;
         }
       }
@@ -134,7 +154,28 @@ async function run() {
   readTimes.sort((a, b) => a - b);
   writeTimes.sort((a, b) => a - b);
 
+  const finishTime = new Date().toISOString();
+  const reconciliation = [];
+  for (const op of queue.filter((x) => x.type === "open")) {
+    const history = await http("api/folio/" + op.folio + "/events", historian);
+    if (!history.ok) throw Error("Cannot verify " + op.folio);
+    const matches = history.data.filter((e) => e.key === op.key);
+    reconciliation.push({
+      ...op,
+      ack: acceptedKeys.some((k) => k.key === op.key),
+      matches: matches.length,
+      requestId: matches[0]?.requestId,
+    });
+  }
   const summary = {
+    startTime,
+    finishTime,
+    timeouts: raw.filter((x) => x.error === "TimeoutError").length,
+    networkErrors: raw.filter((x) => !x.status && x.error !== "TimeoutError")
+      .length,
+    httpErrors: raw.filter((x) => x.status >= 400).length,
+    verified: reconciliation.filter((x) => x.matches === 1).length,
+    mismatches: reconciliation.filter((x) => x.matches !== Number(x.ack)),
     seed,
     base,
     hardware: {
@@ -169,10 +210,16 @@ async function run() {
   fs.mkdirSync("exports", { recursive: true });
   fs.writeFileSync(
     process.env.LOAD_OUT || "exports/load-result.json",
-    JSON.stringify(summary, null, 2) + "\n",
+    JSON.stringify({ ...summary, raw, reconciliation }, null, 2) + "\n",
   );
   console.log(JSON.stringify(summary, null, 2));
-  if (unexpectedErrors / totalOps > 0.01 && !process.env.ALLOW_ERRORS) {
+  if (
+    (summary.mismatches.length ||
+      conflicts ||
+      unexpectedErrors / totalOps >= 0.01 ||
+      summary.reads.p95ms >= 500) &&
+    !process.env.ALLOW_ERRORS
+  ) {
     process.exitCode = 1;
   }
 }

@@ -332,6 +332,7 @@ async function main() {
         : randomUUID();
     const stop = latency.startTimer();
     res.setHeader("X-Request-Id", request);
+    res.setHeader("Cache-Control", "no-store");
     res.setHeader("X-Node", process.env.INSTANCE_ID || hostname());
     res.on("finish", () => {
       const seconds = stop({
