@@ -24,8 +24,8 @@ import {
 } from "./evidence";
 
 export class Login {
-  @IsIn(["curator", "examiner", "historian"]) name!: string;
-  @IsString() @Length(8, 120) password!: string;
+  @IsString() @Length(1, 80) name!: string;
+  @IsString() @Length(1, 120) password!: string;
 }
 
 export class Command {
@@ -105,7 +105,7 @@ export function canonicalCommand(c: Command) {
   };
   if (c.test !== undefined) out.test = c.test;
   if (c.answer !== undefined) out.answer = c.answer;
-  if (c.reason !== undefined) out.reason = c.reason.trim();
+  if (c.reason !== undefined) out.reason = c.reason;
   return out;
 }
 
@@ -143,15 +143,15 @@ export function decide(before: State, c: Command, actor: string) {
       );
     }
     const t = remaining(s).find((item) => item.id === c.test);
-    if (!t) throw new BadRequestException("Inspection unavailable");
+    if (!t) throw new ConflictException("Inspection unavailable");
     s.pending = t.id;
     s.budget -= t.cost;
     s.phase = "Pending";
   } else if (s.phase === "Pending" && c.action === "record") {
     if (!c.answer || c.test !== s.pending)
-      throw new BadRequestException("Check pending inspection");
+      throw new ConflictException("Check pending inspection");
     if (c.answer === "blank" && s.readings.some((r) => r.answer === "blank")) {
-      throw new BadRequestException(
+      throw new ConflictException(
         "Blank allowance exhausted: at most one blank reading may occur per folio",
       );
     }
@@ -160,9 +160,9 @@ export function decide(before: State, c: Command, actor: string) {
     s.phase = "Study";
   } else if (s.phase === "Study" && c.action === "revise") {
     const r = s.readings.find((x) => x.test === c.test);
-    if (!r) throw new BadRequestException("Reading not found");
+    if (!r) throw new ConflictException("Reading not found");
     if (r.answer === "blank") {
-      throw new BadRequestException(
+      throw new ConflictException(
         "A blank reading cannot be turned into evidence by transcription",
       );
     }
@@ -170,7 +170,7 @@ export function decide(before: State, c: Command, actor: string) {
       throw new BadRequestException("Revised answer must be yes or no");
     }
     if (c.answer === r.answer) {
-      throw new BadRequestException(
+      throw new ConflictException(
         "Revision must change the reading to the opposite answer",
       );
     }
@@ -202,14 +202,17 @@ export function view(s: State, folioId = "") {
   const inv = consumedInventory(s);
   return {
     ...s,
+    folio: folioId,
     available:
-      finding.verdict === "Conflict" ? [] : remaining(s).map((t) => t.id),
+      s.pending || finding.verdict === "Conflict"
+        ? []
+        : remaining(s).map((t) => t.id),
     consumedPatches: inv.consumedPatches,
     blankUsed: inv.blankUsed,
     collectionName: collection.name,
     collectionRevision,
     modelVersion: model.version,
-    finding,
+    finding: { ...finding, folio: folioId, version: s.version },
     museumLabel: folioId
       ? buildMuseumLabel(folioId, s.version, finding, s.readings)
       : undefined,

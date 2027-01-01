@@ -112,6 +112,19 @@ const model = {
       : chosen === "logit"
         ? logitTestBrier
         : constTestBrier,
+  input: "data/archive.json",
+  inputSha256: require("node:crypto")
+    .createHash("sha256")
+    .update(JSON.stringify(rows))
+    .digest("hex"),
+  refits: { constant: constPRefit, logit: logitW, interaction: interW },
+  optimizer: {
+    epochs: 220,
+    learningRate: 0.025,
+    decay: 0.01,
+    l2: [0.0002, 0.0005],
+    order: "file",
+  },
   comparison: {
     dev: {
       constant: constDevBrier,

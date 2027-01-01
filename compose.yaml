@@ -2,6 +2,7 @@ x-api: &api
   image: ${IMAGE:-palimpsest:local}
   build: .
   environment:
+    COLLECTION: ${COLLECTION:-flood}
     DATABASE_URL: postgres://evidence:${DB_PASSWORD:?}@db:5432/evidence
     REDIS_URL: redis://cache:6379
     JWT_SECRET: ${JWT_SECRET:?}
@@ -26,6 +27,7 @@ services:
       POSTGRES_PASSWORD: ${DB_PASSWORD:?}
       POSTGRES_DB: evidence
     volumes:
+      - ./ops/002-history.sql:/docker-entrypoint-initdb.d/02.sql:ro
       - pg:/var/lib/postgresql/data
       - ./ops/schema.sql:/docker-entrypoint-initdb.d/01.sql:ro
     healthcheck:
@@ -34,8 +36,15 @@ services:
       retries: 30
   cache:
     image: redis:7-alpine
-  east: *api
-  west: *api
+    healthcheck:
+      test: ["CMD","redis-cli","ping"]
+      interval: 5s
+  east:
+    <<: *api
+    hostname: east
+  west:
+    <<: *api
+    hostname: west
   edge:
     image: nginx:alpine
     ports: ["127.0.0.1:8080:80"]

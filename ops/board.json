@@ -7,8 +7,16 @@
       "type": "timeseries",
       "id": 1,
       "title": "Seconds at p95",
-      "gridPos": { "x": 0, "y": 0, "w": 12, "h": 8 },
-      "datasource": { "type": "prometheus", "uid": "evidence" },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "evidence"
+      },
       "targets": [
         {
           "expr": "histogram_quantile(0.95, sum by (le, instance) (rate(palimpsest_http_seconds_bucket[2m])))",
@@ -20,8 +28,16 @@
       "type": "timeseries",
       "id": 2,
       "title": "Traffic & HTTP status per second",
-      "gridPos": { "x": 12, "y": 0, "w": 12, "h": 8 },
-      "datasource": { "type": "prometheus", "uid": "evidence" },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "evidence"
+      },
       "targets": [
         {
           "expr": "sum by (instance, status) (rate(palimpsest_http_seconds_count[2m]))",
@@ -33,8 +49,16 @@
       "type": "timeseries",
       "id": 3,
       "title": "Cache hit ratio & read paths",
-      "gridPos": { "x": 0, "y": 8, "w": 12, "h": 8 },
-      "datasource": { "type": "prometheus", "uid": "evidence" },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "evidence"
+      },
       "targets": [
         {
           "expr": "sum by (result) (rate(palimpsest_cache_reads_total[2m]))",
@@ -51,8 +75,16 @@
       "type": "timeseries",
       "id": 4,
       "title": "Accepted decisions per second",
-      "gridPos": { "x": 12, "y": 8, "w": 12, "h": 8 },
-      "datasource": { "type": "prometheus", "uid": "evidence" },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "evidence"
+      },
       "targets": [
         {
           "expr": "sum by (action) (rate(palimpsest_decisions_total[2m]))",
@@ -64,8 +96,16 @@
       "type": "timeseries",
       "id": 5,
       "title": "API & dependency health",
-      "gridPos": { "x": 0, "y": 16, "w": 12, "h": 8 },
-      "datasource": { "type": "prometheus", "uid": "evidence" },
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "evidence"
+      },
       "targets": [
         {
           "expr": "up{job=\"palimpsest\"}",
@@ -86,17 +126,28 @@
     {
       "type": "timeseries",
       "id": 6,
-      "title": "Resident memory in bytes",
-      "gridPos": { "x": 12, "y": 16, "w": 12, "h": 8 },
-      "datasource": { "type": "prometheus", "uid": "evidence" },
+      "title": "HTTP 5xx fraction",
+      "gridPos": {
+        "x": 12,
+        "y": 16,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "evidence"
+      },
       "targets": [
         {
-          "expr": "process_resident_memory_bytes{job=\"palimpsest\"}",
+          "expr": "(sum(rate(palimpsest_http_requests_total{status_class=\"5xx\"}[2m])) or vector(0))/clamp_min(sum(rate(palimpsest_http_requests_total[2m])),1e-9)",
           "refId": "A"
         }
       ]
     }
   ],
   "refresh": "5s",
-  "time": { "from": "now-15m", "to": "now" }
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  }
 }

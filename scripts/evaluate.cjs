@@ -45,6 +45,32 @@ const report = {
     ),
   ),
   activeModel: summary(probability),
+  logit: summary((row) =>
+    probabilityWithModel(row, { algorithm: "logit", w: model.refits.logit }),
+  ),
+  interaction: summary((row) =>
+    probabilityWithModel(row, {
+      algorithm: "logit-interaction",
+      w: model.refits.interaction,
+    }),
+  ),
+  constantRanking: {
+    denialWeight: f.total ? f.negative / f.total : null,
+    verdict: f.verdict,
+    top: require("../dist/evidence")
+      .enumerateWorlds()
+      .map((w) => w.key)
+      .sort()
+      .slice(0, 5)
+      .map((key) => ({
+        key,
+        score:
+          2 *
+          (require("../dist/evidence").collection.length - 1) *
+          Math.log(constP),
+        weight: 1 / f.total,
+      })),
+  },
   openingAnalysis: {
     verdict: f.verdict,
     total: f.total,

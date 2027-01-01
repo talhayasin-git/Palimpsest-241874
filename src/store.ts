@@ -22,7 +22,7 @@ import {
   validateActionPayload,
   view,
 } from "./folio";
-import { collectionRevision, model } from "./evidence";
+import { collectionRevision, collection, archiveId, model } from "./evidence";
 import { Counter, Gauge } from "prom-client";
 
 @Entity()
@@ -43,10 +43,18 @@ export class Decision {
   @Column("simple-json") command!: Command;
   @Column("simple-json") snapshot!: State;
   @Column() at!: string;
+  @Column({ nullable: true, type: "varchar" }) requestId!: string;
+  @Column({ nullable: true, type: "varchar" }) archive!: string;
+  @Column({ nullable: true, type: "varchar" }) release!: string;
 }
 
+@Entity()
+class Catalogue {
+  @PrimaryColumn() id!: string;
+  @Column("text") content!: string;
+}
 const url = process.env.DATABASE_URL;
-const common = { entities: [Folio, Decision], synchronize: !url };
+const common = { entities: [Folio, Decision, Catalogue], synchronize: !url };
 export const db = new DataSource(
   url
     ? {
@@ -106,14 +114,28 @@ cache?.on("error", () => {
 });
 
 export function liveCacheKey(id: string) {
-  return `palimpsest:${collectionRevision}:${model.version}:folio:${id}:live`;
+  return `palimpsest:${archiveId}:folio:${id}:live`;
 }
 export function versionCacheKey(id: string, cut: number) {
-  return `palimpsest:${collectionRevision}:${model.version}:folio:${id}:v${cut}`;
+  return `palimpsest:${archiveId}:folio:${id}:v${cut}`;
 }
 
 export async function init() {
   await db.initialize();
+  const content = JSON.stringify({ collection, model });
+  const catalogue = db.getRepository(Catalogue);
+  await catalogue
+    .createQueryBuilder()
+    .insert()
+    .values({ id: "opening", content })
+    .orIgnore()
+    .execute();
+  const frozen = await catalogue.findOneByOrFail({ id: "opening" });
+  if (frozen.content !== content)
+    throw Error(
+      "Opening data differ from this database. Restore frozen data or select a fresh database.",
+    );
+
   dbUp.set(1);
   cacheUp.set(0);
   if (cache) {
@@ -185,18 +207,6 @@ export class Ledger {
       throw new BadRequestException("Unknown version");
     }
 
-    const k = isHistorical ? versionCacheKey(id, cut) : liveCacheKey(id);
-    if (cache?.isReady) {
-      const cached = await cache.get(k).catch(() => null);
-      if (cached) {
-        hits.inc({ result: "hit" });
-        return { data: JSON.parse(cached), cache: "hit" as const };
-      }
-      hits.inc({ result: "miss" });
-    } else {
-      hits.inc({ result: "bypass" });
-    }
-
     let state: State;
     try {
       const found = await db.getRepository(Folio).findOneBy({ id });
@@ -207,6 +217,22 @@ export class Ledger {
       throw new ServiceUnavailableException(
         "Authoritative database unavailable",
       );
+    }
+
+    if (cut !== undefined && cut > state.version)
+      throw new BadRequestException("Unknown version");
+    const k = isHistorical
+      ? versionCacheKey(id, cut)
+      : liveCacheKey(id) + ":" + state.version;
+    if (cache?.isReady) {
+      const cached = await cache.get(k).catch(() => null);
+      if (cached) {
+        hits.inc({ result: "hit" });
+        return { data: JSON.parse(cached), cache: "hit" as const };
+      }
+      hits.inc({ result: "miss" });
+    } else {
+      hits.inc({ result: "bypass" });
     }
 
     if (isHistorical) {
@@ -243,7 +269,7 @@ export class Ledger {
     return (await this.readWithMeta(id, cut)).data;
   }
 
-  async apply(id: string, c: Command, actor: string) {
+  async apply(id: string, c: Command, actor: string, requestId: string) {
     validateActionPayload(c);
     let replayed = false;
     const run = () =>
@@ -282,6 +308,9 @@ export class Ledger {
           key: c.key,
           actor,
           command: c,
+          requestId,
+          archive: archiveId,
+          release: process.env.RELEASE_ID || "local",
           snapshot: folio.state,
           at: new Date().toISOString(),
         });
@@ -314,7 +343,7 @@ export class Ledger {
     if (!replayed) {
       commits.inc({ action: c.action });
       if (cache?.isReady) {
-        await cache.del(liveCacheKey(id)).catch(() => null);
+        await cache.del(liveCacheKey(id) + ":" + c.version).catch(() => null);
       }
     }
     return { data: state, replayed };

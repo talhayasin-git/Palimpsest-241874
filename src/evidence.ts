@@ -29,7 +29,11 @@ export type Reading = {
   reason?: string;
   revisedBy?: string;
 };
-export type Position = { budget: number; readings: Reading[] };
+export type Position = {
+  budget: number;
+  pending?: string;
+  readings: Reading[];
+};
 export type ModelRecord = {
   version: string;
   algorithm?: string;
@@ -77,32 +81,87 @@ export function validateCollection(c: Collection): Collection {
       throw new Error(`Missing required fragment ${required}`);
   }
   for (const f of c.fragments) {
-    if (f.marks.length !== 2)
+    if (
+      !/^[A-Za-z0-9_]+$/.test(f.id) ||
+      typeof f.id !== "string" ||
+      typeof f.words !== "string" ||
+      !f.words.trim() ||
+      typeof f.turn !== "boolean" ||
+      ![f.ink, f.fibres, f.level].every(
+        (v, i) => Number.isFinite(v) && v >= 0 && v <= (i === 2 ? 25 : 100),
+      )
+    )
+      throw Error(
+        "Invalid fragment identity, text, turn or instrument reading",
+      );
+    if (typeof f.marks !== "string" || f.marks.length !== 2)
       throw new Error(`Fragment ${f.id} must have 2 edge marks`);
     if (
       !Array.isArray(f.slots) ||
+      !f.slots.length ||
       f.slots.some((s) => !Number.isInteger(s) || s < 0 || s >= c.length)
     )
       throw new Error(`Fragment ${f.id} has invalid slots`);
   }
+  for (const rule of [...c.cards, ...c.tests]) {
+    if (
+      !["upper", "same", "before", "turned"].includes(rule.kind) ||
+      !ids.has(rule.a) ||
+      (["same", "before"].includes(rule.kind) && !ids.has(rule.b))
+    )
+      throw Error("Invalid evidence claim");
+  }
+  for (const card of c.cards)
+    if (
+      typeof card.yes !== "boolean" ||
+      typeof card.box !== "string" ||
+      !card.box.trim()
+    )
+      throw Error("Invalid catalogue card");
   const testIds = new Set<string>();
   for (const t of c.tests) {
+    if (
+      typeof t.id !== "string" ||
+      !/^[a-zA-Z0-9_-]{1,20}$/.test(t.id) ||
+      t.id === "STOP"
+    )
+      throw Error("Invalid test id");
     if (testIds.has(t.id)) throw new Error(`Duplicate test id ${t.id}`);
     testIds.add(t.id);
     if (!Number.isInteger(t.cost) || t.cost <= 0)
       throw new Error(`Test ${t.id} must have a positive integer cost`);
-    if (!Array.isArray(t.patches) || t.patches.length < 1)
+    if (
+      !Array.isArray(t.patches) ||
+      t.patches.length < 1 ||
+      t.patches.some((x) => typeof x !== "string" || !x.trim()) ||
+      new Set(t.patches).size !== t.patches.length
+    )
       throw new Error(`Test ${t.id} must list at least one patch`);
   }
   return c;
 }
 
+import { createHash } from "node:crypto";
+const source = process.env.COLLECTION || "flood";
+if (!/^[a-zA-Z0-9_-]+$/.test(source))
+  throw Error("Invalid collection filename");
+const frozen = process.env.ARCHIVE_OPENING
+  ? JSON.parse(readFileSync(process.env.ARCHIVE_OPENING, "utf8"))
+  : null;
 export const collection: Collection = validateCollection(
-  load(process.env.COLLECTION === "ash" ? "ash" : "flood"),
+  frozen?.opening?.collection ?? load(source),
 );
-export const collectionRevision = `${process.env.COLLECTION === "ash" ? "ash" : "flood"}-v1`;
-export const model: ModelRecord = load("model");
-
+export const model: ModelRecord = frozen?.model ?? load("model");
+export const collectionRevision =
+  "catalogue-" +
+  createHash("sha256")
+    .update(JSON.stringify(collection))
+    .digest("hex")
+    .slice(0, 16);
+export const archiveId =
+  collectionRevision +
+  "-" +
+  createHash("sha256").update(JSON.stringify(model)).digest("hex").slice(0, 16);
 export const clampProb = (p: number) =>
   Math.min(0.999999999, Math.max(0.000000001, p));
 
@@ -265,7 +324,10 @@ export function enumerateWorlds(
 
 const worldsCache = new Map<number, World[]>();
 function getWorlds(allowanceOverride?: number): World[] {
-  const key = allowanceOverride ?? collection.allowance;
+  const key = Math.min(
+    allowanceOverride ?? collection.allowance,
+    collection.cards.length,
+  );
   let w = worldsCache.get(key);
   if (!w) {
     w = enumerateWorlds(collection, key);
@@ -322,14 +384,14 @@ export function explainArrangement(
   const seen = new Set<string>();
   const rows: Rows = [[], []];
   for (let r = 0; r < 2; r++) {
-    const tokens = rowStrs[r].split(".").filter(Boolean);
+    const tokens = rowStrs[r].split(".");
     if (tokens.length !== collection.length) {
       errors.push(
         `${r === 0 ? "Dawn" : "Dusk"} row has ${tokens.length} strips; expected ${collection.length}.`,
       );
     }
     tokens.forEach((tok, colIdx) => {
-      const m = /^([A-Za-z0-9]+)([+-])$/.exec(tok);
+      const m = /^([A-Za-z0-9_]+)([+-])$/.exec(tok);
       if (!m) {
         errors.push(
           `Invalid token "${tok}" at ${r === 0 ? "Dawn" : "Dusk"} col ${colIdx}; use ID+ or ID-.`,
@@ -656,6 +718,7 @@ export function analyse(readings: Reading[], allowanceOverride?: number) {
 
 export function remaining(s: Position) {
   const recordedIds = new Set(s.readings.map((r) => r.test));
+  if (s.pending) recordedIds.add(s.pending);
   // Every reading (INCLUDING blank) consumes all of its patches permanently!
   const consumedPatches = new Set(
     collection.tests
@@ -672,6 +735,7 @@ export function remaining(s: Position) {
 
 export function consumedInventory(s: Position) {
   const recordedIds = new Set(s.readings.map((r) => r.test));
+  if (s.pending) recordedIds.add(s.pending);
   const usedPatches = Array.from(
     new Set(
       collection.tests
@@ -735,6 +799,16 @@ function compareChoices(
 
 export function recommend(s: Position) {
   const start = performance.now();
+  if (s.pending)
+    return {
+      suspended: true,
+      reason: "Awaiting " + s.pending,
+      recommended: "STOP",
+      choices: [],
+      cheapestBaseline: null,
+      states: 0,
+      runtimeMs: 0,
+    };
   const baseWorlds = worlds;
   const activeIndices: number[] = [];
   for (let i = 0; i < baseWorlds.length; i++) {
@@ -794,6 +868,7 @@ export function recommend(s: Position) {
     expectedCost: number;
   };
   const memo = new Map<string, MemoVal>();
+  let greedy = false;
 
   function poolCounts(indices: number[]) {
     let neg = 0;
@@ -817,7 +892,9 @@ export function recommend(s: Position) {
     credits: number,
     blankAllowed: boolean,
   ): MemoVal {
-    const k = stateKey(indices, mask, credits, blankAllowed);
+    const k =
+      (greedy ? "greedy" : "optimal") +
+      stateKey(indices, mask, credits, blankAllowed);
     const hit = memo.get(k);
     if (hit) return hit;
 
@@ -829,11 +906,16 @@ export function recommend(s: Position) {
       expectedCost: 0,
     };
 
+    const cheapest = greedy
+      ? allTests
+          .filter((t, i) => (mask >> i) & 1 && t.cost <= credits)
+          .sort((a, b) => a.cost - b.cost || asciiCompare(a.id, b.id))[0]
+      : null;
     if (pairs > 0) {
       for (let ti = 0; ti < allTests.length; ti++) {
         if (!((mask >> ti) & 1)) continue;
         const t = allTests[ti];
-        if (t.cost > credits) continue;
+        if (t.cost > credits || (greedy && t !== cheapest)) continue;
 
         const yesArr: number[] = [];
         const noArr: number[] = [];
@@ -881,6 +963,7 @@ export function recommend(s: Position) {
           expectedCost: expCost,
         };
         if (
+          greedy ||
           compareChoices(
             {
               id: cand.bestId,
@@ -989,32 +1072,30 @@ export function recommend(s: Position) {
                   nextCredits,
                   b.blankNext,
                   expandDepth - 1,
-                )
-                  .slice(0, 4)
-                  .map((nc) => ({
-                    id: nc.id,
-                    worst: nc.worst,
-                    expected: nc.expected,
-                    expectedCost: nc.expectedCost,
-                    branches: nc.branches.map((nb) => ({
-                      answer: nb.answer,
-                      probability: nb.probability,
-                      size: nb.size,
-                      worst: nb.worst,
-                      expected: nb.expected,
-                      expectedCost: nb.expectedCost,
-                      nextDecision: nb.nextDecision,
-                    })),
-                  }))
+                ).map((nc) => ({
+                  id: nc.id,
+                  worst: nc.worst,
+                  expected: nc.expected,
+                  expectedCost: nc.expectedCost,
+                  branches: nc.branches.map((nb) => ({
+                    answer: nb.answer,
+                    probability: nb.probability,
+                    size: nb.size,
+                    worst: nb.worst,
+                    expected: nb.expected,
+                    expectedCost: nb.expectedCost,
+                    nextDecision: nb.nextDecision,
+                  })),
+                }))
               : [];
 
           branches.push({
             answer: b.answer,
-            probability: Number(b.prob.toFixed(6)),
+            probability: b.prob,
             size: b.arr.length,
             worst: val.worst,
-            expected: Number(val.expected.toFixed(6)),
-            expectedCost: Number(val.expectedCost.toFixed(6)),
+            expected: val.expected,
+            expectedCost: val.expectedCost,
             nextDecision: val.bestId,
             nextChoices,
           });
@@ -1024,8 +1105,8 @@ export function recommend(s: Position) {
           id: t.id,
           cost: t.cost,
           worst,
-          expected: Number(expected.toFixed(6)),
-          expectedCost: Number(expCost.toFixed(6)),
+          expected: expected,
+          expectedCost: expCost,
           branches,
         });
       }
@@ -1049,10 +1130,13 @@ export function recommend(s: Position) {
           (a, b) => a.cost - b.cost || asciiCompare(a.id, b.id),
         )[0]
       : null;
-  const cheapestChoice = cheapestTest
-    ? (choices.find((c) => c.id === cheapestTest.id) ?? null)
-    : (choices.find((c) => c.id === "STOP") ?? null);
-
+  const states = memo.size + 1;
+  greedy = true;
+  const cheapestChoice = {
+    ...solve(activeIndices, availMaskInit, s.budget, blankAllowed),
+    id: cheapestTest?.id ?? "STOP",
+    cost: cheapestTest?.cost ?? 0,
+  };
   return {
     suspended: false,
     recommended: choices[0]?.id ?? "STOP",
@@ -1069,7 +1153,7 @@ export function recommend(s: Position) {
           expectedCost: cheapestChoice.expectedCost,
         }
       : null,
-    states: memo.size,
+    states,
     runtimeMs: Number((performance.now() - start).toFixed(3)),
   };
 }
@@ -1090,7 +1174,7 @@ export function buildMuseumLabel(
   } else if (finding.verdict === "Denied") {
     body = `Folio ${folioId} (v${version}) records a Denied reading across ${finding.total} admissible arrangements based on ${cite}. In every surviving arrangement, the word "not" attaches to the queen's deposition. This reflects only what the surviving depositions state, not a historical verdict on Queen Saira's conduct.`;
   } else if (finding.verdict === "Disputed") {
-    body = `Folio ${folioId} (v${version}) remains Disputed: ${finding.negative} denial and ${finding.positive} affirmation arrangements survive under ${cite}. Neither inscription can be stated categorically without further evidence. This label summarizes textual reconstructions only, not a historical verdict on Queen Saira's conduct.`;
+    body = `Folio ${folioId} (v${version}) remains Disputed: ${finding.negative} denial and ${finding.positive} affirmation arrangements survive under ${cite}. The opposing readings are ${finding.strongestDenial?.key} and ${finding.strongestAffirmation?.key}. This label summarizes textual reconstructions only, not a historical verdict on Queen Saira's conduct.`;
   } else {
     const core =
       finding.explanation.minConflictCore?.join(", ") || "opening rules";

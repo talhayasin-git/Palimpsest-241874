@@ -12,7 +12,10 @@
     "field": "node scripts/field.cjs",
     "replay": "node scripts/replay.cjs",
     "evaluate": "node scripts/evaluate.cjs",
-    "check": "prettier --check src web scripts tests && tsc --noEmit"
+    "check": "prettier --check src web scripts tests && tsc --noEmit",
+    "e2e": "playwright test tests/console.spec.cjs --workers=1",
+    "integration": "node scripts/integration.cjs",
+    "verify": "node scripts/verify.cjs"
   },
   "dependencies": {
     "@nestjs/common": "^11.2.16",
@@ -38,6 +41,7 @@
     "typeorm": "^0.3.31"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@types/express": "^5.0.6",
     "@types/jsonwebtoken": "^9.0.10",
     "@types/node": "^22.20.8",
