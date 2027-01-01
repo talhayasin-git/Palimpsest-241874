@@ -216,17 +216,27 @@ a.active {
 }
 .strip-row {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  grid-template-columns: repeat(var(--slots), minmax(0, 1fr));
   gap: 0.45rem;
   margin: 0.45rem 0 0.85rem;
 }
 .strip-card {
+  color: #232822;
+  margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
   border: 1px solid #9d927c;
   background: #fffdf7;
-  padding: 0.45rem;
+  padding: 0.38rem;
   border-radius: 0.25rem;
   text-align: left;
   cursor: pointer;
+}
+.strip-card:hover,
+.strip-card:focus-visible {
+  color: #172722;
+  background: #f0ddc5;
+  border-color: #913919;
 }
 .strip-card.diff {
   border: 2px dashed #913919;
@@ -236,6 +246,7 @@ a.active {
   outline: 3px solid #1f4942;
 }
 .strip-card small {
+  letter-spacing: 0.025em;
   display: block;
   font-size: 0.68rem;
 }
@@ -367,5 +378,11 @@ select {
   }
   td button {
     padding: 0.4rem 0.27rem;
+  }
+}
+
+@media (min-width: 577px) and (max-width: 1199px) {
+  .strip-row {
+    grid-template-columns: repeat(auto-fit, minmax(96px, 1fr));
   }
 }

@@ -275,7 +275,7 @@ function Witness({ code, compareCode, label }) {
       {item.lines.map((text, rIdx) => (
         <div key={rIdx} className="mt-2">
           <small>{rIdx ? "Dusk row" : "Dawn row"}</small>
-          <div className="strip-row">
+          <div className="strip-row" style={{ "--slots": c.length }}>
             {item.names[rIdx].map((tok, cIdx) => {
               const id = tok.slice(0, -1);
               const turned = tok.endsWith("-");
@@ -441,7 +441,7 @@ function StagingBoard({ c, path, onUnauthorized, onValidated }) {
       {rows.map((row, rIdx) => (
         <div key={rIdx}>
           <small>{rIdx ? "Dusk" : "Dawn"}</small>
-          <div className="strip-row">
+          <div className="strip-row" style={{ "--slots": c.length }}>
             {row.map((cell, cIdx) => {
               const f = fragById[cell.id];
               const isPicked =

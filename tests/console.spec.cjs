@@ -29,6 +29,18 @@ test("curator opens, compares witnesses, stages a move and reserves T4", async (
   await expect(
     p.getByText("[CHANGED]", { exact: false }).first(),
   ).toBeVisible();
+  const strips = p
+    .locator('[aria-label="Selected reading"] .strip-row')
+    .first()
+    .locator("button");
+  await expect(strips).toHaveCount(6);
+  await expect(strips.first()).toHaveCSS("color", "rgb(35, 40, 34)");
+  expect(
+    Math.abs(
+      (await strips.first().boundingBox()).y -
+        (await strips.last().boundingBox()).y,
+    ),
+  ).toBeLessThan(1);
   await p.screenshot({ path: "exports/desk-1366.png" });
   await p
     .getByRole("button", { name: "Move", exact: true })
