@@ -1,5 +1,7 @@
 # Palimpsest | 241874 Talha Yasin
 
+[Private repository](https://github.com/talhayasin-git/Palimpsest-241874) | [Archive checks](https://github.com/talhayasin-git/Palimpsest-241874/actions/workflows/release.yml)
+
 CS 301 L, section 5C, group 2. Read the enclosed PDF for the findings and measured release. See [operations](docs/OPERATIONS.md), [board and review](docs/WORK.md) and [archival notes](docs/REPORT.md).
 
 The submitted source is ready to use after extraction. To recover commit history from the ZIP, run **git clone Palimpsest.bundle review** from the extracted root, then **git -C review switch --detach v1.1.2-exam**. The original starter is tagged baseline. The measured application is tagged v1.1.0-app. The hardened runtime is tagged v1.1.0-runtime. The revised strip layout and its browser checks are tagged v1.1.1-desk. Subsequent scripts and reports are included with the exam tag.

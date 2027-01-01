@@ -1,5 +1,14 @@
 name: Archive
-on: [push, pull_request, workflow_dispatch]
+on:
+  push:
+    branches: [main]
+    paths-ignore:
+      - '**.pdf'
+      - '**.md'
+      - 'MANIFEST.txt'
+      - 'evidence/**'
+  pull_request:
+  workflow_dispatch:
 permissions:
   contents: read
 jobs:
