@@ -1,0 +1,15 @@
+{
+  "project": "pal241874",
+  "captured": "2027-01-01",
+  "sources": {
+    "containers.jpg": "Windows capture of Docker Desktop project with health logs",
+    "docker-terminal.png": "PowerShell running docker compose ps, pg_isready and redis-cli PING",
+    "postgres-terminal.png": "psql, server version and evidence/palimpsest-proof.sql against the running db service",
+    "redis-terminal.png": "redis-cli and authenticated calls to exam-241874 version 7. Probe copy in evidence/cache-probe.cjs.",
+    "prometheus.png": "Prometheus target health on http://127.0.0.1:19090/targets",
+    "load-terminal.png": "scripts/load.cjs output, formatted by PowerShell. Full results in evidence/load-repeat.json"
+  },
+  "terminal": "Live PowerShell stdout and stderr streamed to xterm.js and captured in Chromium. No reconstructed output.",
+  "desktop": "Desktop capture of project pal241874",
+  "priorRuns": "The comparison on page 15 uses healthy.json and interrupted.json from the earlier incident exercise."
+}

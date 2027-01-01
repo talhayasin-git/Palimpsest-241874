@@ -4,7 +4,7 @@
   "board": "docs/WORK.md",
   "branch": "feature/hearing-audit",
   "starter": "68f6088",
-  "submission": "v1.1.1-exam",
+  "submission": "v1.1.2-exam",
   "measured": {
     "tag": "v1.1.0-app",
     "commit": "1aa934798e098725ce5f6b7730cf30a7b2dd213a",
@@ -65,6 +65,7 @@
       "desk-check.txt",
       "screens/mobile-hearing.json"
     ],
-    "report": "11 pages, 16 actual screenshots. Capture metadata in screens/index.json. Grafana and Playwright screenshots are from the measured run and the repeated Chrome suite respectively."
+    "report": "16 pages and 22 actual screenshots including Docker Desktop, Compose status, PostgreSQL, Redis, Prometheus, the load test and Grafana. See evidence/screens/operations.json and index.json.",
+    "repeatWorkload": "load-repeat.json"
   }
 }

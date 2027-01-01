@@ -1,0 +1,26 @@
+[
+  {
+    "folio": "exam-241874",
+    "v": 7,
+    "node": "east",
+    "cache": "miss",
+    "phase": "Published",
+    "request": "278d0eb7-7bec-486e-9a0c-2e66459870c1"
+  },
+  {
+    "folio": "exam-241874",
+    "v": 7,
+    "node": "west",
+    "cache": "hit",
+    "phase": "Published",
+    "request": "7225c30f-1e68-4923-93b2-f9ef1c21e939"
+  },
+  {
+    "folio": "exam-241874",
+    "v": 7,
+    "node": "east",
+    "cache": "hit",
+    "phase": "Published",
+    "request": "9bd4d05a-fcc5-4e0a-b924-c4d9102fb9d5"
+  }
+]

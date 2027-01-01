@@ -108,3 +108,18 @@ Local rollback used ops/restore.yaml. The deliberately failing image was built f
 ## Reproduce the report images
 
 Start both published collections on the lab ports described above, in a disposable working copy. Use the specified hearing names and the same accounts for both. Run scripts/report-screens.cjs with Node and the generated environment file. Set CHROME_CHANNEL to chrome when using the installed browser. This records another hearing and writes the captures under evidence/screens. Keep an original copy of the evidence before repeating. The Chrome summary is a screenshot of the Playwright HTML reporter. The Grafana screenshot shows the original outage interval.
+
+## Live infrastructure captures
+
+Pages 10 to 14 show the running Docker project and live console output. The terminal captures use PowerShell piped into xterm.js. Use the same Compose project parameters as the Flood service. The following commands are for Bash, from the repository root. The three-lookup probe uses exam-241874. If starting with a fresh volume, first run the hearing under that name using scripts/field.cjs.
+
+    docker compose ps
+    docker compose exec -T db pg_isready -U evidence
+    docker compose exec -T db psql -U evidence -d evidence -a < evidence/palimpsest-proof.sql
+    docker compose exec -T cache redis-cli PING
+    docker compose exec -T cache redis-cli INFO server
+    node --env-file=.env evidence/cache-probe.cjs
+    docker compose exec -T cache redis-cli INFO stats
+    LOAD_OUT=exports/repeat-check.json node --env-file=.env scripts/load.cjs
+
+Inspect the target health page on port 19090 under /targets. The repeat load run is archived separately in evidence/load-repeat.json. The two earlier workload files are unchanged.
