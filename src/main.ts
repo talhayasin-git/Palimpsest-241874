@@ -77,7 +77,9 @@ function parseOptionalInt(
   val: string | undefined,
   name: string,
 ): number | undefined {
-  if (val === undefined || val === "") return undefined;
+  if (val === undefined) return undefined;
+  if (typeof val !== "string" || !/^\d+$/.test(val))
+    throw new BadRequestException("Expected unsigned integer");
   const n = Number(val);
   if (!Number.isInteger(n) || n < 0)
     throw new BadRequestException(`Invalid ${name} parameter`);
@@ -112,14 +114,15 @@ class Public {
     if (!dbOk) {
       throw new ServiceUnavailableException({
         ok: false,
-        node: hostname(),
+        node: process.env.INSTANCE_ID || hostname(),
         db: "unavailable",
         cache: cache?.isReady ? "ready" : "offline",
       });
     }
     return {
       ok: true,
-      node: hostname(),
+      release: process.env.RELEASE_ID || "local",
+      node: process.env.INSTANCE_ID || hostname(),
       db: "ok",
       cache: cache?.isReady ? "ready" : "offline",
       collection: collectionRevision,
@@ -149,6 +152,16 @@ class Public {
   }
 }
 
+function validateResearch(input: any, field: string) {
+  if (
+    !input ||
+    Object.keys(input).some((k) => ![field, "at", "allowance"].includes(k)) ||
+    [input.at, input.allowance].some(
+      (v) => v !== undefined && (!Number.isSafeInteger(v) || v < 0),
+    )
+  )
+    throw new BadRequestException("Invalid research payload");
+}
 @Controller("api")
 @UseGuards(Session)
 class ConsoleApi {
@@ -168,7 +181,13 @@ class ConsoleApi {
   async plan(@Param("id") id: string, @Query("at") at?: string) {
     const cut = parseOptionalInt(at, "at");
     const s = await this.ledger.read(id, cut);
-    return recommend(s);
+    return {
+      ...recommend(s),
+      folio: id,
+      version: s.version,
+      collectionRevision,
+      modelVersion: model.version,
+    };
   }
 
   @Get("folio/:id/analysis")
@@ -187,10 +206,14 @@ class ConsoleApi {
         .map((x) => x.trim())
         .filter(Boolean),
     );
-    return analyse(
-      s.readings.filter((r: Reading) => !omitted.has(r.test)),
-      allow,
-    );
+    return {
+      folio: id,
+      version: s.version,
+      ...analyse(
+        s.readings.filter((r: Reading) => !omitted.has(r.test)),
+        allow,
+      ),
+    };
   }
 
   @Post("folio/:id/explain")
@@ -198,7 +221,11 @@ class ConsoleApi {
     @Param("id") id: string,
     @Body() input: { tests: string[]; at?: number; allowance?: number },
   ) {
-    if (!Array.isArray(input.tests))
+    validateResearch(input, "tests");
+    if (
+      !Array.isArray(input.tests) ||
+      !input.tests.every((x) => typeof x === "string")
+    )
       throw new BadRequestException("tests must be an array of inspection ids");
     const s = await this.ledger.read(id, input.at);
     return checkSubsetExplanation(input.tests, s.readings, input.allowance);
@@ -209,6 +236,7 @@ class ConsoleApi {
     @Param("id") id: string,
     @Body() input: { key: string; at?: number; allowance?: number },
   ) {
+    validateResearch(input, "key");
     if (!input || typeof input.key !== "string")
       throw new BadRequestException("key is required");
     const s = await this.ledger.read(id, input.at);
@@ -233,11 +261,11 @@ class ConsoleApi {
   }
 
   @Get("folio/:id/export")
-  async exportPackage(@Param("id") id: string) {
-    const [live, events] = await Promise.all([
-      this.ledger.read(id),
-      this.ledger.events(id),
-    ]);
+  async exportPackage(@Param("id") id: string, @Query("at") at?: string) {
+    const live = await this.ledger.read(id, parseOptionalInt(at, "at"));
+    const events = (await this.ledger.events(id)).filter(
+      (e) => e.version <= live.version,
+    );
     return {
       schema: "palimpsest-evidence-v1",
       exportedAt: new Date().toISOString(),
@@ -261,7 +289,12 @@ class ConsoleApi {
     @Req() req: Request & { actor: string },
     @Res({ passthrough: true }) res: Response,
   ) {
-    const result = await this.ledger.apply(id, c, req.actor);
+    const result = await this.ledger.apply(
+      id,
+      c,
+      req.actor,
+      String(res.getHeader("X-Request-Id")),
+    );
     res.setHeader("X-Idempotent-Replay", String(result.replayed));
     (req as Request & { auditOutcome?: Record<string, unknown> }).auditOutcome =
       {
@@ -299,7 +332,8 @@ async function main() {
         : randomUUID();
     const stop = latency.startTimer();
     res.setHeader("X-Request-Id", request);
-    res.setHeader("X-Node", hostname());
+    res.setHeader("Cache-Control", "no-store");
+    res.setHeader("X-Node", process.env.INSTANCE_ID || hostname());
     res.on("finish", () => {
       const seconds = stop({
         method: req.method,
@@ -313,7 +347,7 @@ async function main() {
       console.log(
         JSON.stringify({
           request,
-          node: hostname(),
+          node: process.env.INSTANCE_ID || hostname(),
           method: req.method,
           path: req.path,
           status: res.statusCode,

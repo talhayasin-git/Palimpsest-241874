@@ -1,0 +1,260 @@
+{
+  "folio": "flood-hearing-241874",
+  "replayedToVersion": 7,
+  "agreed": true,
+  "divergence": null,
+  "state": {
+    "phase": "Published",
+    "version": 7,
+    "pending": "",
+    "budget": 1,
+    "readings": [
+      {
+        "test": "T4",
+        "answer": "yes",
+        "revision": 1
+      },
+      {
+        "test": "T5",
+        "answer": "no",
+        "revision": 1
+      }
+    ],
+    "folio": "flood-hearing-241874",
+    "available": [
+      "T3",
+      "T6",
+      "T7",
+      "T9"
+    ],
+    "consumedPatches": [
+      "N1",
+      "O1",
+      "O2",
+      "Q1"
+    ],
+    "blankUsed": false,
+    "collectionName": "The Flood Depositions",
+    "collectionRevision": "catalogue-167600ea3a2f66c4",
+    "modelVersion": "logit-2",
+    "finding": {
+      "verdict": "Affirmed",
+      "negative": 0,
+      "positive": 4,
+      "pairs": 0,
+      "total": 4,
+      "transcriptions": 1,
+      "confidence": 0,
+      "candidates": [
+        {
+          "key": "A+.W+.E+.N+.O+.H+/B+.Q+.D+.I+.P+.G+",
+          "score": -2.772397320201275,
+          "weight": 0.3448246279910952,
+          "denied": false,
+          "lines": [
+            "At dawn, the warden did not order the gates opened.",
+            "At dusk, the queen did indeed order the gates opened."
+          ],
+          "names": [
+            [
+              "A+",
+              "W+",
+              "E+",
+              "N+",
+              "O+",
+              "H+"
+            ],
+            [
+              "B+",
+              "Q+",
+              "D+",
+              "I+",
+              "P+",
+              "G+"
+            ]
+          ],
+          "rejected": [
+            "Slate"
+          ],
+          "rejectedCards": [
+            {
+              "box": "Slate",
+              "cards": [
+                {
+                  "kind": "same",
+                  "a": "N",
+                  "b": "G",
+                  "yes": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "A+.W+.E-.N+.O+.H+/B+.Q+.D+.I+.P+.G+",
+          "score": -2.772397320201275,
+          "weight": 0.3448246279910952,
+          "denied": false,
+          "lines": [
+            "At dawn, the warden did not order the gates opened.",
+            "At dusk, the queen did indeed order the gates opened."
+          ],
+          "names": [
+            [
+              "A+",
+              "W+",
+              "E-",
+              "N+",
+              "O+",
+              "H+"
+            ],
+            [
+              "B+",
+              "Q+",
+              "D+",
+              "I+",
+              "P+",
+              "G+"
+            ]
+          ],
+          "rejected": [
+            "Slate"
+          ],
+          "rejectedCards": [
+            {
+              "box": "Slate",
+              "cards": [
+                {
+                  "kind": "same",
+                  "a": "N",
+                  "b": "G",
+                  "yes": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "A+.W+.E+.N+.O+.G+/B+.Q+.D+.I+.P+.H+",
+          "score": -3.570877373680755,
+          "weight": 0.15517537200890474,
+          "denied": false,
+          "lines": [
+            "At dawn, the warden did not order the gates opened.",
+            "At dusk, the queen did indeed order the gates opened."
+          ],
+          "names": [
+            [
+              "A+",
+              "W+",
+              "E+",
+              "N+",
+              "O+",
+              "G+"
+            ],
+            [
+              "B+",
+              "Q+",
+              "D+",
+              "I+",
+              "P+",
+              "H+"
+            ]
+          ],
+          "rejected": [
+            "Slate"
+          ],
+          "rejectedCards": [
+            {
+              "box": "Slate",
+              "cards": [
+                {
+                  "kind": "same",
+                  "a": "P",
+                  "b": "G",
+                  "yes": true
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "key": "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+",
+          "score": -3.570877373680755,
+          "weight": 0.15517537200890474,
+          "denied": false,
+          "lines": [
+            "At dawn, the warden did not order the gates opened.",
+            "At dusk, the queen did indeed order the gates opened."
+          ],
+          "names": [
+            [
+              "A+",
+              "W+",
+              "E-",
+              "N+",
+              "O+",
+              "G+"
+            ],
+            [
+              "B+",
+              "Q+",
+              "D+",
+              "I+",
+              "P+",
+              "H+"
+            ]
+          ],
+          "rejected": [
+            "Slate"
+          ],
+          "rejectedCards": [
+            {
+              "box": "Slate",
+              "cards": [
+                {
+                  "kind": "same",
+                  "a": "P",
+                  "b": "G",
+                  "yes": true
+                }
+              ]
+            }
+          ]
+        }
+      ],
+      "contrast": null,
+      "strongestDenial": null,
+      "strongestAffirmation": {
+        "key": "A+.W+.E+.N+.O+.H+/B+.Q+.D+.I+.P+.G+",
+        "score": -2.772397320201275,
+        "lines": [
+          "At dawn, the warden did not order the gates opened.",
+          "At dusk, the queen did indeed order the gates opened."
+        ]
+      },
+      "changedPositions": [],
+      "seamDiffs": [],
+      "explanation": {
+        "kind": "decisive",
+        "verdict": "Affirmed",
+        "minProof": [
+          "T4",
+          "T5"
+        ],
+        "minConflictCore": null,
+        "minWithdrawal": null,
+        "openingConsistent": true,
+        "checked": 4,
+        "note": "Smallest subset of nonblank modern readings that forces Affirmed (checked 4 subsets in increasing size, lexicographical order)."
+      },
+      "modelVersion": "logit-2",
+      "collectionName": "The Flood Depositions",
+      "collectionRevision": "catalogue-167600ea3a2f66c4",
+      "allowanceUsed": 1,
+      "folio": "flood-hearing-241874",
+      "version": 7
+    },
+    "museumLabel": "Folio flood-hearing-241874 (v7) records an Affirmed reading across 4 admissible arrangements based on T4=yes, T5=no. In every surviving arrangement, the word \"not\" belongs to the warden's account rather than the queen's. This reflects only what the surviving depositions state, not a historical verdict on Queen Saira's conduct."
+  }
+}

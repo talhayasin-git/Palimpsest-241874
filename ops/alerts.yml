@@ -2,7 +2,7 @@ groups:
   - name: palimpsest-alerts
     rules:
       - alert: PalimpsestLossOfRedundancy
-        expr: count(up{job="palimpsest"} == 1) < 2
+        expr: sum(up{job="palimpsest"}) < 2
         for: 15s
         labels:
           severity: warning

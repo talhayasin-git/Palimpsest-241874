@@ -1,0 +1,114 @@
+{
+  "folio": "ash-appeal-241874",
+  "replayedToVersion": 10,
+  "agreed": true,
+  "divergence": null,
+  "state": {
+    "phase": "Published",
+    "version": 10,
+    "pending": "",
+    "budget": 0,
+    "readings": [
+      {
+        "test": "L1",
+        "answer": "yes",
+        "revision": 1
+      },
+      {
+        "test": "L2",
+        "answer": "yes",
+        "revision": 1
+      },
+      {
+        "test": "L3",
+        "answer": "yes",
+        "revision": 2,
+        "reason": "Second reading of the archived image.",
+        "revisedBy": "examiner"
+      }
+    ],
+    "folio": "ash-appeal-241874",
+    "available": [],
+    "consumedPatches": [
+      "H1",
+      "N1",
+      "Q1"
+    ],
+    "blankUsed": false,
+    "collectionName": "The Ash Copy",
+    "collectionRevision": "catalogue-0eba834c6de545a9",
+    "modelVersion": "logit-2",
+    "finding": {
+      "verdict": "Affirmed",
+      "negative": 0,
+      "positive": 1,
+      "pairs": 0,
+      "total": 1,
+      "transcriptions": 1,
+      "confidence": 0,
+      "candidates": [
+        {
+          "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+          "score": -1.3983815081985445,
+          "weight": 1,
+          "denied": false,
+          "lines": [
+            "At dawn, the queen did indeed order the gates opened.",
+            "At dusk, the warden did not order the gates opened."
+          ],
+          "names": [
+            [
+              "A+",
+              "Q+",
+              "E+",
+              "I+",
+              "P+",
+              "G+"
+            ],
+            [
+              "B+",
+              "W+",
+              "D+",
+              "N+",
+              "O+",
+              "H+"
+            ]
+          ],
+          "rejected": [],
+          "rejectedCards": []
+        }
+      ],
+      "contrast": null,
+      "strongestDenial": null,
+      "strongestAffirmation": {
+        "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+        "score": -1.3983815081985445,
+        "lines": [
+          "At dawn, the queen did indeed order the gates opened.",
+          "At dusk, the warden did not order the gates opened."
+        ]
+      },
+      "changedPositions": [],
+      "seamDiffs": [],
+      "explanation": {
+        "kind": "decisive",
+        "verdict": "Affirmed",
+        "minProof": [
+          "L1"
+        ],
+        "minConflictCore": null,
+        "minWithdrawal": null,
+        "openingConsistent": true,
+        "checked": 2,
+        "note": "Smallest subset of nonblank modern readings that forces Affirmed (checked 2 subsets in increasing size, lexicographical order)."
+      },
+      "modelVersion": "logit-2",
+      "collectionName": "The Ash Copy",
+      "collectionRevision": "catalogue-0eba834c6de545a9",
+      "allowanceUsed": 0,
+      "folio": "ash-appeal-241874",
+      "version": 10
+    },
+    "museumLabel": "Folio ash-appeal-241874 (v10) records an Affirmed reading across 1 admissible arrangements based on L1=yes, L2=yes, L3=yes. In every surviving arrangement, the word \"not\" belongs to the warden's account rather than the queen's. This reflects only what the surviving depositions state, not a historical verdict on Queen Saira's conduct."
+  }
+}

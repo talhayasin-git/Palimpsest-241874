@@ -318,3 +318,54 @@ p {
     break-inside: avoid;
   }
 }
+
+:focus-visible,
+.tray > button.tray-item:focus-visible {
+  outline: 3px solid #0b6178;
+  outline-offset: 2px;
+}
+small,
+code,
+.label-quote,
+[role="status"] {
+  overflow-wrap: anywhere;
+}
+nav {
+  font-weight: 500;
+}
+select {
+  width: 100%;
+  margin-inline: 0;
+}
+@media (max-width: 576px) {
+  nav {
+    gap: 0.55rem;
+    font-size: 13px;
+  }
+  .metrics {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .metrics small {
+    font-size: 0.63rem;
+  }
+  .metrics strong {
+    font-size: 1.1rem;
+  }
+  header form {
+    order: 3;
+    width: 100%;
+  }
+  header form input {
+    flex: 1;
+  }
+  table {
+    font-size: 0.78rem;
+  }
+  td,
+  th {
+    overflow-wrap: anywhere;
+  }
+  td button {
+    padding: 0.4rem 0.27rem;
+  }
+}

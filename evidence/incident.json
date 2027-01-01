@@ -1,0 +1,105 @@
+{
+  "before": [
+    {
+      "at": "2027-01-01T06:15:50.684Z",
+      "folio": "flood-hearing-241874",
+      "node": "west",
+      "request": "41fb8782-9536-434e-bd8d-32a0a096f6c0",
+      "version": 7,
+      "verdict": "Affirmed",
+      "cache": "miss"
+    },
+    {
+      "at": "2027-01-01T06:15:50.701Z",
+      "folio": "flood-hearing-241874",
+      "node": "east",
+      "request": "8938c6c1-82eb-469f-a02b-6781e26aa4a7",
+      "version": 7,
+      "verdict": "Affirmed",
+      "cache": "hit"
+    },
+    {
+      "at": "2027-01-01T06:15:50.710Z",
+      "folio": "flood-hearing-241874",
+      "node": "west",
+      "request": "caa6f3d8-99ad-4a85-9c56-75a6e67d39fb",
+      "version": 7,
+      "verdict": "Affirmed",
+      "cache": "hit"
+    },
+    {
+      "at": "2027-01-01T06:15:50.715Z",
+      "folio": "flood-hearing-241874",
+      "node": "east",
+      "request": "5bc5f5f4-bdb2-463a-9aca-b26e3257b6e5",
+      "version": 7,
+      "verdict": "Affirmed",
+      "cache": "hit"
+    }
+  ],
+  "initiated": "2027-01-01T06:15:51.835Z",
+  "stopped": "2027-01-01T06:15:52.733Z",
+  "survivor": {
+    "at": "2027-01-01T06:15:52.780Z",
+    "folio": "flood-hearing-241874",
+    "node": "east",
+    "request": "625239fb-7431-4e60-aa57-f782d4e2a00a",
+    "version": 7,
+    "verdict": "Affirmed",
+    "cache": "hit"
+  },
+  "alerts": [
+    {
+      "labels": {
+        "alertname": "PalimpsestLossOfRedundancy",
+        "severity": "warning"
+      },
+      "annotations": {
+        "description": "Check docker compose ps and replica logs. Restore the stopped instance until up==1 for both east and west.",
+        "summary": "Loss of API redundancy (fewer than 2 replicas up)"
+      },
+      "state": "firing",
+      "activeAt": "2027-01-01T06:15:56.350690023Z",
+      "value": "1e+00"
+    }
+  ],
+  "checked": "2027-01-01T06:16:18.211Z",
+  "restart": "2027-01-01T06:16:19.413Z",
+  "after": [
+    {
+      "at": "2027-01-01T06:16:19.932Z",
+      "folio": "flood-hearing-241874",
+      "node": "east",
+      "request": "1c072123-7e05-472a-8685-3ee6c22e15c3",
+      "version": 7,
+      "verdict": "Affirmed",
+      "cache": "hit"
+    },
+    {
+      "at": "2027-01-01T06:16:20.453Z",
+      "folio": "flood-hearing-241874",
+      "node": "west",
+      "request": "b8b70a07-d6ce-4c8d-b06d-01ab405c2984",
+      "version": 7,
+      "verdict": "Affirmed",
+      "cache": "hit"
+    }
+  ],
+  "restored": "2027-01-01T06:16:20.453Z",
+  "lossMs": 27720,
+  "recoveryAlerts": [],
+  "noCache": {
+    "at": "2027-01-01T06:16:33.133Z",
+    "folio": "flood-hearing-241874",
+    "node": "east",
+    "request": "dfe7f0a7-a287-4743-a99c-498b87bf4d11",
+    "version": 7,
+    "verdict": "Affirmed",
+    "cache": "bypass"
+  },
+  "cacheOfflineWrite": {
+    "key": "fallback-1798784193133",
+    "version": 1,
+    "phase": "Study"
+  }
+}

@@ -1,0 +1,75 @@
+The following changes since commit d517ed62e9cc21ab62dd4ec147edfad95c1af7f5:
+
+  feat: resolve Palimpsest domain, planner, API integrity, UI, ops, ML, and tests (2027-01-01 10:58:41 +0500)
+
+are available in the Git repository at:
+
+  . feature/hearing-audit
+
+for you to fetch changes up to 4e9c37387bcfa0247b71646e8585251e6aa380ef:
+
+  ARC-03 Verify proofs independently, gate promotions, remove runtime npm and test disaster recovery (2027-01-01 11:22:28 +0500)
+
+----------------------------------------------------------------
+CBT (3):
+      ARC-01 Freeze catalogue and journal identity, fix policy costs, isolate historical views and exports
+      ARC-02 Exercise three desks, race commands and reconcile measured operations
+      ARC-03 Verify proofs independently, gate promotions, remove runtime npm and test disaster recovery
+
+ .dockerignore                     |   6 ++
+ .github/workflows/release.yml     |  64 +++++++++---
+ .gitignore                        |   3 +
+ Dockerfile                        |   6 +-
+ compose.yaml                      |  31 +++++-
+ data/model.json                   |  30 ++++++
+ ops/002-history.sql               |  14 +++
+ ops/Exam.postman_environment.json |  26 +++++
+ ops/alerts.yml                    |   2 +-
+ ops/board.json                    |  83 +++++++++++++---
+ ops/nginx.conf                    |   6 +-
+ ops/plan.sql                      |  10 ++
+ ops/prometheus.yml                |   1 +
+ ops/release.sh                    |  39 +++++---
+ ops/restore.yaml                  |  23 +++++
+ package-lock.json                 |  46 +++++++++
+ package.json                      |   6 +-
+ scripts/capture.cjs               |  33 +++++++
+ scripts/evaluate.cjs              |  26 +++++
+ scripts/hearing-report.cjs        |  65 ++++++++++++
+ scripts/incident.cjs              | 136 ++++++++++++++++++++++++++
+ scripts/integration.cjs           | 140 ++++++++++++++++++++++++++
+ scripts/load.cjs                  |  57 ++++++++++-
+ scripts/locks.cjs                 |  57 +++++++++++
+ scripts/patch-study.cjs           |  16 +++
+ scripts/policy-check.cjs          |  98 +++++++++++++++++++
+ scripts/reconcile.cjs             |  47 +++++++++
+ scripts/rehearsal.cjs             |   2 +-
+ scripts/replay.cjs                |  19 ++--
+ scripts/restore-check.cjs         |  28 ++++++
+ scripts/train.cjs                 |  13 +++
+ scripts/verify.cjs                | 172 ++++++++++++++++++++++++++++++++
+ src/evidence.ts                   | 164 +++++++++++++++++++++++--------
+ src/folio.ts                      |  25 ++---
+ src/main.ts                       |  68 +++++++++----
+ src/store.ts                      |  66 +++++++++----
+ tests/console.spec.cjs            |  77 +++++++++++++++
+ tests/independent.test.cjs        |  61 ++++++++++++
+ web/main.jsx                      | 201 +++++++++++++++++++++++++++++++-------
+ web/style.css                     |  51 ++++++++++
+ 40 files changed, 1834 insertions(+), 184 deletions(-)
+ create mode 100644 ops/002-history.sql
+ create mode 100644 ops/Exam.postman_environment.json
+ create mode 100644 ops/plan.sql
+ create mode 100644 ops/restore.yaml
+ create mode 100644 scripts/capture.cjs
+ create mode 100644 scripts/hearing-report.cjs
+ create mode 100644 scripts/incident.cjs
+ create mode 100644 scripts/integration.cjs
+ create mode 100644 scripts/locks.cjs
+ create mode 100644 scripts/patch-study.cjs
+ create mode 100644 scripts/policy-check.cjs
+ create mode 100644 scripts/reconcile.cjs
+ create mode 100644 scripts/restore-check.cjs
+ create mode 100644 scripts/verify.cjs
+ create mode 100644 tests/console.spec.cjs
+ create mode 100644 tests/independent.test.cjs

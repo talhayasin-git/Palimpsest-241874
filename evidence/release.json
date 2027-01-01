@@ -1,0 +1,54 @@
+{
+  "student": "241874 Talha Yasin",
+  "course": "CS 301 L, 5C, Group 2",
+  "board": "docs/WORK.md",
+  "branch": "feature/hearing-audit",
+  "starter": "68f6088",
+  "submission": "v1.1.0-exam",
+  "measured": {
+    "tag": "v1.1.0-app",
+    "commit": "1aa934798e098725ce5f6b7730cf30a7b2dd213a",
+    "image": "127.0.0.1:15555/palimpsest@sha256:90fc31b774fb5518c176ec26ef043476c297fd539d2b83c4c7ccb8da3135a643",
+    "load": [
+      "healthy.json",
+      "interrupted.json",
+      "incident.json",
+      "reconciled.json"
+    ],
+    "database": "PostgreSQL 17",
+    "cache": "Redis 7",
+    "evidence": [
+      "flood-hearing-241874.json",
+      "ash-appeal-241874.json",
+      "restore.json",
+      "rollback.txt",
+      "trivy.json"
+    ]
+  },
+  "runtime": {
+    "tag": "v1.1.0-runtime",
+    "commit": "4e9c37387bcfa0247b71646e8585251e6aa380ef",
+    "image": "127.0.0.1:15555/palimpsest@sha256:6572ad140507a634194c37d70b11a871ef9dcb016b4d40bf84df890c9e23ffd6",
+    "changes": "Runtime npm removed. Identical src, web, data. Extra verification and deployment scripts.",
+    "checks": [
+      "tests.xml",
+      "check.txt",
+      "runtime-integration.json",
+      "runtime-browser.json",
+      "runtime-scan.json",
+      "dependency-audit.json"
+    ],
+    "staging": [
+      "staging.json",
+      "stage-241874.json"
+    ],
+    "lab": [
+      "promotion.json",
+      "exam-241874.json"
+    ],
+    "scan": "11 high and 1 critical without fixed versions reported. No fixable high or critical results. npm audit reported 3 moderate."
+  },
+  "verification": "42 unit, domain, reference and regression cases passed. 22 requests verified. 4 Chromium workflows passed. Staging and two-replica lab both published v7. Prior publication matched.",
+  "review": "Local Git request-pull and self-review only. No external PR approval, GitHub Actions run, independent human observation or course submission claimed.",
+  "registry": "Loopback only. Rebuild with Dockerfile on a different host. Never export credentials."
+}

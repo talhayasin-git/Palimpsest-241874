@@ -1,0 +1,150 @@
+{
+  "budget": 4,
+  "visited": 7770,
+  "distinct": 1173,
+  "elapsed": 16.275199999999998,
+  "dpStates": 1173,
+  "dpMs": 5.883,
+  "decisions": [
+    {
+      "reference": {
+        "id": "T6",
+        "worst": 6,
+        "expected": 0.3840000000000001,
+        "expectedCost": 3.4699999999999998
+      },
+      "service": {
+        "id": "T6",
+        "worst": 6,
+        "expected": 0.3840000000000001,
+        "expectedCost": 3.4699999999999998
+      }
+    },
+    {
+      "reference": {
+        "id": "T9",
+        "worst": 9,
+        "expected": 1.1712000000000005,
+        "expectedCost": 3.8120000000000007
+      },
+      "service": {
+        "id": "T9",
+        "worst": 9,
+        "expected": 1.1712000000000005,
+        "expectedCost": 3.8120000000000007
+      }
+    },
+    {
+      "reference": {
+        "id": "T4",
+        "worst": 9,
+        "expected": 1.4412000000000005,
+        "expectedCost": 3.6050000000000004
+      },
+      "service": {
+        "id": "T4",
+        "worst": 9,
+        "expected": 1.4412000000000005,
+        "expectedCost": 3.6050000000000004
+      }
+    },
+    {
+      "reference": {
+        "id": "T7",
+        "worst": 9,
+        "expected": 2.0512000000000006,
+        "expectedCost": 3.797
+      },
+      "service": {
+        "id": "T7",
+        "worst": 9,
+        "expected": 2.0512000000000006,
+        "expectedCost": 3.797
+      }
+    },
+    {
+      "reference": {
+        "id": "T5",
+        "worst": 15,
+        "expected": 4.5360000000000005,
+        "expectedCost": 3.9999999999999996
+      },
+      "service": {
+        "id": "T5",
+        "worst": 15,
+        "expected": 4.5360000000000005,
+        "expectedCost": 3.9999999999999996
+      }
+    },
+    {
+      "reference": {
+        "id": "T2",
+        "worst": 15,
+        "expected": 5.304,
+        "expectedCost": 3.6
+      },
+      "service": {
+        "id": "T2",
+        "worst": 15,
+        "expected": 5.304,
+        "expectedCost": 3.6
+      }
+    },
+    {
+      "reference": {
+        "id": "T3",
+        "worst": 25,
+        "expected": 5.3184,
+        "expectedCost": 3.765
+      },
+      "service": {
+        "id": "T3",
+        "worst": 25,
+        "expected": 5.3184,
+        "expectedCost": 3.765
+      }
+    },
+    {
+      "reference": {
+        "id": "T8",
+        "worst": 36,
+        "expected": 12.120000000000003,
+        "expectedCost": 4.000000000000001
+      },
+      "service": {
+        "id": "T8",
+        "worst": 36,
+        "expected": 12.120000000000003,
+        "expectedCost": 4.000000000000001
+      }
+    },
+    {
+      "reference": {
+        "id": "T1",
+        "worst": 36,
+        "expected": 13.976000000000003,
+        "expectedCost": 4
+      },
+      "service": {
+        "id": "T1",
+        "worst": 36,
+        "expected": 13.976000000000003,
+        "expectedCost": 4
+      }
+    },
+    {
+      "reference": {
+        "id": "STOP",
+        "worst": 256,
+        "expected": 256,
+        "expectedCost": 0
+      },
+      "service": {
+        "id": "STOP",
+        "worst": 256,
+        "expected": 256,
+        "expectedCost": 0
+      }
+    }
+  ]
+}

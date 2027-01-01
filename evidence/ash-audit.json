@@ -1,0 +1,1535 @@
+[
+  {
+    "version": 0,
+    "phase": "Sealed",
+    "budget": 3,
+    "patches": [
+      "N1",
+      "H1",
+      "Q1",
+      "D2"
+    ],
+    "available": [
+      "L1",
+      "L2",
+      "L3",
+      "L4"
+    ],
+    "proof": {
+      "folio": "ash-appeal-241874",
+      "cut": 0,
+      "evidence": {},
+      "total": 4,
+      "negative": 2,
+      "positive": 2,
+      "verdict": "Disputed",
+      "witnesses": [
+        "A+.Q+.E+.N+.O+.H+/B+.W+.D+.I+.P+.G+",
+        "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+      ],
+      "table": [
+        {
+          "set": [],
+          "total": 4,
+          "negative": 2,
+          "positive": 2,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.E+.N+.O+.H+/B+.W+.D+.I+.P+.G+",
+            "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 4
+        }
+      ],
+      "minimum": null,
+      "withdraw": null
+    },
+    "transcriptions": 2,
+    "weight": 0.5419114632219375,
+    "denial": {
+      "key": "A+.Q+.E+.N+.P+.G+/B+.W+.D+.I+.O+.H+",
+      "score": -0.8412709712243723,
+      "lines": [
+        "At dawn, the queen did not order the gates opened.",
+        "At dusk, the warden did indeed order the gates opened."
+      ]
+    },
+    "affirmation": {
+      "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+      "score": -1.0093111301572122,
+      "lines": [
+        "At dawn, the queen did indeed order the gates opened.",
+        "At dusk, the warden did not order the gates opened."
+      ]
+    },
+    "variants": [],
+    "plan": null
+  },
+  {
+    "version": 1,
+    "phase": "Study",
+    "budget": 3,
+    "patches": [
+      "N1",
+      "H1",
+      "Q1",
+      "D2"
+    ],
+    "available": [
+      "L1",
+      "L2",
+      "L3",
+      "L4"
+    ],
+    "proof": {
+      "folio": "ash-appeal-241874",
+      "cut": 1,
+      "evidence": {},
+      "total": 4,
+      "negative": 2,
+      "positive": 2,
+      "verdict": "Disputed",
+      "witnesses": [
+        "A+.Q+.E+.N+.O+.H+/B+.W+.D+.I+.P+.G+",
+        "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+      ],
+      "table": [
+        {
+          "set": [],
+          "total": 4,
+          "negative": 2,
+          "positive": 2,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.E+.N+.O+.H+/B+.W+.D+.I+.P+.G+",
+            "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 4
+        }
+      ],
+      "minimum": null,
+      "withdraw": null
+    },
+    "transcriptions": 2,
+    "weight": 0.5419114632219375,
+    "denial": {
+      "key": "A+.Q+.E+.N+.P+.G+/B+.W+.D+.I+.O+.H+",
+      "score": -0.8412709712243723,
+      "lines": [
+        "At dawn, the queen did not order the gates opened.",
+        "At dusk, the warden did indeed order the gates opened."
+      ]
+    },
+    "affirmation": {
+      "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+      "score": -1.0093111301572122,
+      "lines": [
+        "At dawn, the queen did indeed order the gates opened.",
+        "At dusk, the warden did not order the gates opened."
+      ]
+    },
+    "variants": [],
+    "plan": {
+      "suspended": false,
+      "recommended": "L1",
+      "blankAllowed": true,
+      "budget": 3,
+      "openingPairs": 4,
+      "choices": [
+        {
+          "id": "L1",
+          "cost": 1,
+          "worst": 0,
+          "expected": 0,
+          "expectedCost": 1.4,
+          "branches": [
+            {
+              "answer": "yes",
+              "probability": 0.4,
+              "size": 2,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 0,
+              "nextDecision": "STOP"
+            },
+            {
+              "answer": "no",
+              "probability": 0.4,
+              "size": 2,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 0,
+              "nextDecision": "STOP"
+            },
+            {
+              "answer": "blank",
+              "probability": 0.2,
+              "size": 4,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 2,
+              "nextDecision": "L2"
+            }
+          ]
+        },
+        {
+          "id": "L2",
+          "cost": 1,
+          "worst": 0,
+          "expected": 0,
+          "expectedCost": 2.16,
+          "branches": [
+            {
+              "answer": "yes",
+              "probability": 0.4,
+              "size": 2,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 1.2,
+              "nextDecision": "L1"
+            },
+            {
+              "answer": "no",
+              "probability": 0.4,
+              "size": 2,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 1.2,
+              "nextDecision": "L1"
+            },
+            {
+              "answer": "blank",
+              "probability": 0.2,
+              "size": 4,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 1,
+              "nextDecision": "L1"
+            }
+          ]
+        },
+        {
+          "id": "L3",
+          "cost": 1,
+          "worst": 0,
+          "expected": 0,
+          "expectedCost": 2.16,
+          "branches": [
+            {
+              "answer": "yes",
+              "probability": 0.4,
+              "size": 2,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 1.2,
+              "nextDecision": "L1"
+            },
+            {
+              "answer": "no",
+              "probability": 0.4,
+              "size": 2,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 1.2,
+              "nextDecision": "L1"
+            },
+            {
+              "answer": "blank",
+              "probability": 0.2,
+              "size": 4,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 1,
+              "nextDecision": "L1"
+            }
+          ]
+        },
+        {
+          "id": "L4",
+          "cost": 1,
+          "worst": 1,
+          "expected": 0.12800000000000003,
+          "expectedCost": 2.8,
+          "branches": [
+            {
+              "answer": "no",
+              "probability": 0.8,
+              "size": 4,
+              "worst": 1,
+              "expected": 0.16000000000000003,
+              "expectedCost": 1.9999999999999998,
+              "nextDecision": "L2"
+            },
+            {
+              "answer": "blank",
+              "probability": 0.2,
+              "size": 4,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 1,
+              "nextDecision": "L1"
+            }
+          ]
+        },
+        {
+          "id": "STOP",
+          "cost": 0,
+          "worst": 4,
+          "expected": 4,
+          "expectedCost": 0,
+          "branches": []
+        }
+      ],
+      "cheapestBaseline": {
+        "id": "L1",
+        "cost": 1,
+        "worst": 0,
+        "expected": 0,
+        "expectedCost": 1.4
+      },
+      "states": 91,
+      "runtimeMs": 1.314
+    }
+  },
+  {
+    "version": 2,
+    "phase": "Pending",
+    "budget": 2,
+    "patches": [
+      "H1",
+      "Q1",
+      "D2"
+    ],
+    "available": [],
+    "proof": {
+      "folio": "ash-appeal-241874",
+      "cut": 2,
+      "evidence": {},
+      "total": 4,
+      "negative": 2,
+      "positive": 2,
+      "verdict": "Disputed",
+      "witnesses": [
+        "A+.Q+.E+.N+.O+.H+/B+.W+.D+.I+.P+.G+",
+        "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+      ],
+      "table": [
+        {
+          "set": [],
+          "total": 4,
+          "negative": 2,
+          "positive": 2,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.E+.N+.O+.H+/B+.W+.D+.I+.P+.G+",
+            "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 4
+        }
+      ],
+      "minimum": null,
+      "withdraw": null
+    },
+    "transcriptions": 2,
+    "weight": 0.5419114632219375,
+    "denial": {
+      "key": "A+.Q+.E+.N+.P+.G+/B+.W+.D+.I+.O+.H+",
+      "score": -0.8412709712243723,
+      "lines": [
+        "At dawn, the queen did not order the gates opened.",
+        "At dusk, the warden did indeed order the gates opened."
+      ]
+    },
+    "affirmation": {
+      "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+      "score": -1.0093111301572122,
+      "lines": [
+        "At dawn, the queen did indeed order the gates opened.",
+        "At dusk, the warden did not order the gates opened."
+      ]
+    },
+    "variants": [],
+    "plan": null
+  },
+  {
+    "version": 3,
+    "phase": "Study",
+    "budget": 2,
+    "patches": [
+      "H1",
+      "Q1",
+      "D2"
+    ],
+    "available": [
+      "L2",
+      "L3",
+      "L4"
+    ],
+    "proof": {
+      "folio": "ash-appeal-241874",
+      "cut": 3,
+      "evidence": {
+        "L1": "yes"
+      },
+      "total": 2,
+      "negative": 0,
+      "positive": 2,
+      "verdict": "Affirmed",
+      "witnesses": [
+        "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+      ],
+      "table": [
+        {
+          "set": [],
+          "total": 4,
+          "negative": 2,
+          "positive": 2,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.E+.N+.O+.H+/B+.W+.D+.I+.P+.G+",
+            "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 2
+        },
+        {
+          "set": [
+            "L1"
+          ],
+          "total": 2,
+          "negative": 0,
+          "positive": 2,
+          "verdict": "Affirmed",
+          "witnesses": [
+            "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 4
+        }
+      ],
+      "minimum": [
+        "L1"
+      ],
+      "withdraw": null
+    },
+    "transcriptions": 1,
+    "weight": 0,
+    "denial": null,
+    "affirmation": {
+      "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+      "score": -1.0093111301572122,
+      "lines": [
+        "At dawn, the queen did indeed order the gates opened.",
+        "At dusk, the warden did not order the gates opened."
+      ]
+    },
+    "variants": [
+      {
+        "blank": "L1",
+        "total": 4,
+        "denied": 2,
+        "affirmed": 2,
+        "pairs": 4,
+        "verdict": "Disputed"
+      }
+    ],
+    "plan": {
+      "suspended": false,
+      "recommended": "STOP",
+      "blankAllowed": true,
+      "budget": 2,
+      "openingPairs": 0,
+      "choices": [
+        {
+          "id": "STOP",
+          "cost": 0,
+          "worst": 0,
+          "expected": 0,
+          "expectedCost": 0,
+          "branches": []
+        }
+      ],
+      "cheapestBaseline": {
+        "id": "STOP",
+        "cost": 0,
+        "worst": 0,
+        "expected": 0,
+        "expectedCost": 0
+      },
+      "states": 1,
+      "runtimeMs": 0.06
+    }
+  },
+  {
+    "version": 4,
+    "phase": "Pending",
+    "budget": 1,
+    "patches": [
+      "Q1",
+      "D2"
+    ],
+    "available": [],
+    "proof": {
+      "folio": "ash-appeal-241874",
+      "cut": 4,
+      "evidence": {
+        "L1": "yes"
+      },
+      "total": 2,
+      "negative": 0,
+      "positive": 2,
+      "verdict": "Affirmed",
+      "witnesses": [
+        "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+      ],
+      "table": [
+        {
+          "set": [],
+          "total": 4,
+          "negative": 2,
+          "positive": 2,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.E+.N+.O+.H+/B+.W+.D+.I+.P+.G+",
+            "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 2
+        },
+        {
+          "set": [
+            "L1"
+          ],
+          "total": 2,
+          "negative": 0,
+          "positive": 2,
+          "verdict": "Affirmed",
+          "witnesses": [
+            "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 4
+        }
+      ],
+      "minimum": [
+        "L1"
+      ],
+      "withdraw": null
+    },
+    "transcriptions": 1,
+    "weight": 0,
+    "denial": null,
+    "affirmation": {
+      "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+      "score": -1.0093111301572122,
+      "lines": [
+        "At dawn, the queen did indeed order the gates opened.",
+        "At dusk, the warden did not order the gates opened."
+      ]
+    },
+    "variants": [
+      {
+        "blank": "L1",
+        "total": 4,
+        "denied": 2,
+        "affirmed": 2,
+        "pairs": 4,
+        "verdict": "Disputed"
+      }
+    ],
+    "plan": null
+  },
+  {
+    "version": 5,
+    "phase": "Study",
+    "budget": 1,
+    "patches": [
+      "Q1",
+      "D2"
+    ],
+    "available": [
+      "L3",
+      "L4"
+    ],
+    "proof": {
+      "folio": "ash-appeal-241874",
+      "cut": 5,
+      "evidence": {
+        "L1": "yes",
+        "L2": "yes"
+      },
+      "total": 1,
+      "negative": 0,
+      "positive": 1,
+      "verdict": "Affirmed",
+      "witnesses": [
+        "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+      ],
+      "table": [
+        {
+          "set": [],
+          "total": 4,
+          "negative": 2,
+          "positive": 2,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.E+.N+.O+.H+/B+.W+.D+.I+.P+.G+",
+            "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 1
+        },
+        {
+          "set": [
+            "L1"
+          ],
+          "total": 2,
+          "negative": 0,
+          "positive": 2,
+          "verdict": "Affirmed",
+          "witnesses": [
+            "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 2
+        },
+        {
+          "set": [
+            "L2"
+          ],
+          "total": 2,
+          "negative": 1,
+          "positive": 1,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.E+.N+.O+.H+/B+.W+.D+.I+.P+.G+",
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "withdrawalSurvivors": 2
+        },
+        {
+          "set": [
+            "L1",
+            "L2"
+          ],
+          "total": 1,
+          "negative": 0,
+          "positive": 1,
+          "verdict": "Affirmed",
+          "witnesses": [
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "withdrawalSurvivors": 4
+        }
+      ],
+      "minimum": [
+        "L1"
+      ],
+      "withdraw": null
+    },
+    "transcriptions": 1,
+    "weight": 0,
+    "denial": null,
+    "affirmation": {
+      "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+      "score": -1.3983815081985445,
+      "lines": [
+        "At dawn, the queen did indeed order the gates opened.",
+        "At dusk, the warden did not order the gates opened."
+      ]
+    },
+    "variants": [
+      {
+        "blank": "L1",
+        "total": 2,
+        "denied": 1,
+        "affirmed": 1,
+        "pairs": 1,
+        "verdict": "Disputed"
+      },
+      {
+        "blank": "L2",
+        "total": 2,
+        "denied": 0,
+        "affirmed": 2,
+        "pairs": 0,
+        "verdict": "Affirmed"
+      }
+    ],
+    "plan": {
+      "suspended": false,
+      "recommended": "STOP",
+      "blankAllowed": true,
+      "budget": 1,
+      "openingPairs": 0,
+      "choices": [
+        {
+          "id": "STOP",
+          "cost": 0,
+          "worst": 0,
+          "expected": 0,
+          "expectedCost": 0,
+          "branches": []
+        }
+      ],
+      "cheapestBaseline": {
+        "id": "STOP",
+        "cost": 0,
+        "worst": 0,
+        "expected": 0,
+        "expectedCost": 0
+      },
+      "states": 1,
+      "runtimeMs": 0.063
+    }
+  },
+  {
+    "version": 6,
+    "phase": "Pending",
+    "budget": 0,
+    "patches": [
+      "D2"
+    ],
+    "available": [],
+    "proof": {
+      "folio": "ash-appeal-241874",
+      "cut": 6,
+      "evidence": {
+        "L1": "yes",
+        "L2": "yes"
+      },
+      "total": 1,
+      "negative": 0,
+      "positive": 1,
+      "verdict": "Affirmed",
+      "witnesses": [
+        "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+      ],
+      "table": [
+        {
+          "set": [],
+          "total": 4,
+          "negative": 2,
+          "positive": 2,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.E+.N+.O+.H+/B+.W+.D+.I+.P+.G+",
+            "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 1
+        },
+        {
+          "set": [
+            "L1"
+          ],
+          "total": 2,
+          "negative": 0,
+          "positive": 2,
+          "verdict": "Affirmed",
+          "witnesses": [
+            "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 2
+        },
+        {
+          "set": [
+            "L2"
+          ],
+          "total": 2,
+          "negative": 1,
+          "positive": 1,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.E+.N+.O+.H+/B+.W+.D+.I+.P+.G+",
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "withdrawalSurvivors": 2
+        },
+        {
+          "set": [
+            "L1",
+            "L2"
+          ],
+          "total": 1,
+          "negative": 0,
+          "positive": 1,
+          "verdict": "Affirmed",
+          "witnesses": [
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "withdrawalSurvivors": 4
+        }
+      ],
+      "minimum": [
+        "L1"
+      ],
+      "withdraw": null
+    },
+    "transcriptions": 1,
+    "weight": 0,
+    "denial": null,
+    "affirmation": {
+      "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+      "score": -1.3983815081985445,
+      "lines": [
+        "At dawn, the queen did indeed order the gates opened.",
+        "At dusk, the warden did not order the gates opened."
+      ]
+    },
+    "variants": [
+      {
+        "blank": "L1",
+        "total": 2,
+        "denied": 1,
+        "affirmed": 1,
+        "pairs": 1,
+        "verdict": "Disputed"
+      },
+      {
+        "blank": "L2",
+        "total": 2,
+        "denied": 0,
+        "affirmed": 2,
+        "pairs": 0,
+        "verdict": "Affirmed"
+      }
+    ],
+    "plan": null
+  },
+  {
+    "version": 7,
+    "phase": "Study",
+    "budget": 0,
+    "patches": [
+      "D2"
+    ],
+    "available": [],
+    "proof": {
+      "folio": "ash-appeal-241874",
+      "cut": 7,
+      "evidence": {
+        "L1": "yes",
+        "L2": "yes",
+        "L3": "no"
+      },
+      "total": 0,
+      "negative": 0,
+      "positive": 0,
+      "verdict": "Conflict",
+      "witnesses": [],
+      "table": [
+        {
+          "set": [],
+          "total": 4,
+          "negative": 2,
+          "positive": 2,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.E+.N+.O+.H+/B+.W+.D+.I+.P+.G+",
+            "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 0
+        },
+        {
+          "set": [
+            "L1"
+          ],
+          "total": 2,
+          "negative": 0,
+          "positive": 2,
+          "verdict": "Affirmed",
+          "witnesses": [
+            "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 1
+        },
+        {
+          "set": [
+            "L2"
+          ],
+          "total": 2,
+          "negative": 1,
+          "positive": 1,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.E+.N+.O+.H+/B+.W+.D+.I+.P+.G+",
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "withdrawalSurvivors": 1
+        },
+        {
+          "set": [
+            "L3"
+          ],
+          "total": 2,
+          "negative": 1,
+          "positive": 1,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.E+.N+.O+.H+/B+.W+.D+.I+.P+.G+",
+            "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 1
+        },
+        {
+          "set": [
+            "L1",
+            "L2"
+          ],
+          "total": 1,
+          "negative": 0,
+          "positive": 1,
+          "verdict": "Affirmed",
+          "witnesses": [
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "withdrawalSurvivors": 2
+        },
+        {
+          "set": [
+            "L1",
+            "L3"
+          ],
+          "total": 1,
+          "negative": 0,
+          "positive": 1,
+          "verdict": "Affirmed",
+          "witnesses": [
+            "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 2
+        },
+        {
+          "set": [
+            "L2",
+            "L3"
+          ],
+          "total": 1,
+          "negative": 1,
+          "positive": 0,
+          "verdict": "Denied",
+          "witnesses": [
+            "A+.Q+.E+.N+.O+.H+/B+.W+.D+.I+.P+.G+"
+          ],
+          "withdrawalSurvivors": 2
+        },
+        {
+          "set": [
+            "L1",
+            "L2",
+            "L3"
+          ],
+          "total": 0,
+          "negative": 0,
+          "positive": 0,
+          "verdict": "Conflict",
+          "witnesses": [],
+          "withdrawalSurvivors": 4
+        }
+      ],
+      "minimum": [
+        "L1",
+        "L2",
+        "L3"
+      ],
+      "withdraw": [
+        "L1"
+      ]
+    },
+    "transcriptions": 0,
+    "weight": null,
+    "denial": null,
+    "affirmation": null,
+    "variants": [
+      {
+        "blank": "L1",
+        "total": 1,
+        "denied": 1,
+        "affirmed": 0,
+        "pairs": 0,
+        "verdict": "Denied"
+      },
+      {
+        "blank": "L2",
+        "total": 1,
+        "denied": 0,
+        "affirmed": 1,
+        "pairs": 0,
+        "verdict": "Affirmed"
+      },
+      {
+        "blank": "L3",
+        "total": 1,
+        "denied": 0,
+        "affirmed": 1,
+        "pairs": 0,
+        "verdict": "Affirmed"
+      }
+    ],
+    "plan": {
+      "suspended": true,
+      "reason": "Conflict: no surviving arrangements; planning is suspended until evidence is reviewed.",
+      "recommended": "STOP",
+      "choices": [],
+      "cheapestBaseline": null,
+      "states": 0,
+      "runtimeMs": 0.01
+    }
+  },
+  {
+    "version": 8,
+    "phase": "Study",
+    "budget": 0,
+    "patches": [
+      "D2"
+    ],
+    "available": [],
+    "proof": {
+      "folio": "ash-appeal-241874",
+      "cut": 8,
+      "evidence": {
+        "L1": "yes",
+        "L2": "yes",
+        "L3": "yes"
+      },
+      "total": 1,
+      "negative": 0,
+      "positive": 1,
+      "verdict": "Affirmed",
+      "witnesses": [
+        "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+      ],
+      "table": [
+        {
+          "set": [],
+          "total": 4,
+          "negative": 2,
+          "positive": 2,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.E+.N+.O+.H+/B+.W+.D+.I+.P+.G+",
+            "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 1
+        },
+        {
+          "set": [
+            "L1"
+          ],
+          "total": 2,
+          "negative": 0,
+          "positive": 2,
+          "verdict": "Affirmed",
+          "witnesses": [
+            "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 1
+        },
+        {
+          "set": [
+            "L2"
+          ],
+          "total": 2,
+          "negative": 1,
+          "positive": 1,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.E+.N+.O+.H+/B+.W+.D+.I+.P+.G+",
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "withdrawalSurvivors": 1
+        },
+        {
+          "set": [
+            "L3"
+          ],
+          "total": 2,
+          "negative": 1,
+          "positive": 1,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.E+.N+.P+.G+/B+.W+.D+.I+.O+.H+",
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "withdrawalSurvivors": 1
+        },
+        {
+          "set": [
+            "L1",
+            "L2"
+          ],
+          "total": 1,
+          "negative": 0,
+          "positive": 1,
+          "verdict": "Affirmed",
+          "witnesses": [
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "withdrawalSurvivors": 2
+        },
+        {
+          "set": [
+            "L1",
+            "L3"
+          ],
+          "total": 1,
+          "negative": 0,
+          "positive": 1,
+          "verdict": "Affirmed",
+          "witnesses": [
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "withdrawalSurvivors": 2
+        },
+        {
+          "set": [
+            "L2",
+            "L3"
+          ],
+          "total": 1,
+          "negative": 0,
+          "positive": 1,
+          "verdict": "Affirmed",
+          "witnesses": [
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "withdrawalSurvivors": 2
+        },
+        {
+          "set": [
+            "L1",
+            "L2",
+            "L3"
+          ],
+          "total": 1,
+          "negative": 0,
+          "positive": 1,
+          "verdict": "Affirmed",
+          "witnesses": [
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "withdrawalSurvivors": 4
+        }
+      ],
+      "minimum": [
+        "L1"
+      ],
+      "withdraw": null
+    },
+    "transcriptions": 1,
+    "weight": 0,
+    "denial": null,
+    "affirmation": {
+      "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+      "score": -1.3983815081985445,
+      "lines": [
+        "At dawn, the queen did indeed order the gates opened.",
+        "At dusk, the warden did not order the gates opened."
+      ]
+    },
+    "variants": [
+      {
+        "blank": "L1",
+        "total": 1,
+        "denied": 0,
+        "affirmed": 1,
+        "pairs": 0,
+        "verdict": "Affirmed"
+      },
+      {
+        "blank": "L2",
+        "total": 1,
+        "denied": 0,
+        "affirmed": 1,
+        "pairs": 0,
+        "verdict": "Affirmed"
+      },
+      {
+        "blank": "L3",
+        "total": 1,
+        "denied": 0,
+        "affirmed": 1,
+        "pairs": 0,
+        "verdict": "Affirmed"
+      }
+    ],
+    "plan": {
+      "suspended": false,
+      "recommended": "STOP",
+      "blankAllowed": true,
+      "budget": 0,
+      "openingPairs": 0,
+      "choices": [
+        {
+          "id": "STOP",
+          "cost": 0,
+          "worst": 0,
+          "expected": 0,
+          "expectedCost": 0,
+          "branches": []
+        }
+      ],
+      "cheapestBaseline": {
+        "id": "STOP",
+        "cost": 0,
+        "worst": 0,
+        "expected": 0,
+        "expectedCost": 0
+      },
+      "states": 1,
+      "runtimeMs": 0.034
+    }
+  },
+  {
+    "version": 9,
+    "phase": "Review",
+    "budget": 0,
+    "patches": [
+      "D2"
+    ],
+    "available": [],
+    "proof": {
+      "folio": "ash-appeal-241874",
+      "cut": 9,
+      "evidence": {
+        "L1": "yes",
+        "L2": "yes",
+        "L3": "yes"
+      },
+      "total": 1,
+      "negative": 0,
+      "positive": 1,
+      "verdict": "Affirmed",
+      "witnesses": [
+        "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+      ],
+      "table": [
+        {
+          "set": [],
+          "total": 4,
+          "negative": 2,
+          "positive": 2,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.E+.N+.O+.H+/B+.W+.D+.I+.P+.G+",
+            "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 1
+        },
+        {
+          "set": [
+            "L1"
+          ],
+          "total": 2,
+          "negative": 0,
+          "positive": 2,
+          "verdict": "Affirmed",
+          "witnesses": [
+            "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 1
+        },
+        {
+          "set": [
+            "L2"
+          ],
+          "total": 2,
+          "negative": 1,
+          "positive": 1,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.E+.N+.O+.H+/B+.W+.D+.I+.P+.G+",
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "withdrawalSurvivors": 1
+        },
+        {
+          "set": [
+            "L3"
+          ],
+          "total": 2,
+          "negative": 1,
+          "positive": 1,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.E+.N+.P+.G+/B+.W+.D+.I+.O+.H+",
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "withdrawalSurvivors": 1
+        },
+        {
+          "set": [
+            "L1",
+            "L2"
+          ],
+          "total": 1,
+          "negative": 0,
+          "positive": 1,
+          "verdict": "Affirmed",
+          "witnesses": [
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "withdrawalSurvivors": 2
+        },
+        {
+          "set": [
+            "L1",
+            "L3"
+          ],
+          "total": 1,
+          "negative": 0,
+          "positive": 1,
+          "verdict": "Affirmed",
+          "witnesses": [
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "withdrawalSurvivors": 2
+        },
+        {
+          "set": [
+            "L2",
+            "L3"
+          ],
+          "total": 1,
+          "negative": 0,
+          "positive": 1,
+          "verdict": "Affirmed",
+          "witnesses": [
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "withdrawalSurvivors": 2
+        },
+        {
+          "set": [
+            "L1",
+            "L2",
+            "L3"
+          ],
+          "total": 1,
+          "negative": 0,
+          "positive": 1,
+          "verdict": "Affirmed",
+          "witnesses": [
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "withdrawalSurvivors": 4
+        }
+      ],
+      "minimum": [
+        "L1"
+      ],
+      "withdraw": null
+    },
+    "transcriptions": 1,
+    "weight": 0,
+    "denial": null,
+    "affirmation": {
+      "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+      "score": -1.3983815081985445,
+      "lines": [
+        "At dawn, the queen did indeed order the gates opened.",
+        "At dusk, the warden did not order the gates opened."
+      ]
+    },
+    "variants": [
+      {
+        "blank": "L1",
+        "total": 1,
+        "denied": 0,
+        "affirmed": 1,
+        "pairs": 0,
+        "verdict": "Affirmed"
+      },
+      {
+        "blank": "L2",
+        "total": 1,
+        "denied": 0,
+        "affirmed": 1,
+        "pairs": 0,
+        "verdict": "Affirmed"
+      },
+      {
+        "blank": "L3",
+        "total": 1,
+        "denied": 0,
+        "affirmed": 1,
+        "pairs": 0,
+        "verdict": "Affirmed"
+      }
+    ],
+    "plan": null
+  },
+  {
+    "version": 10,
+    "phase": "Published",
+    "budget": 0,
+    "patches": [
+      "D2"
+    ],
+    "available": [],
+    "proof": {
+      "folio": "ash-appeal-241874",
+      "cut": 10,
+      "evidence": {
+        "L1": "yes",
+        "L2": "yes",
+        "L3": "yes"
+      },
+      "total": 1,
+      "negative": 0,
+      "positive": 1,
+      "verdict": "Affirmed",
+      "witnesses": [
+        "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+      ],
+      "table": [
+        {
+          "set": [],
+          "total": 4,
+          "negative": 2,
+          "positive": 2,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.E+.N+.O+.H+/B+.W+.D+.I+.P+.G+",
+            "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 1
+        },
+        {
+          "set": [
+            "L1"
+          ],
+          "total": 2,
+          "negative": 0,
+          "positive": 2,
+          "verdict": "Affirmed",
+          "witnesses": [
+            "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 1
+        },
+        {
+          "set": [
+            "L2"
+          ],
+          "total": 2,
+          "negative": 1,
+          "positive": 1,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.E+.N+.O+.H+/B+.W+.D+.I+.P+.G+",
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "withdrawalSurvivors": 1
+        },
+        {
+          "set": [
+            "L3"
+          ],
+          "total": 2,
+          "negative": 1,
+          "positive": 1,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.E+.N+.P+.G+/B+.W+.D+.I+.O+.H+",
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "withdrawalSurvivors": 1
+        },
+        {
+          "set": [
+            "L1",
+            "L2"
+          ],
+          "total": 1,
+          "negative": 0,
+          "positive": 1,
+          "verdict": "Affirmed",
+          "witnesses": [
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "withdrawalSurvivors": 2
+        },
+        {
+          "set": [
+            "L1",
+            "L3"
+          ],
+          "total": 1,
+          "negative": 0,
+          "positive": 1,
+          "verdict": "Affirmed",
+          "witnesses": [
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "withdrawalSurvivors": 2
+        },
+        {
+          "set": [
+            "L2",
+            "L3"
+          ],
+          "total": 1,
+          "negative": 0,
+          "positive": 1,
+          "verdict": "Affirmed",
+          "witnesses": [
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "withdrawalSurvivors": 2
+        },
+        {
+          "set": [
+            "L1",
+            "L2",
+            "L3"
+          ],
+          "total": 1,
+          "negative": 0,
+          "positive": 1,
+          "verdict": "Affirmed",
+          "witnesses": [
+            "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+"
+          ],
+          "withdrawalSurvivors": 4
+        }
+      ],
+      "minimum": [
+        "L1"
+      ],
+      "withdraw": null
+    },
+    "transcriptions": 1,
+    "weight": 0,
+    "denial": null,
+    "affirmation": {
+      "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+      "score": -1.3983815081985445,
+      "lines": [
+        "At dawn, the queen did indeed order the gates opened.",
+        "At dusk, the warden did not order the gates opened."
+      ]
+    },
+    "variants": [
+      {
+        "blank": "L1",
+        "total": 1,
+        "denied": 0,
+        "affirmed": 1,
+        "pairs": 0,
+        "verdict": "Affirmed"
+      },
+      {
+        "blank": "L2",
+        "total": 1,
+        "denied": 0,
+        "affirmed": 1,
+        "pairs": 0,
+        "verdict": "Affirmed"
+      },
+      {
+        "blank": "L3",
+        "total": 1,
+        "denied": 0,
+        "affirmed": 1,
+        "pairs": 0,
+        "verdict": "Affirmed"
+      }
+    ],
+    "plan": null
+  }
+]

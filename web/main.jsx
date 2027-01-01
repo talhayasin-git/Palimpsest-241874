@@ -231,7 +231,8 @@ function Finding({ f }) {
 }
 
 function Witness({ code, compareCode, label }) {
-  const { path, c, run, onUnauthorized, fixedVersion } = useContext(FolioCtx);
+  const { path, c, run, onUnauthorized, fixedVersion, s } =
+    useContext(FolioCtx);
   const dispatch = useDispatch();
   const selectedFrag = useSelector((st) => st.selectedFrag);
   const allowanceOverride = useSelector((st) => st.allowanceOverride);
@@ -243,14 +244,14 @@ function Witness({ code, compareCode, label }) {
       return;
     }
     run(async () => {
-      const payload = { key: code };
+      const payload = { key: code, at: s.version };
       if (fixedVersion !== undefined) payload.at = fixedVersion;
       if (allowanceOverride !== "")
         payload.allowance = Number(allowanceOverride);
       const res = await api(path + "/check", payload, onUnauthorized);
       setItem(res.data);
     });
-  }, [code, path, fixedVersion, allowanceOverride]);
+  }, [code, path, fixedVersion, allowanceOverride, s.version]);
 
   if (!item || !item.admitted) return null;
 
@@ -293,7 +294,7 @@ function Witness({ code, compareCode, label }) {
                   </small>
                   <strong>{f?.words}</strong>
                   <small>
-                    marks {f?.marks}
+                    marks {turned ? [...f.marks].reverse().join("") : f.marks}
                     {turned ? " ↻" : ""}
                   </small>
                 </button>
@@ -356,6 +357,8 @@ function Witness({ code, compareCode, label }) {
 }
 
 function StagingBoard({ c, path, onUnauthorized, onValidated }) {
+  const { s } = useContext(FolioCtx);
+  const allowance = useSelector((st) => st.allowanceOverride);
   const size = c.length;
   const initBoard = useMemo(() => {
     const rest = c.fragments.filter((f) => f.id !== "A" && f.id !== "B");
@@ -396,6 +399,7 @@ function StagingBoard({ c, path, onUnauthorized, onValidated }) {
     const a = next[swapPick.r][swapPick.col];
     next[swapPick.r][swapPick.col] = next[r][col];
     next[r][col] = a;
+    setFeedback(null);
     setRows(next);
     setSwapPick(null);
   };
@@ -405,12 +409,21 @@ function StagingBoard({ c, path, onUnauthorized, onValidated }) {
     if (!f?.turn) return;
     const next = rows.map((row) => row.map((cell) => ({ ...cell })));
     next[r][col].reverse = !next[r][col].reverse;
+    setFeedback(null);
     setRows(next);
   };
 
   async function checkBoard() {
     try {
-      const res = await api(path + "/check", { key: keyStr }, onUnauthorized);
+      const res = await api(
+        path + "/check",
+        {
+          key: keyStr,
+          at: s.version,
+          allowance: allowance === "" ? undefined : Number(allowance),
+        },
+        onUnauthorized,
+      );
       setFeedback(res.data);
       if (res.data.admitted && onValidated) onValidated(keyStr);
     } catch (e) {
@@ -516,7 +529,7 @@ function Table() {
     }
     run(async () => {
       const q = new URLSearchParams({ allowance: allowanceOverride });
-      if (fixedVersion !== undefined) q.set("at", String(fixedVersion));
+      q.set("at", String(s.version));
       const res = await api(
         `${path}/analysis?${q.toString()}`,
         undefined,
@@ -524,7 +537,7 @@ function Table() {
       );
       setOverrideFinding(res.data);
     });
-  }, [allowanceOverride, path, fixedVersion]);
+  }, [allowanceOverride, path, fixedVersion, s.version]);
 
   const f = overrideFinding || s.finding;
   const choices = useMemo(
@@ -624,7 +637,16 @@ function Table() {
                   <button
                     type="button"
                     className="secondary"
-                    onClick={() => setDraft(f.contrast)}
+                    onClick={() => {
+                      const k = draft || choices[0];
+                      dispatch(uiSlice.actions.pin(k));
+                      setDraft(
+                        f.candidates.find((x) => x.key === k)?.denied ||
+                          k === f.strongestDenial?.key
+                          ? f.strongestAffirmation.key
+                          : f.strongestDenial.key,
+                      );
+                    }}
                   >
                     Jump to opposing reading
                   </button>
@@ -710,7 +732,14 @@ function Table() {
               run(async () => {
                 const res = await api(
                   path + "/check",
-                  { key: orderKey },
+                  {
+                    key: orderKey,
+                    at: s.version,
+                    allowance:
+                      allowanceOverride === ""
+                        ? undefined
+                        : Number(allowanceOverride),
+                  },
                   onUnauthorized,
                 );
                 setNotice(res.data);
@@ -818,7 +847,11 @@ function Lab() {
   useEffect(() => {
     if (s.phase === "Study") {
       run(async () => {
-        const res = await api(path + "/plan", undefined, onUnauthorized);
+        const res = await api(
+          path + "/plan?at=" + s.version,
+          undefined,
+          onUnauthorized,
+        );
         setGuide(res.data);
       });
     } else {
@@ -1040,8 +1073,13 @@ function Lab() {
                   {t.branches.map((b) => (
                     <div key={b.answer} className="ms-2 mb-2">
                       <p className="mb-0">
-                        <b>{b.answer}</b> (p={pct(b.probability)}, n={b.size}) →
-                        next <code>{b.nextDecision}</code> (worst {b.worst}, exp{" "}
+                        <b>{b.answer}</b> · {s.budget - t.cost} credits left ·{" "}
+                        {b.answer === "blank"
+                          ? "no further blanks"
+                          : "blank " +
+                            (guide.blankAllowed ? "available" : "used")}{" "}
+                        (p={pct(b.probability)}, n={b.size}) → next{" "}
+                        <code>{b.nextDecision}</code> (worst {b.worst}, exp{" "}
                         {b.expected.toFixed(3)}, expCost{" "}
                         {b.expectedCost.toFixed(3)})
                       </p>
@@ -1049,11 +1087,21 @@ function Lab() {
                         <details className="ms-2">
                           <summary className="small">Expand next level</summary>
                           {b.nextChoices.map((nc) => (
-                            <p key={nc.id} className="small mb-0">
-                              {nc.id}: worst {nc.worst}, exp{" "}
-                              {nc.expected.toFixed(3)}, expCost{" "}
-                              {nc.expectedCost.toFixed(3)}
-                            </p>
+                            <details key={nc.id} className="small mb-0">
+                              <summary>
+                                {nc.id}: worst {nc.worst}, exp{" "}
+                                {nc.expected.toFixed(3)}, expCost{" "}
+                                {nc.expectedCost.toFixed(3)}
+                              </summary>
+                              {nc.branches.map((nb) => (
+                                <div key={nb.answer}>
+                                  {nb.answer} ({pct(nb.probability)}, {nb.size}{" "}
+                                  arrangements) → {nb.nextDecision}, worst{" "}
+                                  {nb.worst}, expected {nb.expected.toFixed(3)},
+                                  cost {nb.expectedCost.toFixed(3)}
+                                </div>
+                              ))}
+                            </details>
                           ))}
                         </details>
                       )}
@@ -1072,9 +1120,12 @@ function Lab() {
 }
 
 function Archive() {
-  const { s, id, path, run, onUnauthorized } = useContext(FolioCtx);
+  const { s, id, path, run, onUnauthorized, fixedVersion } =
+    useContext(FolioCtx);
   const navigate = useNavigate();
-  const [past, setPast] = useState(null);
+  const past = fixedVersion === undefined ? null : s;
+  const setPast = (x) =>
+    navigate("/folio/" + id + (x ? "/v/" + x.version : "") + "/ledger");
   const [events, setEvents] = useState([]);
   const [preview, setPreview] = useState(null);
   const [subsetInput, setSubsetInput] = useState("");
@@ -1093,7 +1144,11 @@ function Archive() {
 
   async function downloadPackage() {
     run(async () => {
-      const res = await api(path + "/export", undefined, onUnauthorized);
+      const res = await api(
+        path + "/export?at=" + v.version,
+        undefined,
+        onUnauthorized,
+      );
       const blob = new Blob([JSON.stringify(res.data, null, 2)], {
         type: "application/json",
       });
@@ -1120,7 +1175,6 @@ function Archive() {
             <button
               type="button"
               onClick={() => {
-                setPast(null);
                 setPreview(null);
                 navigate(`/folio/${id}/ledger`);
               }}
@@ -1149,6 +1203,18 @@ function Archive() {
       )}
 
       <Finding f={v.finding} />
+      <p>
+        {id} · v{v.version} · {v.collectionRevision} · {v.modelVersion}
+      </p>
+      {[v.finding.strongestDenial, v.finding.strongestAffirmation]
+        .filter(Boolean)
+        .map((w) => (
+          <p key={w.key}>
+            <code>{w.key}</code>
+            <br />
+            {w.lines.join(" / ")}
+          </p>
+        ))}
 
       {ex && (
         <div className="paper">
@@ -1267,7 +1333,27 @@ function Archive() {
               <b>{e.actor}</b> / {e.command.action} {e.command.test || ""}{" "}
               {e.command.answer || ""}{" "}
               {e.command.reason ? `— "${e.command.reason}"` : ""}
-              <small className="d-block ms-5">{e.at}</small>
+              {["record", "revise"].includes(e.command.action) &&
+                events
+                  .filter(
+                    (r) =>
+                      r.version > e.version &&
+                      r.command.action === "revise" &&
+                      r.command.test === e.command.test,
+                  )
+                  .slice(0, 1)
+                  .map((r) => (
+                    <div key={r.version} className="ms-3">
+                      <a href={"#/folio/" + id + "/v/" + r.version + "/ledger"}>
+                        Superseded at v{r.version}
+                      </a>{" "}
+                      by {r.actor} · {r.command.reason}
+                    </div>
+                  ))}
+              <small className="d-block ms-5">
+                {e.at} · {e.requestId}{" "}
+                {e.version > v.version ? "(later decision)" : ""}
+              </small>
             </div>
           ))}
         </section>
@@ -1324,6 +1410,8 @@ function Desk({ role, logout }) {
   );
   const fixedVersion =
     params.version !== undefined ? Number(params.version) : undefined;
+  const link =
+    "/folio/" + id + (fixedVersion === undefined ? "" : "/v/" + fixedVersion);
   const [c, setCollection] = useState(null);
   const [msg, setMsg] = useState("");
   const [sessionExpired, setSessionExpired] = useState(false);
@@ -1363,14 +1451,34 @@ function Desk({ role, logout }) {
     });
   }, []);
 
+  const [retry, setRetry] = useState(null);
+  const [notice, setNotice] = useState("");
   const send = (body) =>
     run(async () => {
-      const res = await api(
-        path,
-        { ...body, version: s.version, key: crypto.randomUUID() },
-        onUnauthorized,
-      );
-      setFolio(res.data);
+      if (fixedVersion !== undefined) return;
+      const cmd = body.key
+        ? body
+        : { ...body, version: s.version, key: crypto.randomUUID() };
+      setNotice("Pending confirmation");
+      try {
+        const res = await api(path, cmd, onUnauthorized);
+        setRetry(null);
+        setNotice(
+          "Accepted " +
+            cmd.action +
+            " · v" +
+            res.data.version +
+            " · request " +
+            res.meta.requestId,
+        );
+        setFolio(res.data);
+        await refresh();
+      } catch (err) {
+        const uncertain = err.status === 0 || err.status >= 500;
+        setRetry(uncertain ? cmd : null);
+        setNotice(uncertain ? "Outcome unknown" : "Rejected");
+        throw err;
+      }
     });
 
   return (
@@ -1402,11 +1510,11 @@ function Desk({ role, logout }) {
         </button>
       </header>
       <nav aria-label="Archive navigation">
-        <NavLink to={`/folio/${id}`} end>
+        <NavLink to={link} end>
           Reconstructions
         </NavLink>
-        <NavLink to={`/folio/${id}/lab`}>Inspections</NavLink>
-        <NavLink to={`/folio/${id}/ledger`}>Ledger</NavLink>
+        <NavLink to={link + "/lab"}>Inspections</NavLink>
+        <NavLink to={link + "/ledger"}>Ledger</NavLink>
       </nav>
 
       <div className="status-bar">
@@ -1425,6 +1533,20 @@ function Desk({ role, logout }) {
         )}
       </div>
 
+      {fixedVersion !== undefined && (
+        <p className="paper">
+          Frozen at v{fixedVersion} · Read only ·{" "}
+          <NavLink to={"/folio/" + id}>Return to live reading</NavLink>
+        </p>
+      )}
+      {notice && (
+        <div role="status">
+          {notice}{" "}
+          {retry && (
+            <button onClick={() => send(retry)}>Retry same command</button>
+          )}
+        </div>
+      )}
       {sessionExpired && (
         <div role="alert">
           Session expired. Please{" "}
@@ -1443,7 +1565,7 @@ function Desk({ role, logout }) {
         </div>
       )}
 
-      {s && c ? (
+      {s && c && !sessionExpired ? (
         <FolioCtx.Provider
           value={{
             s,
@@ -1452,13 +1574,13 @@ function Desk({ role, logout }) {
             id,
             run,
             send,
-            role,
+            role: fixedVersion === undefined ? role : "reader",
             onUnauthorized,
             fixedVersion,
           }}
         >
           <Routes>
-            <Route index element={<Table />} />
+            <Route index element={<Table key={s.version} />} />
             <Route path="lab" element={<Lab />} />
             <Route path="ledger" element={<Archive />} />
             <Route path="*" element={<Table />} />
@@ -1496,23 +1618,28 @@ function App() {
 
   const logout = () => {
     sessionStorage.clear();
+    localStorage.removeItem("folio");
     store.dispatch(uiSlice.actions.resetPrivate());
     setRole("");
   };
 
   if (!role) return <Login enter={enter} />;
+  const scope = location.pathname.replace(/\/(ledger|lab)$/, "");
 
   return (
     <Routes>
       <Route
         path="/folio/:folioId/v/:version/*"
-        element={<Desk role={role} logout={logout} />}
+        element={<Desk key={scope} role={role} logout={logout} />}
       />
       <Route
         path="/folio/:folioId/*"
-        element={<Desk role={role} logout={logout} />}
+        element={<Desk key={scope} role={role} logout={logout} />}
       />
-      <Route path="/*" element={<Desk role={role} logout={logout} />} />
+      <Route
+        path="/*"
+        element={<Desk key={scope} role={role} logout={logout} />}
+      />
     </Routes>
   );
 }

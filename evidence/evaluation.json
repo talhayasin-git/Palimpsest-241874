@@ -1,0 +1,243 @@
+{
+  "selectedModel": "logit-2",
+  "algorithm": "logit",
+  "constant": {
+    "n": 540,
+    "brier": 0.24363854595336043,
+    "bands": [
+      {
+        "interval": "[0.0, 0.2)",
+        "n": 0,
+        "predicted": null,
+        "observed": null
+      },
+      {
+        "interval": "[0.2, 0.4)",
+        "n": 0,
+        "predicted": null,
+        "observed": null
+      },
+      {
+        "interval": "[0.4, 0.6)",
+        "n": 540,
+        "predicted": 0.4351851851851889,
+        "observed": 0.4185185185185185
+      },
+      {
+        "interval": "[0.6, 0.8)",
+        "n": 0,
+        "predicted": null,
+        "observed": null
+      },
+      {
+        "interval": "[0.8, 1.0]",
+        "n": 0,
+        "predicted": null,
+        "observed": null
+      }
+    ]
+  },
+  "activeModel": {
+    "n": 540,
+    "brier": 0.15957418107096083,
+    "bands": [
+      {
+        "interval": "[0.0, 0.2)",
+        "n": 146,
+        "predicted": 0.1033283467352594,
+        "observed": 0.07534246575342465
+      },
+      {
+        "interval": "[0.2, 0.4)",
+        "n": 122,
+        "predicted": 0.29635579583612676,
+        "observed": 0.2540983606557377
+      },
+      {
+        "interval": "[0.4, 0.6)",
+        "n": 104,
+        "predicted": 0.49451846789749243,
+        "observed": 0.49038461538461536
+      },
+      {
+        "interval": "[0.6, 0.8)",
+        "n": 90,
+        "predicted": 0.6997225419505259,
+        "observed": 0.7333333333333333
+      },
+      {
+        "interval": "[0.8, 1.0]",
+        "n": 78,
+        "predicted": 0.8872538951990736,
+        "observed": 0.8589743589743589
+      }
+    ]
+  },
+  "logit": {
+    "n": 540,
+    "brier": 0.15957418107096083,
+    "bands": [
+      {
+        "interval": "[0.0, 0.2)",
+        "n": 146,
+        "predicted": 0.1033283467352594,
+        "observed": 0.07534246575342465
+      },
+      {
+        "interval": "[0.2, 0.4)",
+        "n": 122,
+        "predicted": 0.29635579583612676,
+        "observed": 0.2540983606557377
+      },
+      {
+        "interval": "[0.4, 0.6)",
+        "n": 104,
+        "predicted": 0.49451846789749243,
+        "observed": 0.49038461538461536
+      },
+      {
+        "interval": "[0.6, 0.8)",
+        "n": 90,
+        "predicted": 0.6997225419505259,
+        "observed": 0.7333333333333333
+      },
+      {
+        "interval": "[0.8, 1.0]",
+        "n": 78,
+        "predicted": 0.8872538951990736,
+        "observed": 0.8589743589743589
+      }
+    ]
+  },
+  "interaction": {
+    "n": 540,
+    "brier": 0.16087633343921634,
+    "bands": [
+      {
+        "interval": "[0.0, 0.2)",
+        "n": 142,
+        "predicted": 0.11088867021306179,
+        "observed": 0.06338028169014084
+      },
+      {
+        "interval": "[0.2, 0.4)",
+        "n": 134,
+        "predicted": 0.2979913555120828,
+        "observed": 0.26865671641791045
+      },
+      {
+        "interval": "[0.4, 0.6)",
+        "n": 102,
+        "predicted": 0.4957857908067512,
+        "observed": 0.5196078431372549
+      },
+      {
+        "interval": "[0.6, 0.8)",
+        "n": 85,
+        "predicted": 0.6977553447856563,
+        "observed": 0.7176470588235294
+      },
+      {
+        "interval": "[0.8, 1.0]",
+        "n": 77,
+        "predicted": 0.889680807495346,
+        "observed": 0.8701298701298701
+      }
+    ]
+  },
+  "constantRanking": {
+    "denialWeight": 0.5,
+    "verdict": "Disputed",
+    "top": [
+      {
+        "key": "A+.Q+.D+.I+.O+.H+/B+.W+.E+.N+.P+.G+",
+        "score": -8.319836254141611,
+        "weight": 0.03125
+      },
+      {
+        "key": "A+.Q+.D+.I+.O+.H+/B+.W+.E-.N+.P+.G+",
+        "score": -8.319836254141611,
+        "weight": 0.03125
+      },
+      {
+        "key": "A+.Q+.D+.N+.P+.G+/B+.W+.E+.I+.O+.H+",
+        "score": -8.319836254141611,
+        "weight": 0.03125
+      },
+      {
+        "key": "A+.Q+.D+.N+.P+.G+/B+.W+.E-.I+.O+.H+",
+        "score": -8.319836254141611,
+        "weight": 0.03125
+      },
+      {
+        "key": "A+.Q+.E+.I+.O+.H+/B+.W+.D+.N+.P+.G+",
+        "score": -8.319836254141611,
+        "weight": 0.03125
+      }
+    ]
+  },
+  "openingAnalysis": {
+    "verdict": "Disputed",
+    "total": 32,
+    "transcriptions": 4,
+    "denialWeight": 0.4979645733900283,
+    "strongestDenial": {
+      "key": "A+.Q+.D+.N+.P+.G+/B+.W+.E+.I+.O+.H+",
+      "score": -0.6241929260596327,
+      "lines": [
+        "At dawn, the queen did not order the gates opened.",
+        "At dusk, the warden did indeed order the gates opened."
+      ]
+    },
+    "strongestAffirmation": {
+      "key": "A+.Q+.D+.I+.O+.H+/B+.W+.E+.N+.P+.G+",
+      "score": -0.456152767126793,
+      "lines": [
+        "At dawn, the queen did indeed order the gates opened.",
+        "At dusk, the warden did not order the gates opened."
+      ]
+    },
+    "topSeamDiffs": [
+      {
+        "position": "Dawn seam 2",
+        "denialSeam": "D→N",
+        "denialP": 0.8470260455578482,
+        "affirmationSeam": "D→I",
+        "affirmationP": 0.9748799740190829,
+        "logDiff": -0.14058291530708056
+      },
+      {
+        "position": "Dawn seam 4",
+        "denialSeam": "P→G",
+        "denialP": 0.9688483315697105,
+        "affirmationSeam": "O→H",
+        "affirmationP": 0.9182178269768625,
+        "logDiff": 0.053673432310702145
+      },
+      {
+        "position": "Dusk seam 4",
+        "denialSeam": "O→H",
+        "denialP": 0.9182178269768625,
+        "affirmationSeam": "P→G",
+        "affirmationP": 0.9688483315697105,
+        "logDiff": -0.053673432310702145
+      },
+      {
+        "position": "Dusk seam 2",
+        "denialSeam": "E→I",
+        "denialP": 0.9326499188474205,
+        "affirmationSeam": "E→N",
+        "affirmationP": 0.9586127172342087,
+        "logDiff": -0.027457243625759284
+      },
+      {
+        "position": "Dawn seam 3",
+        "denialSeam": "N→P",
+        "denialP": 0.9517023168826063,
+        "affirmationSeam": "I→O",
+        "affirmationP": 0.9654477697670603,
+        "logDiff": -0.014339710298170057
+      }
+    ]
+  }
+}

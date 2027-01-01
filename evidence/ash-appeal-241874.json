@@ -1,0 +1,775 @@
+{
+  "schema": "palimpsest-evidence-v1",
+  "exportedAt": "2027-01-01T06:18:49.761Z",
+  "folio": "ash-appeal-241874",
+  "collectionRevision": "catalogue-0eba834c6de545a9",
+  "model": {
+    "version": "logit-2",
+    "algorithm": "logit",
+    "featureOrder": [
+      "bias",
+      "ink/100",
+      "fibres/100",
+      "gap/25"
+    ],
+    "transforms": [
+      "clamp ink to [0,100], divide by 100",
+      "clamp fibres to [0,100], divide by 100",
+      "clamp gap to [0,25], divide by 25",
+      "clamp logit z to [-35,35], sigmoid p clamped to [1e-9, 1-1e-9]"
+    ],
+    "w": [
+      -2.743872896586004,
+      3.6972003888673326,
+      3.275304803929472,
+      -2.258646510890275
+    ],
+    "trainingBatches": "1-75 (select), 1-90 (refit)",
+    "devBatches": "76-90",
+    "evalBatches": "91-120",
+    "trainingRows": 1620,
+    "seed": null,
+    "command": "npm run train",
+    "devBrier": 0.18461446899041836,
+    "brier": 0.15957418107096083,
+    "input": "data/archive.json",
+    "inputSha256": "80c1d5b48cf30e83afeaec6620a3c4dd864160642179dca2b0d4d9fff206bac8",
+    "refits": {
+      "constant": 0.4351851851851852,
+      "logit": [
+        -2.743872896586004,
+        3.6972003888673326,
+        3.275304803929472,
+        -2.258646510890275
+      ],
+      "interaction": [
+        -2.382202624053071,
+        3.0339857719428873,
+        2.6527695264767597,
+        -2.123290899517865,
+        1.0949956778925998,
+        -0.04361827733954507,
+        -0.11962129297258486
+      ]
+    },
+    "optimizer": {
+      "epochs": 220,
+      "learningRate": 0.025,
+      "decay": 0.01,
+      "l2": [
+        0.0002,
+        0.0005
+      ],
+      "order": "file"
+    },
+    "comparison": {
+      "dev": {
+        "constant": 0.24509245541838098,
+        "logit": 0.18461446899041836,
+        "logit-interaction": 0.18563251881590465
+      },
+      "test": {
+        "constant": 0.24363854595336043,
+        "logit": 0.15957418107096083,
+        "logit-interaction": 0.16087633343921634
+      }
+    }
+  },
+  "opening": {
+    "collection": {
+      "name": "The Ash Copy",
+      "length": 6,
+      "budget": 3,
+      "allowance": 0,
+      "fragments": [
+        {
+          "id": "A",
+          "words": "At dawn,",
+          "slots": [
+            0
+          ],
+          "marks": "^a",
+          "ink": 12,
+          "fibres": 21,
+          "level": 2,
+          "turn": false
+        },
+        {
+          "id": "B",
+          "words": "At dusk,",
+          "slots": [
+            0
+          ],
+          "marks": "^b",
+          "ink": 71,
+          "fibres": 79,
+          "level": 17,
+          "turn": false
+        },
+        {
+          "id": "Q",
+          "words": "the queen",
+          "slots": [
+            1
+          ],
+          "marks": "?x",
+          "ink": 20,
+          "fibres": 28,
+          "level": 3,
+          "turn": false
+        },
+        {
+          "id": "W",
+          "words": "the warden",
+          "slots": [
+            1
+          ],
+          "marks": "?x",
+          "ink": 74,
+          "fibres": 56,
+          "level": 16,
+          "turn": false
+        },
+        {
+          "id": "D",
+          "words": "did",
+          "slots": [
+            2
+          ],
+          "marks": "x?",
+          "ink": 36,
+          "fibres": 18,
+          "level": 9,
+          "turn": false
+        },
+        {
+          "id": "E",
+          "words": "did",
+          "slots": [
+            2
+          ],
+          "marks": "x?",
+          "ink": 57,
+          "fibres": 41,
+          "level": 12,
+          "turn": false
+        },
+        {
+          "id": "N",
+          "words": "not",
+          "slots": [
+            3
+          ],
+          "marks": "?z",
+          "ink": 52,
+          "fibres": 63,
+          "level": 14,
+          "turn": false
+        },
+        {
+          "id": "I",
+          "words": "indeed",
+          "slots": [
+            3
+          ],
+          "marks": "?z",
+          "ink": 31,
+          "fibres": 27,
+          "level": 10,
+          "turn": false
+        },
+        {
+          "id": "O",
+          "words": "order",
+          "slots": [
+            4
+          ],
+          "marks": "z?",
+          "ink": 44,
+          "fibres": 37,
+          "level": 11,
+          "turn": false
+        },
+        {
+          "id": "P",
+          "words": "order",
+          "slots": [
+            4
+          ],
+          "marks": "z?",
+          "ink": 64,
+          "fibres": 71,
+          "level": 20,
+          "turn": false
+        },
+        {
+          "id": "G",
+          "words": "the gates opened.",
+          "slots": [
+            5
+          ],
+          "marks": "r$",
+          "ink": 63,
+          "fibres": 59,
+          "level": 16,
+          "turn": false
+        },
+        {
+          "id": "H",
+          "words": "the gates opened.",
+          "slots": [
+            5
+          ],
+          "marks": "s$",
+          "ink": 17,
+          "fibres": 26,
+          "level": 6,
+          "turn": false
+        }
+      ],
+      "cards": [
+        {
+          "box": "Salt",
+          "yes": true,
+          "kind": "upper",
+          "a": "Q",
+          "b": ""
+        },
+        {
+          "box": "Salt",
+          "yes": true,
+          "kind": "same",
+          "a": "G",
+          "b": "P"
+        },
+        {
+          "box": "Salt",
+          "yes": false,
+          "kind": "upper",
+          "a": "D",
+          "b": ""
+        }
+      ],
+      "tests": [
+        {
+          "id": "L1",
+          "cost": 1,
+          "patches": [
+            "N1"
+          ],
+          "kind": "upper",
+          "a": "I",
+          "b": ""
+        },
+        {
+          "id": "L2",
+          "cost": 1,
+          "patches": [
+            "H1"
+          ],
+          "kind": "same",
+          "a": "N",
+          "b": "H"
+        },
+        {
+          "id": "L3",
+          "cost": 1,
+          "patches": [
+            "Q1"
+          ],
+          "kind": "same",
+          "a": "Q",
+          "b": "G"
+        },
+        {
+          "id": "L4",
+          "cost": 1,
+          "patches": [
+            "D2"
+          ],
+          "kind": "turned",
+          "a": "D",
+          "b": ""
+        }
+      ]
+    },
+    "budget": 3,
+    "allowance": 0
+  },
+  "latest": {
+    "phase": "Published",
+    "version": 10,
+    "pending": "",
+    "budget": 0,
+    "readings": [
+      {
+        "test": "L1",
+        "answer": "yes",
+        "revision": 1
+      },
+      {
+        "test": "L2",
+        "answer": "yes",
+        "revision": 1
+      },
+      {
+        "test": "L3",
+        "answer": "yes",
+        "revision": 2,
+        "reason": "Second reading of the archived image.",
+        "revisedBy": "examiner"
+      }
+    ],
+    "folio": "ash-appeal-241874",
+    "available": [],
+    "consumedPatches": [
+      "H1",
+      "N1",
+      "Q1"
+    ],
+    "blankUsed": false,
+    "collectionName": "The Ash Copy",
+    "collectionRevision": "catalogue-0eba834c6de545a9",
+    "modelVersion": "logit-2",
+    "finding": {
+      "verdict": "Affirmed",
+      "negative": 0,
+      "positive": 1,
+      "pairs": 0,
+      "total": 1,
+      "transcriptions": 1,
+      "confidence": 0,
+      "candidates": [
+        {
+          "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+          "score": -1.3983815081985445,
+          "weight": 1,
+          "denied": false,
+          "lines": [
+            "At dawn, the queen did indeed order the gates opened.",
+            "At dusk, the warden did not order the gates opened."
+          ],
+          "names": [
+            [
+              "A+",
+              "Q+",
+              "E+",
+              "I+",
+              "P+",
+              "G+"
+            ],
+            [
+              "B+",
+              "W+",
+              "D+",
+              "N+",
+              "O+",
+              "H+"
+            ]
+          ],
+          "rejected": [],
+          "rejectedCards": []
+        }
+      ],
+      "contrast": null,
+      "strongestDenial": null,
+      "strongestAffirmation": {
+        "key": "A+.Q+.E+.I+.P+.G+/B+.W+.D+.N+.O+.H+",
+        "score": -1.3983815081985445,
+        "lines": [
+          "At dawn, the queen did indeed order the gates opened.",
+          "At dusk, the warden did not order the gates opened."
+        ]
+      },
+      "changedPositions": [],
+      "seamDiffs": [],
+      "explanation": {
+        "kind": "decisive",
+        "verdict": "Affirmed",
+        "minProof": [
+          "L1"
+        ],
+        "minConflictCore": null,
+        "minWithdrawal": null,
+        "openingConsistent": true,
+        "checked": 2,
+        "note": "Smallest subset of nonblank modern readings that forces Affirmed (checked 2 subsets in increasing size, lexicographical order)."
+      },
+      "modelVersion": "logit-2",
+      "collectionName": "The Ash Copy",
+      "collectionRevision": "catalogue-0eba834c6de545a9",
+      "allowanceUsed": 0,
+      "folio": "ash-appeal-241874",
+      "version": 10
+    },
+    "museumLabel": "Folio ash-appeal-241874 (v10) records an Affirmed reading across 1 admissible arrangements based on L1=yes, L2=yes, L3=yes. In every surviving arrangement, the word \"not\" belongs to the warden's account rather than the queen's. This reflects only what the surviving depositions state, not a historical verdict on Queen Saira's conduct."
+  },
+  "events": [
+    {
+      "seq": 1,
+      "folio": "ash-appeal-241874",
+      "version": 1,
+      "actor": "curator",
+      "key": "ea30d960-e4ef-4990-a0f2-4923add14fa6",
+      "command": {
+        "key": "ea30d960-e4ef-4990-a0f2-4923add14fa6",
+        "version": 0,
+        "action": "open"
+      },
+      "snapshot": {
+        "phase": "Study",
+        "version": 1,
+        "pending": "",
+        "budget": 3,
+        "readings": []
+      },
+      "at": "2027-01-01T06:18:49.608Z",
+      "requestId": "4cb83a3c-80bc-400c-9bfd-71e0ebaa664a",
+      "archive": "catalogue-0eba834c6de545a9-ec396e507ef43644",
+      "release": "1aa934798e098725ce5f6b7730cf30a7b2dd213a",
+      "collectionRevision": "catalogue-0eba834c6de545a9",
+      "modelVersion": "logit-2"
+    },
+    {
+      "seq": 2,
+      "folio": "ash-appeal-241874",
+      "version": 2,
+      "actor": "curator",
+      "key": "06b2ea21-9d1f-4acc-8272-a1606c4500ca",
+      "command": {
+        "key": "06b2ea21-9d1f-4acc-8272-a1606c4500ca",
+        "version": 1,
+        "action": "authorise",
+        "test": "L1"
+      },
+      "snapshot": {
+        "phase": "Pending",
+        "version": 2,
+        "pending": "L1",
+        "budget": 2,
+        "readings": []
+      },
+      "at": "2027-01-01T06:18:49.636Z",
+      "requestId": "0d2467d0-52c3-4ba0-939d-a0be54e8a22e",
+      "archive": "catalogue-0eba834c6de545a9-ec396e507ef43644",
+      "release": "1aa934798e098725ce5f6b7730cf30a7b2dd213a",
+      "collectionRevision": "catalogue-0eba834c6de545a9",
+      "modelVersion": "logit-2"
+    },
+    {
+      "seq": 3,
+      "folio": "ash-appeal-241874",
+      "version": 3,
+      "actor": "examiner",
+      "key": "095169b8-c152-4012-91e6-485d9d64373f",
+      "command": {
+        "key": "095169b8-c152-4012-91e6-485d9d64373f",
+        "version": 2,
+        "action": "record",
+        "test": "L1",
+        "answer": "yes"
+      },
+      "snapshot": {
+        "phase": "Study",
+        "version": 3,
+        "pending": "",
+        "budget": 2,
+        "readings": [
+          {
+            "test": "L1",
+            "answer": "yes",
+            "revision": 1
+          }
+        ]
+      },
+      "at": "2027-01-01T06:18:49.653Z",
+      "requestId": "06a7cc12-501d-4fe9-9b16-168eabcc3433",
+      "archive": "catalogue-0eba834c6de545a9-ec396e507ef43644",
+      "release": "1aa934798e098725ce5f6b7730cf30a7b2dd213a",
+      "collectionRevision": "catalogue-0eba834c6de545a9",
+      "modelVersion": "logit-2"
+    },
+    {
+      "seq": 4,
+      "folio": "ash-appeal-241874",
+      "version": 4,
+      "actor": "curator",
+      "key": "000793c1-1c5e-4f87-b6d7-e7e9fbd51b0e",
+      "command": {
+        "key": "000793c1-1c5e-4f87-b6d7-e7e9fbd51b0e",
+        "version": 3,
+        "action": "authorise",
+        "test": "L2"
+      },
+      "snapshot": {
+        "phase": "Pending",
+        "version": 4,
+        "pending": "L2",
+        "budget": 1,
+        "readings": [
+          {
+            "test": "L1",
+            "answer": "yes",
+            "revision": 1
+          }
+        ]
+      },
+      "at": "2027-01-01T06:18:49.666Z",
+      "requestId": "eec0bad0-ac82-490c-bb96-f4ebed9574f6",
+      "archive": "catalogue-0eba834c6de545a9-ec396e507ef43644",
+      "release": "1aa934798e098725ce5f6b7730cf30a7b2dd213a",
+      "collectionRevision": "catalogue-0eba834c6de545a9",
+      "modelVersion": "logit-2"
+    },
+    {
+      "seq": 5,
+      "folio": "ash-appeal-241874",
+      "version": 5,
+      "actor": "examiner",
+      "key": "70c7f1c2-7ad2-4e29-befd-a8e0d554ef60",
+      "command": {
+        "key": "70c7f1c2-7ad2-4e29-befd-a8e0d554ef60",
+        "version": 4,
+        "action": "record",
+        "test": "L2",
+        "answer": "yes"
+      },
+      "snapshot": {
+        "phase": "Study",
+        "version": 5,
+        "pending": "",
+        "budget": 1,
+        "readings": [
+          {
+            "test": "L1",
+            "answer": "yes",
+            "revision": 1
+          },
+          {
+            "test": "L2",
+            "answer": "yes",
+            "revision": 1
+          }
+        ]
+      },
+      "at": "2027-01-01T06:18:49.678Z",
+      "requestId": "77eb60f7-a3b1-421a-a4f7-85b17d7674cb",
+      "archive": "catalogue-0eba834c6de545a9-ec396e507ef43644",
+      "release": "1aa934798e098725ce5f6b7730cf30a7b2dd213a",
+      "collectionRevision": "catalogue-0eba834c6de545a9",
+      "modelVersion": "logit-2"
+    },
+    {
+      "seq": 6,
+      "folio": "ash-appeal-241874",
+      "version": 6,
+      "actor": "curator",
+      "key": "4578022e-7ec6-4c12-9f5d-3c362bd248bf",
+      "command": {
+        "key": "4578022e-7ec6-4c12-9f5d-3c362bd248bf",
+        "version": 5,
+        "action": "authorise",
+        "test": "L3"
+      },
+      "snapshot": {
+        "phase": "Pending",
+        "version": 6,
+        "pending": "L3",
+        "budget": 0,
+        "readings": [
+          {
+            "test": "L1",
+            "answer": "yes",
+            "revision": 1
+          },
+          {
+            "test": "L2",
+            "answer": "yes",
+            "revision": 1
+          }
+        ]
+      },
+      "at": "2027-01-01T06:18:49.691Z",
+      "requestId": "743393f4-7789-41d2-aab6-9243477612a6",
+      "archive": "catalogue-0eba834c6de545a9-ec396e507ef43644",
+      "release": "1aa934798e098725ce5f6b7730cf30a7b2dd213a",
+      "collectionRevision": "catalogue-0eba834c6de545a9",
+      "modelVersion": "logit-2"
+    },
+    {
+      "seq": 7,
+      "folio": "ash-appeal-241874",
+      "version": 7,
+      "actor": "examiner",
+      "key": "ec6dc5c8-2a3e-471c-a380-5dd4265088bf",
+      "command": {
+        "key": "ec6dc5c8-2a3e-471c-a380-5dd4265088bf",
+        "version": 6,
+        "action": "record",
+        "test": "L3",
+        "answer": "no"
+      },
+      "snapshot": {
+        "phase": "Study",
+        "version": 7,
+        "pending": "",
+        "budget": 0,
+        "readings": [
+          {
+            "test": "L1",
+            "answer": "yes",
+            "revision": 1
+          },
+          {
+            "test": "L2",
+            "answer": "yes",
+            "revision": 1
+          },
+          {
+            "test": "L3",
+            "answer": "no",
+            "revision": 1
+          }
+        ]
+      },
+      "at": "2027-01-01T06:18:49.703Z",
+      "requestId": "3a1ae988-48fb-4769-9589-125e074df60e",
+      "archive": "catalogue-0eba834c6de545a9-ec396e507ef43644",
+      "release": "1aa934798e098725ce5f6b7730cf30a7b2dd213a",
+      "collectionRevision": "catalogue-0eba834c6de545a9",
+      "modelVersion": "logit-2"
+    },
+    {
+      "seq": 8,
+      "folio": "ash-appeal-241874",
+      "version": 8,
+      "actor": "examiner",
+      "key": "2254fbc3-b4fb-4fd2-a923-4077f62a023f",
+      "command": {
+        "key": "2254fbc3-b4fb-4fd2-a923-4077f62a023f",
+        "version": 7,
+        "action": "revise",
+        "test": "L3",
+        "answer": "yes",
+        "reason": "Second reading of the archived image."
+      },
+      "snapshot": {
+        "phase": "Study",
+        "version": 8,
+        "pending": "",
+        "budget": 0,
+        "readings": [
+          {
+            "test": "L1",
+            "answer": "yes",
+            "revision": 1
+          },
+          {
+            "test": "L2",
+            "answer": "yes",
+            "revision": 1
+          },
+          {
+            "test": "L3",
+            "answer": "yes",
+            "revision": 2,
+            "reason": "Second reading of the archived image.",
+            "revisedBy": "examiner"
+          }
+        ]
+      },
+      "at": "2027-01-01T06:18:49.717Z",
+      "requestId": "33aaa016-588f-427e-a2f1-72bdd3a7f5fb",
+      "archive": "catalogue-0eba834c6de545a9-ec396e507ef43644",
+      "release": "1aa934798e098725ce5f6b7730cf30a7b2dd213a",
+      "collectionRevision": "catalogue-0eba834c6de545a9",
+      "modelVersion": "logit-2"
+    },
+    {
+      "seq": 9,
+      "folio": "ash-appeal-241874",
+      "version": 9,
+      "actor": "curator",
+      "key": "d0b5ec3e-34e2-4e25-b1cb-8bc01ad96620",
+      "command": {
+        "key": "d0b5ec3e-34e2-4e25-b1cb-8bc01ad96620",
+        "version": 8,
+        "action": "submit"
+      },
+      "snapshot": {
+        "phase": "Review",
+        "version": 9,
+        "pending": "",
+        "budget": 0,
+        "readings": [
+          {
+            "test": "L1",
+            "answer": "yes",
+            "revision": 1
+          },
+          {
+            "test": "L2",
+            "answer": "yes",
+            "revision": 1
+          },
+          {
+            "test": "L3",
+            "answer": "yes",
+            "revision": 2,
+            "reason": "Second reading of the archived image.",
+            "revisedBy": "examiner"
+          }
+        ]
+      },
+      "at": "2027-01-01T06:18:49.729Z",
+      "requestId": "edae563c-cc3e-4326-b7c7-e457f5806320",
+      "archive": "catalogue-0eba834c6de545a9-ec396e507ef43644",
+      "release": "1aa934798e098725ce5f6b7730cf30a7b2dd213a",
+      "collectionRevision": "catalogue-0eba834c6de545a9",
+      "modelVersion": "logit-2"
+    },
+    {
+      "seq": 10,
+      "folio": "ash-appeal-241874",
+      "version": 10,
+      "actor": "historian",
+      "key": "da1b02d6-4e1d-41db-a91d-c8455458c0b7",
+      "command": {
+        "key": "da1b02d6-4e1d-41db-a91d-c8455458c0b7",
+        "version": 9,
+        "action": "publish"
+      },
+      "snapshot": {
+        "phase": "Published",
+        "version": 10,
+        "pending": "",
+        "budget": 0,
+        "readings": [
+          {
+            "test": "L1",
+            "answer": "yes",
+            "revision": 1
+          },
+          {
+            "test": "L2",
+            "answer": "yes",
+            "revision": 1
+          },
+          {
+            "test": "L3",
+            "answer": "yes",
+            "revision": 2,
+            "reason": "Second reading of the archived image.",
+            "revisedBy": "examiner"
+          }
+        ]
+      },
+      "at": "2027-01-01T06:18:49.741Z",
+      "requestId": "859cf0a8-5fb5-49f2-aa29-a4ce381f9a44",
+      "archive": "catalogue-0eba834c6de545a9-ec396e507ef43644",
+      "release": "1aa934798e098725ce5f6b7730cf30a7b2dd213a",
+      "collectionRevision": "catalogue-0eba834c6de545a9",
+      "modelVersion": "logit-2"
+    }
+  ]
+}
