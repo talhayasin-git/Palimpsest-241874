@@ -1,0 +1,33 @@
+BEGIN
+CREATE TABLE
+INSERT 0 100000
+ANALYZE
+                                                 QUERY PLAN                                                  
+-------------------------------------------------------------------------------------------------------------
+ Sort  (cost=4954.17..4954.19 rows=10 width=344) (actual time=13.277..13.279 rows=10 loops=1)
+   Sort Key: version
+   Sort Method: quicksort  Memory: 27kB
+   Buffers: local read=3704
+   ->  Seq Scan on bench  (cost=0.00..4954.00 rows=10 width=344) (actual time=0.519..12.816 rows=10 loops=1)
+         Filter: ((folio)::text = 'f-421'::text)
+         Rows Removed by Filter: 99990
+         Buffers: local read=3704
+ Planning:
+   Buffers: shared hit=48
+ Planning Time: 0.327 ms
+ Execution Time: 13.327 ms
+(12 rows)
+
+CREATE INDEX
+                                                           QUERY PLAN                                                           
+--------------------------------------------------------------------------------------------------------------------------------
+ Index Scan using bench_folio_version on bench  (cost=0.42..30.89 rows=10 width=344) (actual time=0.022..0.026 rows=10 loops=1)
+   Index Cond: ((folio)::text = 'f-421'::text)
+   Buffers: local read=5
+ Planning:
+   Buffers: shared hit=4, local read=1
+ Planning Time: 0.145 ms
+ Execution Time: 0.062 ms
+(7 rows)
+
+ROLLBACK

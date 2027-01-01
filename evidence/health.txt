@@ -1,0 +1,7 @@
+cache healthy
+db healthy
+east healthy
+edge healthy
+grafana healthy
+prometheus healthy
+west healthy

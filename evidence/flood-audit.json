@@ -1,0 +1,1414 @@
+[
+  {
+    "version": 0,
+    "phase": "Sealed",
+    "budget": 4,
+    "patches": [
+      "Q1",
+      "D1",
+      "D2",
+      "N1",
+      "O1",
+      "O2",
+      "W1",
+      "E1",
+      "G1",
+      "I1",
+      "P1"
+    ],
+    "available": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7",
+      "T8",
+      "T9"
+    ],
+    "proof": {
+      "folio": "flood-hearing-241874",
+      "cut": 0,
+      "evidence": {},
+      "total": 32,
+      "negative": 16,
+      "positive": 16,
+      "verdict": "Disputed",
+      "witnesses": [
+        "A+.Q+.D+.N+.P+.G+/B+.W+.E-.I+.O+.H+",
+        "A+.Q+.D+.I+.O+.H+/B+.W+.E-.N+.P+.G+"
+      ],
+      "table": [
+        {
+          "set": [],
+          "total": 32,
+          "negative": 16,
+          "positive": 16,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.D+.N+.P+.G+/B+.W+.E-.I+.O+.H+",
+            "A+.Q+.D+.I+.O+.H+/B+.W+.E-.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 32
+        }
+      ],
+      "minimum": null,
+      "withdraw": null
+    },
+    "transcriptions": 4,
+    "weight": 0.4979645733900283,
+    "denial": {
+      "key": "A+.Q+.D+.N+.P+.G+/B+.W+.E+.I+.O+.H+",
+      "score": -0.6241929260596327,
+      "lines": [
+        "At dawn, the queen did not order the gates opened.",
+        "At dusk, the warden did indeed order the gates opened."
+      ]
+    },
+    "affirmation": {
+      "key": "A+.Q+.D+.I+.O+.H+/B+.W+.E+.N+.P+.G+",
+      "score": -0.456152767126793,
+      "lines": [
+        "At dawn, the queen did indeed order the gates opened.",
+        "At dusk, the warden did not order the gates opened."
+      ]
+    },
+    "variants": [],
+    "plan": null
+  },
+  {
+    "version": 1,
+    "phase": "Study",
+    "budget": 4,
+    "patches": [
+      "Q1",
+      "D1",
+      "D2",
+      "N1",
+      "O1",
+      "O2",
+      "W1",
+      "E1",
+      "G1",
+      "I1",
+      "P1"
+    ],
+    "available": [
+      "T1",
+      "T2",
+      "T3",
+      "T4",
+      "T5",
+      "T6",
+      "T7",
+      "T8",
+      "T9"
+    ],
+    "proof": {
+      "folio": "flood-hearing-241874",
+      "cut": 1,
+      "evidence": {},
+      "total": 32,
+      "negative": 16,
+      "positive": 16,
+      "verdict": "Disputed",
+      "witnesses": [
+        "A+.Q+.D+.N+.P+.G+/B+.W+.E-.I+.O+.H+",
+        "A+.Q+.D+.I+.O+.H+/B+.W+.E-.N+.P+.G+"
+      ],
+      "table": [
+        {
+          "set": [],
+          "total": 32,
+          "negative": 16,
+          "positive": 16,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.D+.N+.P+.G+/B+.W+.E-.I+.O+.H+",
+            "A+.Q+.D+.I+.O+.H+/B+.W+.E-.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 32
+        }
+      ],
+      "minimum": null,
+      "withdraw": null
+    },
+    "transcriptions": 4,
+    "weight": 0.4979645733900283,
+    "denial": {
+      "key": "A+.Q+.D+.N+.P+.G+/B+.W+.E+.I+.O+.H+",
+      "score": -0.6241929260596327,
+      "lines": [
+        "At dawn, the queen did not order the gates opened.",
+        "At dusk, the warden did indeed order the gates opened."
+      ]
+    },
+    "affirmation": {
+      "key": "A+.Q+.D+.I+.O+.H+/B+.W+.E+.N+.P+.G+",
+      "score": -0.456152767126793,
+      "lines": [
+        "At dawn, the queen did indeed order the gates opened.",
+        "At dusk, the warden did not order the gates opened."
+      ]
+    },
+    "variants": [],
+    "plan": {
+      "suspended": false,
+      "recommended": "T6",
+      "blankAllowed": true,
+      "budget": 4,
+      "openingPairs": 256,
+      "choices": [
+        {
+          "id": "T6",
+          "cost": 1,
+          "worst": 6,
+          "expected": 0.3840000000000001,
+          "expectedCost": 3.4699999999999998,
+          "branches": [
+            {
+              "answer": "yes",
+              "probability": 0.5,
+              "size": 20,
+              "worst": 6,
+              "expected": 0.7680000000000002,
+              "expectedCost": 2.9999999999999996,
+              "nextDecision": "T9"
+            },
+            {
+              "answer": "no",
+              "probability": 0.30000000000000004,
+              "size": 12,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 1.4,
+              "nextDecision": "T9"
+            },
+            {
+              "answer": "blank",
+              "probability": 0.2,
+              "size": 32,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 2.75,
+              "nextDecision": "T4"
+            }
+          ]
+        },
+        {
+          "id": "T9",
+          "cost": 1,
+          "worst": 9,
+          "expected": 1.1712000000000005,
+          "expectedCost": 3.8120000000000007,
+          "branches": [
+            {
+              "answer": "yes",
+              "probability": 0.4,
+              "size": 16,
+              "worst": 9,
+              "expected": 1.4640000000000004,
+              "expectedCost": 2.7650000000000006,
+              "nextDecision": "T7"
+            },
+            {
+              "answer": "no",
+              "probability": 0.4,
+              "size": 16,
+              "worst": 9,
+              "expected": 1.4640000000000004,
+              "expectedCost": 2.7650000000000006,
+              "nextDecision": "T7"
+            },
+            {
+              "answer": "blank",
+              "probability": 0.2,
+              "size": 32,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 3,
+              "nextDecision": "T4"
+            }
+          ]
+        },
+        {
+          "id": "T4",
+          "cost": 1,
+          "worst": 9,
+          "expected": 1.4412000000000005,
+          "expectedCost": 3.6050000000000004,
+          "branches": [
+            {
+              "answer": "yes",
+              "probability": 0.2,
+              "size": 8,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 1.4,
+              "nextDecision": "T9"
+            },
+            {
+              "answer": "no",
+              "probability": 0.6000000000000001,
+              "size": 24,
+              "worst": 9,
+              "expected": 1.1520000000000006,
+              "expectedCost": 3.0000000000000004,
+              "nextDecision": "T6"
+            },
+            {
+              "answer": "blank",
+              "probability": 0.2,
+              "size": 32,
+              "worst": 6,
+              "expected": 3.75,
+              "expectedCost": 2.625,
+              "nextDecision": "T6"
+            }
+          ]
+        },
+        {
+          "id": "T7",
+          "cost": 1,
+          "worst": 9,
+          "expected": 2.0512000000000006,
+          "expectedCost": 3.797,
+          "branches": [
+            {
+              "answer": "yes",
+              "probability": 0.4,
+              "size": 16,
+              "worst": 9,
+              "expected": 2.5640000000000005,
+              "expectedCost": 2.8400000000000003,
+              "nextDecision": "T9"
+            },
+            {
+              "answer": "no",
+              "probability": 0.4,
+              "size": 16,
+              "worst": 9,
+              "expected": 2.5640000000000005,
+              "expectedCost": 2.8400000000000003,
+              "nextDecision": "T9"
+            },
+            {
+              "answer": "blank",
+              "probability": 0.2,
+              "size": 32,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 2.625,
+              "nextDecision": "T6"
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "cost": 2,
+          "worst": 15,
+          "expected": 4.5360000000000005,
+          "expectedCost": 3.9999999999999996,
+          "branches": [
+            {
+              "answer": "yes",
+              "probability": 0.4,
+              "size": 16,
+              "worst": 12,
+              "expected": 1.9200000000000004,
+              "expectedCost": 1.9999999999999998,
+              "nextDecision": "T7"
+            },
+            {
+              "answer": "no",
+              "probability": 0.4,
+              "size": 16,
+              "worst": 12,
+              "expected": 1.9200000000000004,
+              "expectedCost": 1.9999999999999998,
+              "nextDecision": "T7"
+            },
+            {
+              "answer": "blank",
+              "probability": 0.2,
+              "size": 32,
+              "worst": 15,
+              "expected": 15,
+              "expectedCost": 2,
+              "nextDecision": "T7"
+            }
+          ]
+        },
+        {
+          "id": "T2",
+          "cost": 2,
+          "worst": 15,
+          "expected": 5.304,
+          "expectedCost": 3.6,
+          "branches": [
+            {
+              "answer": "yes",
+              "probability": 0.4,
+              "size": 16,
+              "worst": 12,
+              "expected": 2.8800000000000003,
+              "expectedCost": 1.5,
+              "nextDecision": "T6"
+            },
+            {
+              "answer": "no",
+              "probability": 0.4,
+              "size": 16,
+              "worst": 12,
+              "expected": 2.8800000000000003,
+              "expectedCost": 1.5,
+              "nextDecision": "T6"
+            },
+            {
+              "answer": "blank",
+              "probability": 0.2,
+              "size": 32,
+              "worst": 15,
+              "expected": 15,
+              "expectedCost": 2,
+              "nextDecision": "T7"
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "cost": 1,
+          "worst": 25,
+          "expected": 5.3184,
+          "expectedCost": 3.765,
+          "branches": [
+            {
+              "answer": "yes",
+              "probability": 0.1,
+              "size": 4,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 1.4,
+              "nextDecision": "T9"
+            },
+            {
+              "answer": "no",
+              "probability": 0.7000000000000001,
+              "size": 28,
+              "worst": 25,
+              "expected": 7.597714285714285,
+              "expectedCost": 2.9999999999999996,
+              "nextDecision": "T4"
+            },
+            {
+              "answer": "blank",
+              "probability": 0.2,
+              "size": 32,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 2.625,
+              "nextDecision": "T6"
+            }
+          ]
+        },
+        {
+          "id": "T8",
+          "cost": 2,
+          "worst": 36,
+          "expected": 12.120000000000003,
+          "expectedCost": 4.000000000000001,
+          "branches": [
+            {
+              "answer": "yes",
+              "probability": 0.2,
+              "size": 8,
+              "worst": 4,
+              "expected": 1.4400000000000002,
+              "expectedCost": 1.9999999999999998,
+              "nextDecision": "T4"
+            },
+            {
+              "answer": "no",
+              "probability": 0.6000000000000001,
+              "size": 24,
+              "worst": 36,
+              "expected": 14.720000000000002,
+              "expectedCost": 2.0000000000000004,
+              "nextDecision": "T6"
+            },
+            {
+              "answer": "blank",
+              "probability": 0.2,
+              "size": 32,
+              "worst": 15,
+              "expected": 15,
+              "expectedCost": 2,
+              "nextDecision": "T7"
+            }
+          ]
+        },
+        {
+          "id": "T1",
+          "cost": 2,
+          "worst": 36,
+          "expected": 13.976000000000003,
+          "expectedCost": 4,
+          "branches": [
+            {
+              "answer": "yes",
+              "probability": 0.6000000000000001,
+              "size": 24,
+              "worst": 36,
+              "expected": 18.080000000000002,
+              "expectedCost": 2.0000000000000004,
+              "nextDecision": "T9"
+            },
+            {
+              "answer": "no",
+              "probability": 0.2,
+              "size": 8,
+              "worst": 4,
+              "expected": 0.6400000000000001,
+              "expectedCost": 1.9999999999999998,
+              "nextDecision": "T7"
+            },
+            {
+              "answer": "blank",
+              "probability": 0.2,
+              "size": 32,
+              "worst": 15,
+              "expected": 15,
+              "expectedCost": 2,
+              "nextDecision": "T7"
+            }
+          ]
+        },
+        {
+          "id": "STOP",
+          "cost": 0,
+          "worst": 256,
+          "expected": 256,
+          "expectedCost": 0,
+          "branches": []
+        }
+      ],
+      "cheapestBaseline": {
+        "id": "T3",
+        "cost": 1,
+        "worst": 36,
+        "expected": 10.879600000000005,
+        "expectedCost": 4
+      },
+      "states": 1173,
+      "runtimeMs": 11.902
+    }
+  },
+  {
+    "version": 2,
+    "phase": "Pending",
+    "budget": 3,
+    "patches": [
+      "Q1",
+      "D1",
+      "D2",
+      "O2",
+      "W1",
+      "E1",
+      "G1",
+      "I1",
+      "P1"
+    ],
+    "available": [],
+    "proof": {
+      "folio": "flood-hearing-241874",
+      "cut": 2,
+      "evidence": {},
+      "total": 32,
+      "negative": 16,
+      "positive": 16,
+      "verdict": "Disputed",
+      "witnesses": [
+        "A+.Q+.D+.N+.P+.G+/B+.W+.E-.I+.O+.H+",
+        "A+.Q+.D+.I+.O+.H+/B+.W+.E-.N+.P+.G+"
+      ],
+      "table": [
+        {
+          "set": [],
+          "total": 32,
+          "negative": 16,
+          "positive": 16,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.D+.N+.P+.G+/B+.W+.E-.I+.O+.H+",
+            "A+.Q+.D+.I+.O+.H+/B+.W+.E-.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 32
+        }
+      ],
+      "minimum": null,
+      "withdraw": null
+    },
+    "transcriptions": 4,
+    "weight": 0.4979645733900283,
+    "denial": {
+      "key": "A+.Q+.D+.N+.P+.G+/B+.W+.E+.I+.O+.H+",
+      "score": -0.6241929260596327,
+      "lines": [
+        "At dawn, the queen did not order the gates opened.",
+        "At dusk, the warden did indeed order the gates opened."
+      ]
+    },
+    "affirmation": {
+      "key": "A+.Q+.D+.I+.O+.H+/B+.W+.E+.N+.P+.G+",
+      "score": -0.456152767126793,
+      "lines": [
+        "At dawn, the queen did indeed order the gates opened.",
+        "At dusk, the warden did not order the gates opened."
+      ]
+    },
+    "variants": [],
+    "plan": null
+  },
+  {
+    "version": 3,
+    "phase": "Study",
+    "budget": 3,
+    "patches": [
+      "Q1",
+      "D1",
+      "D2",
+      "O2",
+      "W1",
+      "E1",
+      "G1",
+      "I1",
+      "P1"
+    ],
+    "available": [
+      "T1",
+      "T3",
+      "T5",
+      "T6",
+      "T7",
+      "T8",
+      "T9"
+    ],
+    "proof": {
+      "folio": "flood-hearing-241874",
+      "cut": 3,
+      "evidence": {
+        "T4": "yes"
+      },
+      "total": 8,
+      "negative": 4,
+      "positive": 4,
+      "verdict": "Disputed",
+      "witnesses": [
+        "A+.W+.E-.I+.P+.G+/B+.Q+.D+.N+.O+.H+",
+        "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+"
+      ],
+      "table": [
+        {
+          "set": [],
+          "total": 32,
+          "negative": 16,
+          "positive": 16,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.D+.N+.P+.G+/B+.W+.E-.I+.O+.H+",
+            "A+.Q+.D+.I+.O+.H+/B+.W+.E-.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 8
+        },
+        {
+          "set": [
+            "T4"
+          ],
+          "total": 8,
+          "negative": 4,
+          "positive": 4,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.W+.E-.I+.P+.G+/B+.Q+.D+.N+.O+.H+",
+            "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+"
+          ],
+          "withdrawalSurvivors": 32
+        }
+      ],
+      "minimum": null,
+      "withdraw": null
+    },
+    "transcriptions": 2,
+    "weight": 0.4580885367780623,
+    "denial": {
+      "key": "A+.W+.E+.I+.P+.G+/B+.Q+.D+.N+.O+.H+",
+      "score": -2.9404374791341152,
+      "lines": [
+        "At dawn, the warden did indeed order the gates opened.",
+        "At dusk, the queen did not order the gates opened."
+      ]
+    },
+    "affirmation": {
+      "key": "A+.W+.E+.N+.O+.H+/B+.Q+.D+.I+.P+.G+",
+      "score": -2.772397320201275,
+      "lines": [
+        "At dawn, the warden did not order the gates opened.",
+        "At dusk, the queen did indeed order the gates opened."
+      ]
+    },
+    "variants": [
+      {
+        "blank": "T4",
+        "total": 32,
+        "denied": 16,
+        "affirmed": 16,
+        "pairs": 256,
+        "verdict": "Disputed"
+      }
+    ],
+    "plan": {
+      "suspended": false,
+      "recommended": "T9",
+      "blankAllowed": true,
+      "budget": 3,
+      "openingPairs": 16,
+      "choices": [
+        {
+          "id": "T9",
+          "cost": 1,
+          "worst": 0,
+          "expected": 0,
+          "expectedCost": 1.4,
+          "branches": [
+            {
+              "answer": "yes",
+              "probability": 0.4,
+              "size": 4,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 0,
+              "nextDecision": "STOP"
+            },
+            {
+              "answer": "no",
+              "probability": 0.4,
+              "size": 4,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 0,
+              "nextDecision": "STOP"
+            },
+            {
+              "answer": "blank",
+              "probability": 0.2,
+              "size": 8,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 2,
+              "nextDecision": "T5"
+            }
+          ]
+        },
+        {
+          "id": "T5",
+          "cost": 2,
+          "worst": 0,
+          "expected": 0,
+          "expectedCost": 2.2,
+          "branches": [
+            {
+              "answer": "yes",
+              "probability": 0.4,
+              "size": 4,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 0,
+              "nextDecision": "STOP"
+            },
+            {
+              "answer": "no",
+              "probability": 0.4,
+              "size": 4,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 0,
+              "nextDecision": "STOP"
+            },
+            {
+              "answer": "blank",
+              "probability": 0.2,
+              "size": 8,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 1,
+              "nextDecision": "T9"
+            }
+          ]
+        },
+        {
+          "id": "T3",
+          "cost": 1,
+          "worst": 4,
+          "expected": 0.5120000000000001,
+          "expectedCost": 2.8,
+          "branches": [
+            {
+              "answer": "no",
+              "probability": 0.8,
+              "size": 8,
+              "worst": 4,
+              "expected": 0.6400000000000001,
+              "expectedCost": 1.9999999999999998,
+              "nextDecision": "T7"
+            },
+            {
+              "answer": "blank",
+              "probability": 0.2,
+              "size": 8,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 1,
+              "nextDecision": "T9"
+            }
+          ]
+        },
+        {
+          "id": "T6",
+          "cost": 1,
+          "worst": 4,
+          "expected": 0.5120000000000001,
+          "expectedCost": 2.8,
+          "branches": [
+            {
+              "answer": "yes",
+              "probability": 0.8,
+              "size": 8,
+              "worst": 4,
+              "expected": 0.6400000000000001,
+              "expectedCost": 1.9999999999999998,
+              "nextDecision": "T7"
+            },
+            {
+              "answer": "blank",
+              "probability": 0.2,
+              "size": 8,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 1,
+              "nextDecision": "T9"
+            }
+          ]
+        },
+        {
+          "id": "T7",
+          "cost": 1,
+          "worst": 4,
+          "expected": 0.5120000000000001,
+          "expectedCost": 2.8000000000000003,
+          "branches": [
+            {
+              "answer": "yes",
+              "probability": 0.4,
+              "size": 4,
+              "worst": 4,
+              "expected": 0.6400000000000001,
+              "expectedCost": 2,
+              "nextDecision": "T3"
+            },
+            {
+              "answer": "no",
+              "probability": 0.4,
+              "size": 4,
+              "worst": 4,
+              "expected": 0.6400000000000001,
+              "expectedCost": 2,
+              "nextDecision": "T3"
+            },
+            {
+              "answer": "blank",
+              "probability": 0.2,
+              "size": 8,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 1,
+              "nextDecision": "T9"
+            }
+          ]
+        },
+        {
+          "id": "T8",
+          "cost": 2,
+          "worst": 4,
+          "expected": 0.6400000000000001,
+          "expectedCost": 3,
+          "branches": [
+            {
+              "answer": "yes",
+              "probability": 0.4,
+              "size": 4,
+              "worst": 4,
+              "expected": 0.8,
+              "expectedCost": 1,
+              "nextDecision": "T9"
+            },
+            {
+              "answer": "no",
+              "probability": 0.4,
+              "size": 4,
+              "worst": 4,
+              "expected": 0.8,
+              "expectedCost": 1,
+              "nextDecision": "T9"
+            },
+            {
+              "answer": "blank",
+              "probability": 0.2,
+              "size": 8,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 1,
+              "nextDecision": "T9"
+            }
+          ]
+        },
+        {
+          "id": "T1",
+          "cost": 2,
+          "worst": 16,
+          "expected": 2.5600000000000005,
+          "expectedCost": 3,
+          "branches": [
+            {
+              "answer": "yes",
+              "probability": 0.8,
+              "size": 8,
+              "worst": 16,
+              "expected": 3.2,
+              "expectedCost": 1,
+              "nextDecision": "T9"
+            },
+            {
+              "answer": "blank",
+              "probability": 0.2,
+              "size": 8,
+              "worst": 0,
+              "expected": 0,
+              "expectedCost": 1,
+              "nextDecision": "T9"
+            }
+          ]
+        },
+        {
+          "id": "STOP",
+          "cost": 0,
+          "worst": 16,
+          "expected": 16,
+          "expectedCost": 0,
+          "branches": []
+        }
+      ],
+      "cheapestBaseline": {
+        "id": "T3",
+        "cost": 1,
+        "worst": 16,
+        "expected": 5.5360000000000005,
+        "expectedCost": 3
+      },
+      "states": 141,
+      "runtimeMs": 0.685
+    }
+  },
+  {
+    "version": 4,
+    "phase": "Pending",
+    "budget": 1,
+    "patches": [
+      "D1",
+      "D2",
+      "W1",
+      "E1",
+      "G1",
+      "I1",
+      "P1"
+    ],
+    "available": [],
+    "proof": {
+      "folio": "flood-hearing-241874",
+      "cut": 4,
+      "evidence": {
+        "T4": "yes"
+      },
+      "total": 8,
+      "negative": 4,
+      "positive": 4,
+      "verdict": "Disputed",
+      "witnesses": [
+        "A+.W+.E-.I+.P+.G+/B+.Q+.D+.N+.O+.H+",
+        "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+"
+      ],
+      "table": [
+        {
+          "set": [],
+          "total": 32,
+          "negative": 16,
+          "positive": 16,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.D+.N+.P+.G+/B+.W+.E-.I+.O+.H+",
+            "A+.Q+.D+.I+.O+.H+/B+.W+.E-.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 8
+        },
+        {
+          "set": [
+            "T4"
+          ],
+          "total": 8,
+          "negative": 4,
+          "positive": 4,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.W+.E-.I+.P+.G+/B+.Q+.D+.N+.O+.H+",
+            "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+"
+          ],
+          "withdrawalSurvivors": 32
+        }
+      ],
+      "minimum": null,
+      "withdraw": null
+    },
+    "transcriptions": 2,
+    "weight": 0.4580885367780623,
+    "denial": {
+      "key": "A+.W+.E+.I+.P+.G+/B+.Q+.D+.N+.O+.H+",
+      "score": -2.9404374791341152,
+      "lines": [
+        "At dawn, the warden did indeed order the gates opened.",
+        "At dusk, the queen did not order the gates opened."
+      ]
+    },
+    "affirmation": {
+      "key": "A+.W+.E+.N+.O+.H+/B+.Q+.D+.I+.P+.G+",
+      "score": -2.772397320201275,
+      "lines": [
+        "At dawn, the warden did not order the gates opened.",
+        "At dusk, the queen did indeed order the gates opened."
+      ]
+    },
+    "variants": [
+      {
+        "blank": "T4",
+        "total": 32,
+        "denied": 16,
+        "affirmed": 16,
+        "pairs": 256,
+        "verdict": "Disputed"
+      }
+    ],
+    "plan": null
+  },
+  {
+    "version": 5,
+    "phase": "Study",
+    "budget": 1,
+    "patches": [
+      "D1",
+      "D2",
+      "W1",
+      "E1",
+      "G1",
+      "I1",
+      "P1"
+    ],
+    "available": [
+      "T3",
+      "T6",
+      "T7",
+      "T9"
+    ],
+    "proof": {
+      "folio": "flood-hearing-241874",
+      "cut": 5,
+      "evidence": {
+        "T4": "yes",
+        "T5": "no"
+      },
+      "total": 4,
+      "negative": 0,
+      "positive": 4,
+      "verdict": "Affirmed",
+      "witnesses": [
+        "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+"
+      ],
+      "table": [
+        {
+          "set": [],
+          "total": 32,
+          "negative": 16,
+          "positive": 16,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.D+.N+.P+.G+/B+.W+.E-.I+.O+.H+",
+            "A+.Q+.D+.I+.O+.H+/B+.W+.E-.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 4
+        },
+        {
+          "set": [
+            "T4"
+          ],
+          "total": 8,
+          "negative": 4,
+          "positive": 4,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.W+.E-.I+.P+.G+/B+.Q+.D+.N+.O+.H+",
+            "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+"
+          ],
+          "withdrawalSurvivors": 16
+        },
+        {
+          "set": [
+            "T5"
+          ],
+          "total": 16,
+          "negative": 12,
+          "positive": 4,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.D+.N+.P+.G+/B+.W+.E-.I+.O+.H+",
+            "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+"
+          ],
+          "withdrawalSurvivors": 8
+        },
+        {
+          "set": [
+            "T4",
+            "T5"
+          ],
+          "total": 4,
+          "negative": 0,
+          "positive": 4,
+          "verdict": "Affirmed",
+          "witnesses": [
+            "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+"
+          ],
+          "withdrawalSurvivors": 32
+        }
+      ],
+      "minimum": [
+        "T4",
+        "T5"
+      ],
+      "withdraw": null
+    },
+    "transcriptions": 1,
+    "weight": 0,
+    "denial": null,
+    "affirmation": {
+      "key": "A+.W+.E+.N+.O+.H+/B+.Q+.D+.I+.P+.G+",
+      "score": -2.772397320201275,
+      "lines": [
+        "At dawn, the warden did not order the gates opened.",
+        "At dusk, the queen did indeed order the gates opened."
+      ]
+    },
+    "variants": [
+      {
+        "blank": "T4",
+        "total": 16,
+        "denied": 12,
+        "affirmed": 4,
+        "pairs": 48,
+        "verdict": "Disputed"
+      },
+      {
+        "blank": "T5",
+        "total": 8,
+        "denied": 4,
+        "affirmed": 4,
+        "pairs": 16,
+        "verdict": "Disputed"
+      }
+    ],
+    "plan": {
+      "suspended": false,
+      "recommended": "STOP",
+      "blankAllowed": true,
+      "budget": 1,
+      "openingPairs": 0,
+      "choices": [
+        {
+          "id": "STOP",
+          "cost": 0,
+          "worst": 0,
+          "expected": 0,
+          "expectedCost": 0,
+          "branches": []
+        }
+      ],
+      "cheapestBaseline": {
+        "id": "STOP",
+        "cost": 0,
+        "worst": 0,
+        "expected": 0,
+        "expectedCost": 0
+      },
+      "states": 1,
+      "runtimeMs": 0.054
+    }
+  },
+  {
+    "version": 6,
+    "phase": "Review",
+    "budget": 1,
+    "patches": [
+      "D1",
+      "D2",
+      "W1",
+      "E1",
+      "G1",
+      "I1",
+      "P1"
+    ],
+    "available": [
+      "T3",
+      "T6",
+      "T7",
+      "T9"
+    ],
+    "proof": {
+      "folio": "flood-hearing-241874",
+      "cut": 6,
+      "evidence": {
+        "T4": "yes",
+        "T5": "no"
+      },
+      "total": 4,
+      "negative": 0,
+      "positive": 4,
+      "verdict": "Affirmed",
+      "witnesses": [
+        "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+"
+      ],
+      "table": [
+        {
+          "set": [],
+          "total": 32,
+          "negative": 16,
+          "positive": 16,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.D+.N+.P+.G+/B+.W+.E-.I+.O+.H+",
+            "A+.Q+.D+.I+.O+.H+/B+.W+.E-.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 4
+        },
+        {
+          "set": [
+            "T4"
+          ],
+          "total": 8,
+          "negative": 4,
+          "positive": 4,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.W+.E-.I+.P+.G+/B+.Q+.D+.N+.O+.H+",
+            "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+"
+          ],
+          "withdrawalSurvivors": 16
+        },
+        {
+          "set": [
+            "T5"
+          ],
+          "total": 16,
+          "negative": 12,
+          "positive": 4,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.D+.N+.P+.G+/B+.W+.E-.I+.O+.H+",
+            "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+"
+          ],
+          "withdrawalSurvivors": 8
+        },
+        {
+          "set": [
+            "T4",
+            "T5"
+          ],
+          "total": 4,
+          "negative": 0,
+          "positive": 4,
+          "verdict": "Affirmed",
+          "witnesses": [
+            "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+"
+          ],
+          "withdrawalSurvivors": 32
+        }
+      ],
+      "minimum": [
+        "T4",
+        "T5"
+      ],
+      "withdraw": null
+    },
+    "transcriptions": 1,
+    "weight": 0,
+    "denial": null,
+    "affirmation": {
+      "key": "A+.W+.E+.N+.O+.H+/B+.Q+.D+.I+.P+.G+",
+      "score": -2.772397320201275,
+      "lines": [
+        "At dawn, the warden did not order the gates opened.",
+        "At dusk, the queen did indeed order the gates opened."
+      ]
+    },
+    "variants": [
+      {
+        "blank": "T4",
+        "total": 16,
+        "denied": 12,
+        "affirmed": 4,
+        "pairs": 48,
+        "verdict": "Disputed"
+      },
+      {
+        "blank": "T5",
+        "total": 8,
+        "denied": 4,
+        "affirmed": 4,
+        "pairs": 16,
+        "verdict": "Disputed"
+      }
+    ],
+    "plan": null
+  },
+  {
+    "version": 7,
+    "phase": "Published",
+    "budget": 1,
+    "patches": [
+      "D1",
+      "D2",
+      "W1",
+      "E1",
+      "G1",
+      "I1",
+      "P1"
+    ],
+    "available": [
+      "T3",
+      "T6",
+      "T7",
+      "T9"
+    ],
+    "proof": {
+      "folio": "flood-hearing-241874",
+      "cut": 7,
+      "evidence": {
+        "T4": "yes",
+        "T5": "no"
+      },
+      "total": 4,
+      "negative": 0,
+      "positive": 4,
+      "verdict": "Affirmed",
+      "witnesses": [
+        "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+"
+      ],
+      "table": [
+        {
+          "set": [],
+          "total": 32,
+          "negative": 16,
+          "positive": 16,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.D+.N+.P+.G+/B+.W+.E-.I+.O+.H+",
+            "A+.Q+.D+.I+.O+.H+/B+.W+.E-.N+.P+.G+"
+          ],
+          "withdrawalSurvivors": 4
+        },
+        {
+          "set": [
+            "T4"
+          ],
+          "total": 8,
+          "negative": 4,
+          "positive": 4,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.W+.E-.I+.P+.G+/B+.Q+.D+.N+.O+.H+",
+            "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+"
+          ],
+          "withdrawalSurvivors": 16
+        },
+        {
+          "set": [
+            "T5"
+          ],
+          "total": 16,
+          "negative": 12,
+          "positive": 4,
+          "verdict": "Disputed",
+          "witnesses": [
+            "A+.Q+.D+.N+.P+.G+/B+.W+.E-.I+.O+.H+",
+            "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+"
+          ],
+          "withdrawalSurvivors": 8
+        },
+        {
+          "set": [
+            "T4",
+            "T5"
+          ],
+          "total": 4,
+          "negative": 0,
+          "positive": 4,
+          "verdict": "Affirmed",
+          "witnesses": [
+            "A+.W+.E-.N+.O+.G+/B+.Q+.D+.I+.P+.H+"
+          ],
+          "withdrawalSurvivors": 32
+        }
+      ],
+      "minimum": [
+        "T4",
+        "T5"
+      ],
+      "withdraw": null
+    },
+    "transcriptions": 1,
+    "weight": 0,
+    "denial": null,
+    "affirmation": {
+      "key": "A+.W+.E+.N+.O+.H+/B+.Q+.D+.I+.P+.G+",
+      "score": -2.772397320201275,
+      "lines": [
+        "At dawn, the warden did not order the gates opened.",
+        "At dusk, the queen did indeed order the gates opened."
+      ]
+    },
+    "variants": [
+      {
+        "blank": "T4",
+        "total": 16,
+        "denied": 12,
+        "affirmed": 4,
+        "pairs": 48,
+        "verdict": "Disputed"
+      },
+      {
+        "blank": "T5",
+        "total": 8,
+        "denied": 4,
+        "affirmed": 4,
+        "pairs": 16,
+        "verdict": "Disputed"
+      }
+    ],
+    "plan": null
+  }
+]

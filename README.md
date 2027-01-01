@@ -1,4 +1,8 @@
-# PALIMPSEST | CS-301L
+# Palimpsest | 241874 Talha Yasin
+
+CS 301 L, section 5C, group 2. Read the enclosed PDF for the findings and measured release. See [operations](docs/OPERATIONS.md), [board and review](docs/WORK.md) and [archival notes](docs/REPORT.md).
+
+The submitted source is ready to use after extraction. To recover commit history from the ZIP, run **git clone Palimpsest.bundle review** from the extracted root, then **git -C review switch --detach v1.1.0-exam**. The original starter is tagged baseline. The measured application is tagged v1.1.0-app. The final runtime with npm removed is tagged v1.1.0-runtime. Subsequent scripts and reports are included with the exam tag.
 
 The examination paper defines the rules of the Royal Archive. All manuscripts, historical claims, readings and training examples are fictional. Preserve a baseline in your private repository.
 
@@ -64,7 +68,7 @@ Use Docker with Compose v2. In a fresh working copy run these commands.
     docker compose up --no-build -d --wait
     docker compose ps
 
-Setup generates an untracked .env file once. Use its role passwords for the network profile. The NGINX address is http://127.0.0.1:8080/. The two services use PostgreSQL and Redis. Open Grafana at http://127.0.0.1:3100/ using admin and GRAFANA_PASSWORD. Open the Palimpsest dashboard. Prometheus runs at http://127.0.0.1:9090/. PostgreSQL runs ops/schema.sql when its named volume is first created. Stop the stack with docker compose down to retain the database.
+Setup generates an untracked .env file once. Use its role passwords for the network profile. The NGINX address is http://127.0.0.1:8080/. The two services use PostgreSQL and Redis. Open Grafana at http://127.0.0.1:3100/ using admin and GRAFANA_PASSWORD. Open the Palimpsest dashboard. Prometheus runs at http://127.0.0.1:9090/. PostgreSQL runs ops/schema.sql and ops/002-history.sql when its named volume is first created. Stop the stack with docker compose down to retain the database.
 
 Set BASE_URL to http://127.0.0.1:8080 using export BASE_URL=http://127.0.0.1:8080 in bash or $env:BASE_URL="http://127.0.0.1:8080" in PowerShell. Run network clients as follows.
 
@@ -72,8 +76,11 @@ Set BASE_URL to http://127.0.0.1:8080 using export BASE_URL=http://127.0.0.1:808
     node --env-file=.env scripts/field.cjs
     node --env-file=.env scripts/load.cjs
 
-## Release environment
 
-Retain .github when importing the repository. GitHub Actions uses GHCR on main. Use a private repository with package publishing permission. Configure the archive environment with approvals and an isolated trusted Linux runner labelled palimpsest with Docker Compose, curl and registry pull access. RELEASE_DIR points to a private directory outside the checkout with a separately generated .env. Set ENABLE_RELEASE to yes only on the intended repository. The script uses the palimpsest Compose project and the local ports above.
+## Additional verification
 
-Use an isolated lab environment. Exclude private credentials, access tokens, development databases and dependency folders from submissions.
+Run npm run verify -- evidence/flood-hearing-241874.json 7 data/flood.json and npm run verify -- evidence/ash-appeal-241874.json 7 data/ash.json. The standalone checker needs only Node. Replay uses the built API code and frozen inputs from each export. Use separate databases for each collection and model.
+
+The single-process demo uses synthetic role defaults. In the Docker profile read only your own newly generated .env. Do not share this file. The API and the dashboard are loopback services. If port 8080 is occupied set EDGE_PORT before starting Compose and match BASE_URL.
+
+See docs/OPERATIONS.md for database upgrade, browser checks, recovery and release instructions. The recorded measurements used ports 18081, 19090 and 13100. Ash used 18082.

@@ -1,0 +1,53 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="1. join matches identical internal marks" time="0.001754" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="2. join rejects mismatched marks" time="0.000491" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="3. join accepts unknown mark ?" time="0.000473" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="4. join forbids exterior markers ^ and $ at internal seams" time="0.000297" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="5. probability divides gap by 25 and matches formula" time="0.000662" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="6. probability handles unfamiliar extreme inputs via clamping" time="0.000260" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="7. constant model produces uniform probability and invariant verdict counts" time="0.000704" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="8. holds before requires same row and left-to-right order" time="0.000615" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="9. distinct disputed boxes are deduplicated per world" time="0.002220" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="10. opening Flood finding has valid counts and witness" time="0.001017" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="11. explainArrangement diagnoses invalid manual orders clearly" time="0.001398" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="12. temporary allowance=0 narrows Flood reconstructions without mutating default" time="0.009626" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="13. blank reading consumes its patches and budget opportunity" time="0.003779" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="14. second blank reading is rejected" time="0.002456" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="15. blank reading cannot be revised into yes/no" time="0.001014" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="16. revise requires opposite answer and nonempty reason" time="0.000937" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="17. recommend returns exact STOP when question already settled" time="0.016855" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="18. independent brute-force decision tree agrees with recommend()" time="0.010639" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="19. recommend suspends planning during Conflict" time="0.001204" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="20. full Flood hearing (data/hearing.json) reaches Published cleanly" time="0.004532" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="21. Published folio is immutable" time="0.001406" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="22. computeExplanation finds valid minimum subset for decisive or conflict state" time="0.000574" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="23. museum label never exceeds 90 words and includes disclaimer" time="0.000441" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="24. role enforcement blocks wrong actors" time="0.000410" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="25. version conflict rejected on stale command" time="0.000218" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="26. action payload validation rejects mismatched fields" time="0.000346" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="27. commandsEqual detects full command difference for idempotency" time="0.000227" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="28. validateCollection rejects invalid row length or duplicate fragments" time="0.000356" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="29. versioned model.json contains required provenance fields" time="0.000178" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="30. seeded synthetic 4-column folio enumerates consistently" time="0.000452" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\archive.test.cjs"/>
+	<testcase name="all first actions against independently generated physical arrangements" time="0.018770" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\independent.test.cjs"/>
+	<testcase name="full cheapest rule includes greedy continuation" time="0.015289" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\independent.test.cjs"/>
+	<testcase name="pending already owns both patches and planning pauses" time="0.004654" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\independent.test.cjs"/>
+	<testcase name="bad input (c) => (c.fragments[0].level = 26)" time="0.000632" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\independent.test.cjs"/>
+	<testcase name="bad input (c) => (c.cards[0].a = &amp;quot;missing&amp;quot;)" time="0.000366" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\independent.test.cjs"/>
+	<testcase name="bad input (c) => (c.tests[0].patches = [&amp;quot;&amp;quot;])" time="0.000267" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\independent.test.cjs"/>
+	<testcase name="bad input (c) => (c.fragments[1].turn = &amp;quot;yes&amp;quot;)" time="0.000256" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\independent.test.cjs"/>
+	<testcase name="independent physical keys and claims seed 241874" time="0.004759" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\independent.test.cjs"/>
+	<testcase name="independent physical keys and claims seed 202701" time="0.002390" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\independent.test.cjs"/>
+	<testcase name="independent physical keys and claims seed 471" time="0.002529" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\independent.test.cjs"/>
+	<testcase name="independent physical keys and claims seed 2026" time="0.003259" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\independent.test.cjs"/>
+	<testcase name="independent physical keys and claims seed 901" time="0.002479" classname="test" file="C:\Users\CBT.GAMMA5.004\Documents\Final Exam FSWD Lab Section C Fall 2026 Slot 2\Palimpsest\tests\independent.test.cjs"/>
+	<!-- tests 42 -->
+	<!-- suites 0 -->
+	<!-- pass 42 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 1766.4581 -->
+</testsuites>

@@ -1,0 +1,11 @@
+{
+  "backendPids": [
+    25244,
+    24192
+  ],
+  "otherMs": 0.6447000000000003,
+  "blockedMs": 313.0947,
+  "code": "55P03",
+  "reacquired": true,
+  "protection": "Archive evidence is append only"
+}

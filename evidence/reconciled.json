@@ -1,0 +1,75 @@
+{
+  "acked": 98,
+  "repairs": [
+    {
+      "type": "open",
+      "folio": "load-mycln256-49",
+      "key": "29fe7c5c-134d-462e-a11e-357fc25cd4f2",
+      "ack": false,
+      "matches": 1,
+      "requestId": "3402b421-c6a0-40bd-b6fe-e699e5c687c9",
+      "replayed": true,
+      "request": "b4112c04-9c90-4f01-bd13-2097db420af2",
+      "journal": {
+        "seq": 155,
+        "folio": "load-mycln256-49",
+        "version": 1,
+        "actor": "curator",
+        "key": "29fe7c5c-134d-462e-a11e-357fc25cd4f2",
+        "command": {
+          "key": "29fe7c5c-134d-462e-a11e-357fc25cd4f2",
+          "version": 0,
+          "action": "open"
+        },
+        "snapshot": {
+          "phase": "Study",
+          "version": 1,
+          "pending": "",
+          "budget": 4,
+          "readings": []
+        },
+        "at": "2027-01-01T06:15:52.230Z",
+        "requestId": "3402b421-c6a0-40bd-b6fe-e699e5c687c9",
+        "archive": "catalogue-167600ea3a2f66c4-ec396e507ef43644",
+        "release": "1aa934798e098725ce5f6b7730cf30a7b2dd213a",
+        "collectionRevision": "catalogue-167600ea3a2f66c4",
+        "modelVersion": "logit-2"
+      }
+    },
+    {
+      "type": "open",
+      "folio": "load-mycln256-54",
+      "key": "a958f098-c04f-430a-b0ae-ac7eece48c4e",
+      "ack": false,
+      "matches": 0,
+      "replayed": false,
+      "request": "dec55e6e-65a5-4013-a01e-3c101dad145c",
+      "journal": {
+        "seq": 217,
+        "folio": "load-mycln256-54",
+        "version": 1,
+        "actor": "curator",
+        "key": "a958f098-c04f-430a-b0ae-ac7eece48c4e",
+        "command": {
+          "key": "a958f098-c04f-430a-b0ae-ac7eece48c4e",
+          "version": 0,
+          "action": "open"
+        },
+        "snapshot": {
+          "phase": "Study",
+          "version": 1,
+          "pending": "",
+          "budget": 4,
+          "readings": []
+        },
+        "at": "2027-01-01T06:16:36.798Z",
+        "requestId": "dec55e6e-65a5-4013-a01e-3c101dad145c",
+        "archive": "catalogue-167600ea3a2f66c4-ec396e507ef43644",
+        "release": "1aa934798e098725ce5f6b7730cf30a7b2dd213a",
+        "collectionRevision": "catalogue-167600ea3a2f66c4",
+        "modelVersion": "logit-2"
+      }
+    }
+  ],
+  "verifiedAfterRetry": 100
+}

@@ -1,0 +1,30 @@
+UPDATE 1
+   id    |                                state                                 
+---------+----------------------------------------------------------------------
+ upgrade | {"phase":"Sealed","version":0,"budget":4,"readings":[],"pending":""}
+(1 row)
+
+BEGIN
+CREATE TABLE
+ALTER TABLE
+CREATE FUNCTION
+DROP TRIGGER
+CREATE TRIGGER
+DROP TRIGGER
+CREATE TRIGGER
+DROP INDEX
+DROP INDEX
+CREATE TABLE
+INSERT 0 2
+COMMIT
+   id    |                                state                                 
+---------+----------------------------------------------------------------------
+ upgrade | {"phase":"Sealed","version":0,"budget":4,"readings":[],"pending":""}
+(1 row)
+
+ version |            applied            
+---------+-------------------------------
+       1 | 2027-01-01 11:09:51.677137+05
+       2 | 2027-01-01 11:09:51.677137+05
+(2 rows)
+

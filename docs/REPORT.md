@@ -1,84 +1,38 @@
-# PALIMPSEST — Final Exam Engineering Report (CS-301L, Fall 2026)
+# Archival notes | Talha Yasin, 241874
 
-## 1. Summary of Defects Found & Fixed from Starter Baseline (`tag: baseline`, commit `68f6088`)
+## What the records establish
 
-| Area | Starter Defect | Fix Implemented | Evidence / Check |
-|---|---|---|---|
-| Seam Model (`src/evidence.ts`) | Divided `gap` by `20` instead of `25` while `train.cjs` divided by `25`. | Aligned `probabilityWithModel()` to divide `gap` by `25`, clamp inputs (`ink/fibres` `[0,100]`, `gap` `[0,25]`), clamp logit `z` to `[-35,35]`, and clamp `p` to `[1e-9, 1-1e-9]`. | Tests 5–7, `npm run evaluate` |
-| Legacy Card Rule (`src/evidence.ts`) | `holds()` for `before` checked flattened index across both rows. | Updated `before` to require `aRow === bRow` and `ai < bi`. | Test 8 |
-| Disputed Box Counting (`src/evidence.ts`) | Mapped each disagreeing card to `box` without deduplicating distinct boxes. | Grouped disagreeing cards under their box name (`rejectedCards`) and counted distinct box names (`rejected`). | Test 9 |
-| Blank Patch Accounting (`src/evidence.ts`) | `remaining()` ignored blank readings, failing to consume patches. | Consumed patches for **all** recorded readings (including `blank`) and enforced max-one-blank allowance per folio. | Tests 13–15 |
-| Optimal Planner (`src/evidence.ts`) | Keyed memo cache on `next.length` instead of survivor set identity; capped depth at 3; used unweighted average; omitted `expectedCost` and `STOP` tie-break. | Implemented exact dynamic programming keyed on exact surviving world indices, remaining budget, test mask, and blank flag; 0.20 blank / 0.80 proportional yes-no weighting; 3-key comparison (`worst`, `expected`, `expectedCost` with `1e-9` tolerance, `STOP` before ID, ascending ASCII ID); Conflict suspension; cheapest-first baseline comparison; 2-level expandable policy. | Tests 17–19 (verified against independent brute-force tree) |
-| Empty Pool Crash (`src/evidence.ts`) | `analyse()` accessed `pool[0].denied` when `pool` was empty (Conflict). | Guarded `pool.length === 0`, added distinct transcription count, seam diffs, minimal proof / conflict core / withdrawal solver, arbitrary subset checker, and ≤90-word museum label. | Tests 10, 19, 22, 23 |
-| Revision & Conflict Rules (`src/folio.ts`) | Allowed revising `blank` readings, same-answer revisions, and authorisations during Conflict; did not reject action-mismatched fields. | Enforced `validateActionPayload`, suspended `authorise` at `Conflict`, blocked revising `blank`, required opposite answer and nonempty reason, incremented revision cleanly without spending credits/patches, made `Published` immutable. | Tests 15, 16, 20, 21, 24–27 |
-| Redis Cache Isolation (`src/store.ts`) | Cached live and historical reads under the same key `folio:<id>`. | Separated keys by collection revision, model version, and view (`:live` vs `:v<cut>`); added `X-Cache: hit|miss|bypass` header and `palimpsest_cache_up` / `palimpsest_db_up` gauges; Redis failures gracefully bypass cache. | Live API test (`?at=0` vs live) |
-| Idempotency Replay (`src/store.ts`) | Checked only `actor` and `action`; returned current live state instead of original snapshot. | Compared full canonical command (`action`, `version`, `test`, `answer`, `reason`, `actor`), returned `view(prev.snapshot)` with `X-Idempotent-Replay: true`, threw `409 Conflict` on mismatch, did not double-count `palimpsest_decisions_total`. | Live API test + Test 27 |
-| Prometheus & Grafana (`ops/`) | `prometheus.yml` used invalid key `folio_name` instead of `job_name`; `board.json` queried `up{folio="palimpsest"}` instead of `job="palimpsest"`. | Fixed `job_name` and `job="palimpsest"`, added `ops/alerts.yml` (loss of redundancy & p95 > 500ms), mounted alerts in `compose.yaml`, added cache hit ratio & DB/cache health panels. | `ops/prometheus.yml`, `ops/board.json`, `ops/alerts.yml` |
-| Lock Timeout (`src/store.ts`) | PostgreSQL transactions had no bounded lock wait. | Added `SET LOCAL lock_timeout = '5000'` before `pg_advisory_xact_lock(hashtext($1))` and `pessimistic_write` row lock. | `src/store.ts` |
+The strongest early reading is an affirmation. Its lead does not settle the case. At Flood v1 the best denial and affirmation are both legal. The archive counts physical identities before merging equal text. The denial places N after D in Dawn, the affirmation puts I there. The strongest witnesses, changed seams, scores and model bands are in evidence/evaluation.json. Inspect a strip to see its cards and tests, then use Jump to opposing reading to pin the original and mark differing cells in words.
 
-## 2. Seam Modelling & Evaluation (`npm run train`, `npm run evaluate`)
+| Flood cut | Physical | Texts | D | A | Pairs | Credits | Best action |
+|---|---:|---:|---:|---:|---:|---:|---|
+| 1 opened |32|4|16|16|256|4|T6|
+| 3 T4 yes |8|2|4|4|16|3|T9|
+| 5 T5 no |4|1|0|4|0|1|STOP|
+| 7 published |4|1|0|4|0|1|immutable|
 
-- **Splits**: Fit/select on batches `1–75`, dev validation on `76–90`, refit winning model on `1–90` (`1,620` rows), final held-out evaluation on `91–120` (`540` rows).
-- **Model Comparison (Brier score, lower is better)**:
-  - Constant positive fraction (`p = 0.4352`): dev `0.2451`, test `0.2436`
-  - Logistic regression (`logit-2`, **selected**): dev `0.1846`, test `0.1596`
-  - L2 Interaction Logistic (`logit-interaction`): dev `0.1856`, test `0.1609`
-- **Calibration Bands (Held-out batches 91–120, `logit-2`)**:
-  - `[0.0, 0.2)`: n=146, mean predicted `0.1033`, observed `0.0753`
-  - `[0.2, 0.4)`: n=122, mean predicted `0.2964`, observed `0.2541`
-  - `[0.4, 0.6)`: n=104, mean predicted `0.4945`, observed `0.4904`
-  - `[0.6, 0.8)`: n=90, mean predicted `0.6997`, observed `0.7333`
-  - `[0.8, 1.0]`: n=78, mean predicted `0.8873`, observed `0.8590`
-- **Opening Flood Depositions (`flood-v1`)**: `Disputed`, `32` physical arrangements (`4` distinct transcriptions), denial weight `0.4980`. Strongest seam difference between top denial and top affirmation is `Dawn seam 2` (`D→N` p=0.8470 vs `D→I` p=0.9749, Δln(p)=−0.1406). Note: correlated seams mean summing log-probabilities treats seams as conditionally independent, so the combined weight is a ranking signal, not proof of fact. Changing only the model changes scores, weights, and tie ordering—physical admissibility, survivor counts, verdict, and minimal explanations remain invariant.
+The prescribed rehearsal deliberately uses a different path from the minimax recommendation. T4 says N shares O's row. T5 says Q does not. Together they force Q and N apart. Neither alone suffices. If T4 were blank there would be 12 denials and four affirmations. If T5 were blank there would be four of each. Both cases spend three credits. N1 and O1 are consumed on authorisation at v2, Q1 and O2 at v4. This excludes T2 and T1 respectively. See the patches array at every cut in evidence/flood-audit.json.
 
-## 3. Rehearsal & Replay Results
+Ash v7 has no witness. L1 and the fixed upper-Q card place I with Q, so N belongs in Dusk. L2 puts H there too. G must therefore share Dawn with Q, contrary to L3=no. Each single reading leaves two worlds and each pair one. The triple is the minimum conflict core. Dropping any one restores consistency and L1 wins the lexical tie. Withdrawal is a hypothetical repair, distinct from identifying the whole inconsistent set. At v8 the examiner recorded "Second reading of the archived image." L3 changed to yes at revision 2. The corrected record has one affirmation and L1 alone suffices. Credits stay at zero and N1, H1 and Q1 remain spent. Publication is v10. All subsets and both withdrawal and retained counts are in evidence/ash-audit.json.
 
-- **Flood Depositions (`data/hearing.json` → `exports/flood-hearing.json`)**:
-  - Opened, authorised `T4` (`yes`), authorised `T5` (`no`), submitted, published at `v7` (`Affirmed`, `4` physical arrangements, `minProof: ["T4", "T5"]`).
-  - Independent replay matched at both `v3` (`Disputed`, `8` survivors, `4/4`, `16` pairs) and `v7` (`Affirmed`, `4` survivors) with `agreed: true, divergence: null`.
-  - Museum label (≤90 words): *"Folio replayed-folio (v7) records an Affirmed reading across 4 admissible arrangements based on T4=yes, T5=no. In every surviving arrangement, the word "not" belongs to the warden's account rather than the queen's. This reflects only what the surviving depositions state, not a historical verdict on Queen Saira's conduct."*
-- **Ash Copy Appeal (`data/appeal.json` → `exports/ash-appeal.json`)**:
-  - `v6` (before recording `L3`): `Affirmed` (`1` survivor, `minProof: ["L1"]`).
-  - `v7` (after recording `L3=no`): `Conflict` (`0` survivors, `minConflictCore: ["L1", "L2", "L3"]`, `minWithdrawal: ["L1"]`).
-  - `v8–v9` (examiner revises `L3` to `yes`, reason `"Second reading of the archived image."`): `Affirmed` restored (`1` survivor, `minProof: ["L1"]`, `L3` at `rev 2`, zero extra credits/patches consumed).
-  - Independent replay agreed at `v6`, `v7`, and `v9`.
+## Logic a second reader can check
 
-## 4. Measured Performance (`scripts/load.cjs`, seed `202701`)
+The service fills rows in order. The checker fills columns in alternating rows with its own orientation, adjacency and predicate logic. It reads the supplied opening JSON and reconstructs the active readings from commands. It does not import the ranking or service modules. It enumerates every subset by bit mask, sorts on size and identifier list, and reports counts and supporting keys. Opposite count zero with a nonempty supporting set proves a decisive result. Zero survivors instead means conflict. Opening inconsistency admits no repair by withdrawal. Empty proof is possible when the opening catalogue forces a conclusion. For replay, scripts/replay.cjs also checks the transition order, actor, snapshots and entire final view, reporting the earliest observed mismatch.
 
-- **Hardware**: Intel Core i7-10700 (16 cores), 8.4 GB RAM, Windows.
-- **Workload**: 100 warmup reads, then 1,000 operations at 20 concurrent clients (900 reads + 100 independent folio `open` decisions).
-- **Healthy Local Run (`exports/load-flood.json`)**:
-  - Throughput: `633.2 ops/s` (`1,579.2 ms` wall time)
-  - Read latency: p50 `23.98 ms`, **p95 `38.53 ms`** (target < 500 ms)
-  - Write latency: p50 `101.99 ms`, p95 `142.26 ms`
-  - Conflicts: `0`, Unexpected errors: `0` (`0.00%`, target < 1%)
-  - Accepted keys reconciled: `100 / 100`
+## Planning
 
-## 5. Significant Engineering Decisions (ADR Summary)
+The memo key includes exact surviving indices, available probe mask, credits and blank eligibility. STOP preserves D times A at zero cost. A legal action removes all intersecting patches. For each nonempty child use its recursively preferred triple. Take the maximum worst, probability-weighted mean residual pairs, and price plus probability-weighted future cost. Compare expectations within 1e-9 and prefer STOP then ASCII identifiers. A conflict suspends planning. The independent tree recurses without memoization and independently generates the candidates. Check both budgets using node scripts/policy-check.cjs 2 and node scripts/policy-check.cjs 4.
 
-1. **Exact Minimax DP over Exact Survivor Set Identity**: Chose bitmask + exact sorted world indices in memoization instead of heuristic `pool.length` bucketing. *Constraint*: starter cache collided on distinct pools of equal size. *Evidence to reconsider*: row lengths > 7 where survivor counts grow beyond fast JS memoization.
-2. **Version-Scoped Immutable Cache Keys + Graceful Bypass**: Separated `:live` and `:v<cut>` keys rather than skipping Redis for historical views. *Constraint*: historical reads must never return stale live state and Redis outages must not halt archival decisions. *Evidence to reconsider*: memory pressure under thousands of historical snapshots (reduce historical TTL).
-3. **Archival Assumption — Conditional Seam Independence & Non-Blank Proof Semantics**: Kept product-of-seam-probabilities strictly as a ranking heuristic (never a verdict threshold) and kept all physical rules + legacy cards fixed in minimal-proof explanations. *Constraint*: an examiner reading or misfiled box must be separable from a historical judgment on the queen's conduct.
+T6 costs one, consumes W1 and leaves three credits. Yes retains 20 arrangements, no 12 and blank 32. Probabilities are .5, .3 and .2. Continue with T9, T9 and T4 respectively. The child worst values are 6, 0 and 0. Expected pairs are .5 x .768 = .384. Cost is 1 + .5 x 3 + .3 x 1.4 + .2 x 2.75 = 3.47. Cheapest-first chooses T3 and has worst 36, expectation 10.8796 and expected cost 4. Its later steps are greedy too.
 
-## 6. Clean Launch Commands
+Run node scripts/patch-study.cjs. T4 and T9 both cost one and have worst 9. With N1 shared by T4 and T2, T4 has expected pairs 1.4412 versus T9 at 1.1712. Giving T4 a separate patch lowers its expectation to .6912 while its 8/24 split stays fixed. The future availability of T2 reverses the preference even though T9 still splits 16/16.
 
-```bash
-# Local single-process (Flood)
-npm ci && npm run build && npm test && npm start
+## Seam model
 
-# Local single-process (Ash)
-COLLECTION=ash DB_FILE=ash.sqlite npm start
+The archive contains 120 batches of 18. Fit on 1-75, choose by mean squared probability error on 76-90, refit on 1-90, evaluate once on 91-120. Constant prevalence estimates a no-feature baseline. Logistic regression fits additive log odds. Pairwise products in the regularised third method can capture a fibre effect that varies with ink, but dev loss increased. The same scaled readings are used in both orientations. Every valid unseen combination receives a continuous prediction. The model record includes the training input digest, parameter arrays, optimiser, ordering, transformations and deterministic command. The HTTP test recalculates all ten seams from returned measurements to 1e-12. Calibration bands for all three refits use floor(5p), capped at 4.
 
-# Multi-replica Docker Compose (PostgreSQL + Redis + NGINX + Prometheus + Grafana)
-node scripts/setup.cjs
-docker build -t palimpsest:local .
-docker compose up --no-build -d --wait
-BASE_URL=http://127.0.0.1:8080 node --env-file=.env scripts/rehearsal.cjs
-BASE_URL=http://127.0.0.1:8080 node --env-file=.env scripts/load.cjs
-```
+Rank by summed natural log of probabilities clipped to [1e-9, 1-1e-9]. Exact ties use physical key order. Stabilise weights by subtracting the maximum score. No numeric weight is defined for conflict. Adjacent seams reuse the middle strip, so dependence can exaggerate support. Under constant prevalence every world has equal seam count and score. The opening denial weight becomes .5, while admissibility, explanations, opposing pairs, policy and verdict are unchanged.
 
-## 7. Automated Verification & AI Assistance Record
+## Interface and data ownership
 
-- `npm test`: **30 / 30 passing** independent unit, planner-brute-force, rehearsal, validation, and security-contract checks.
-- Live HTTP security & idempotency verification: `401` unauth, `403` wrong role, `400` unknown/mismatched fields, `409` stale version and reused key mismatch, `X-Idempotent-Replay: true` returning original `v1` snapshot even at `v2`, `?at=0` isolated from live view, `/export` free of tokens.
-- **AI Assistance**: Used AI assistance to audit the starter codebase for planted defects, refactor domain/API/UI modules, design the brute-force oracle test, and draft documentation. Every claim was verified by running `npm run train`, `npm run evaluate`, `npm test` (30/30), live rehearsals, replay checks, HTTP security tests, and the 1,000-op load generator.
+NestJS owns validated actions, the transaction and authoritative journal. Context passes the selected snapshot, account and request functions. Redux holds private pins, selected strip and temporary allowance. Controlled forms and board state belong to a browser draft. Witness changes and seam comparisons derive from the same version. Live polling runs every four seconds. Historical routes include /v/N and disable writes. Login retains a deep link and logout clears private state. Journal entries link superseded readings to the correction and reason. A failed response can be retried with the identical key. Use the ledger to export a frozen evidence package or print the finding.
